@@ -11,8 +11,22 @@
     "from": "mavi_kedi",
     "text": "Deniz, Pamuk'u gizlice odama aldım. Annem duymasın 🤫",
     "replies": [
-      { "text": "Sırrın bende.", "effects": { "flags": ["ela_trust"] } },
-      { "text": "Kedi bakacak paramız yok, Ela.", "effects": { "flags": ["ela_cold"] } }
+      {
+        "text": "Sırrın bende.",
+        "effects": {
+          "flags": [
+            "ela_trust"
+          ]
+        }
+      },
+      {
+        "text": "Kedi bakacak paramız yok, Ela.",
+        "effects": {
+          "flags": [
+            "ela_cold"
+          ]
+        }
+      }
     ]
   },
   {
@@ -27,8 +41,19 @@
     "from": "mavi_kedi",
     "text": "Bugün sınıfa Kuzey'den bir kız geldi, Defne. Çok tatlı. Ama hep yağmurdan bahsediyor, garip.",
     "replies": [
-      { "text": "Yağmur hakkında ne diyor?", "effects": { "vicdan": 1, "flags": ["asked_defne"] } },
-      { "text": "Ders çalış, uyu.", "effects": {} }
+      {
+        "text": "Yağmur hakkında ne diyor?",
+        "effects": {
+          "vicdan": 1,
+          "flags": [
+            "asked_defne"
+          ]
+        }
+      },
+      {
+        "text": "Ders çalış, uyu.",
+        "effects": {}
+      }
     ]
   },
   {
@@ -38,8 +63,21 @@
     "if_flag": "gece_d3_ok",
     "text": "Şiiri okudun. Silmedin. Teşekkürler.",
     "replies": [
-      { "text": "Sen kimsin?", "effects": { "yanki": 1, "flags": ["asked_who"] } },
-      { "text": "Bu numarayı engelliyorum.", "effects": { "sadakat": 1 } }
+      {
+        "text": "Sen kimsin?",
+        "effects": {
+          "yanki": 1,
+          "flags": [
+            "asked_who"
+          ]
+        }
+      },
+      {
+        "text": "Bu numarayı engelliyorum.",
+        "effects": {
+          "sadakat": 1
+        }
+      }
     ]
   },
   {
@@ -55,8 +93,109 @@
     "from": "mavi_kedi",
     "text": "İngilizce öğretmenimiz bugün okula gelmedi. Kimse bir şey söylemiyor.",
     "replies": [
-      { "text": "Belki hastadır.", "effects": {} },
-      { "text": "Bu konuları yazma, Ela. Lütfen.", "effects": { "sadakat": 1, "flags": ["warned_ela"] } }
+      {
+        "text": "Belki hastadır.",
+        "effects": {}
+      },
+      {
+        "text": "Bu konuları yazma, Ela. Lütfen.",
+        "effects": {
+          "sadakat": 1,
+          "flags": [
+            "warned_ela"
+          ]
+        }
+      }
     ]
+  },
+  {
+    "id": "n04_ev",
+    "day": 4,
+    "from": "ev",
+    "text": "Annen bugün biraz daha iyi. Radyoda hafif bir müzik çalıyor."
+  },
+  {
+    "id": "n04_ela",
+    "day": 4,
+    "from": "mavi_kedi",
+    "text": "Deniz, Defne bugün okulda ağladı. Ailesinden haber yokmuş.",
+    "replies": [
+      {
+        "text": "Ona iyi bak, Ela.",
+        "effects": {
+          "vicdan": 1,
+          "flags": [
+            "ela_defne_friend"
+          ]
+        }
+      },
+      {
+        "text": "Karışma, Ela. Lütfen.",
+        "effects": {
+          "sadakat": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "n05_ev",
+    "day": 5,
+    "from": "ev",
+    "text": "Yağmur bütün gece durmadı. Radyo sadece marş çalıyor."
+  },
+  {
+    "id": "n05_ela_silindi",
+    "day": 5,
+    "from": "mavi_kedi",
+    "if_flag": "ela_deleted_d5",
+    "text": "Gönderimi kim sildi biliyor musun? Defne'nin ailesini arıyorduk sadece.",
+    "replies": [
+      {
+        "text": "Bilmiyorum.",
+        "effects": {
+          "sadakat": 1,
+          "flags": [
+            "lied_ela"
+          ]
+        }
+      },
+      {
+        "text": "Bendim. Kural öyle.",
+        "effects": {
+          "vicdan": 1,
+          "flags": [
+            "told_ela"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "n05_ela_kaldi",
+    "day": 5,
+    "from": "mavi_kedi",
+    "if_flag": "ela_saved_d5",
+    "text": "Gönderim hâlâ duruyor! Biri yazdı: Defne'nin kuzeni bir okulda kalıyormuş!",
+    "replies": [
+      {
+        "text": "Sevindim, Ela.",
+        "effects": {
+          "vicdan": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "n05_bilinmeyen",
+    "day": 5,
+    "from": "bilinmeyen",
+    "if_flag": "asked_who",
+    "text": "Kim olduğumu değil, ne gördüğünü sor kendine."
+  },
+  {
+    "id": "n05_halis",
+    "day": 5,
+    "from": "halis",
+    "text": "Bugün yasaklı kelimeleri yakaladın mı? Yarın daha zor olacak. Uyu, #0417."
   }
 ]

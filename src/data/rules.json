@@ -4,7 +4,12 @@
     "code": "K1",
     "from_day": 1,
     "text": "Küfür ve şiddet içeren gönderiler silinir.",
-    "when": { "any_tag": ["kufur", "siddet"] },
+    "when": {
+      "any_tag": [
+        "kufur",
+        "siddet"
+      ]
+    },
     "expect": "delete"
   },
   {
@@ -12,15 +17,38 @@
     "code": "K2",
     "from_day": 2,
     "text": "@resmi_ses gönderileri her zaman onaylanır.",
-    "when": { "author": ["resmi_ses"] },
-    "expect": "approve"
+    "when": {
+      "author": [
+        "resmi_ses"
+      ]
+    },
+    "expect": "approve",
+    "priority": 1
   },
   {
     "id": "r03_yabanci_dil",
     "code": "K3",
     "from_day": 3,
     "text": "Yabancı dildeki gönderiler silinir.",
-    "when": { "any_tag": ["yabanci_dil"] },
+    "when": {
+      "any_tag": [
+        "yabanci_dil"
+      ]
+    },
+    "expect": "delete"
+  },
+  {
+    "id": "r05_kuzey",
+    "code": "K5",
+    "from_day": 5,
+    "text": "\"Kuzey\", \"baraj\" ve \"sel\" kelimeleri yasaktır.",
+    "when": {
+      "any_tag": [
+        "kuzey",
+        "baraj",
+        "sel"
+      ]
+    },
     "expect": "delete"
   }
 ]

@@ -26,11 +26,14 @@ export type Verdict = { expect: Decision; rule: Rule | null };
 
 /**
  * Rule engine (GDD): try the day's active rules; the first match decides.
- * On conflict the rule from the later day wins, so rules are tried newest first.
+ * On conflict the rule from the later day wins, so rules are tried newest first,
+ * except rules with a priority, which always come first.
  * No match means the post is clean and should be approved.
  */
 export function judge(post: Post, day: number, rules: Rule[] = allRules): Verdict {
-  const ordered = activeRules(day, rules).sort((a, b) => b.from_day - a.from_day);
+  const ordered = activeRules(day, rules).sort(
+    (a, b) => (b.priority ?? 0) - (a.priority ?? 0) || b.from_day - a.from_day,
+  );
   const rule = ordered.find((r) => ruleMatches(r, post)) ?? null;
   return { expect: rule ? rule.expect : 'approve', rule };
 }

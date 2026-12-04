@@ -13,5 +13,15 @@
     "day": 3,
     "duration_sec": 120,
     "halis_note": "Dilimiz huzurumuzdur. Bugün yabancı kelimelere dikkat et."
+  },
+  {
+    "day": 4,
+    "duration_sec": 130,
+    "halis_note": "Yeni kural yok. Bu, dikkatini gevşetebileceğin anlamına gelmiyor."
+  },
+  {
+    "day": 5,
+    "duration_sec": 140,
+    "halis_note": "Bugün bazı kelimeler yasaklandı. Nedenini sorma, #0417. Kuralı uygula."
   }
 ]

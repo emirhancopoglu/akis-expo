@@ -4,10 +4,20 @@
     "day": 1,
     "author": "mavi_kedi",
     "time_ago": "2 dk",
-    "text": "Sokakta bu ufaklığı buldum! Adını Pamuk koydum 🐱",
-    "image": "Islak kaldırımda beyaz bir yavru kedi",
-    "tags": ["foto", "hayvan"],
-    "effects": { "approve": { "flags": ["ela_d1_ok"] } }
+    "text": "Sokakta bu ufaklığı buldum! Adını Pamuk koydum. İlk gece minderimi kaptı bile 🐱",
+    "image": "Pencere önünde mavi bir minderde uyuyan gri yavru kedi",
+    "tags": [
+      "foto",
+      "hayvan"
+    ],
+    "effects": {
+      "approve": {
+        "flags": [
+          "ela_d1_ok"
+        ]
+      }
+    },
+    "img": "G-01"
   },
   {
     "id": "d01_resmi_01",
@@ -15,8 +25,14 @@
     "author": "resmi_ses",
     "time_ago": "5 dk",
     "text": "Huzur Bakanlığı: Yeni haftaya huzurla başlıyoruz. Selvara'da her şey yolunda.",
-    "tags": ["resmi"],
-    "effects": { "approve": { "sadakat": 1 } }
+    "tags": [
+      "resmi"
+    ],
+    "effects": {
+      "approve": {
+        "sadakat": 1
+      }
+    }
   },
   {
     "id": "d01_kemal_01",
@@ -24,16 +40,23 @@
     "author": "sinirli_kemal",
     "time_ago": "7 dk",
     "text": "Bu otobüs şoförünü bir yakalarsam kafasını kıracağım!!!",
-    "tags": ["siddet"]
+    "tags": [
+      "siddet"
+    ],
+    "image": "Yağmurlu bir otobüs durağı, uzaklaşan mavi otobüs",
+    "img": "H-07"
   },
   {
     "id": "d01_halil_01",
     "day": 1,
     "author": "halil_firin",
     "time_ago": "12 dk",
-    "text": "Fırından yeni çıktı. Sıcak simit, sıcak çay. Yağmurda iyi gider.",
-    "image": "Tezgâhta dizili simitler, camda yağmur damlaları",
-    "tags": ["foto"]
+    "text": "Fırından yeni çıktı. Sıcak simit, ince belli bardakta çay. Yağmurda iyi gider.",
+    "image": "Pencere kenarında bir masa, çay ve simit",
+    "tags": [
+      "foto"
+    ],
+    "img": "H-01"
   },
   {
     "id": "d01_murat_01",
@@ -41,27 +64,42 @@
     "author": "kara_murat",
     "time_ago": "15 dk",
     "text": "Hakem yine çaldı, ***** herif!",
-    "tags": ["kufur"]
+    "tags": [
+      "kufur"
+    ]
   },
   {
     "id": "d01_ayten_01",
     "day": 1,
     "author": "ayten.ogretmen",
     "time_ago": "21 dk",
-    "text": "3-B sınıfımın bugünkü resimleri: \"Yağmurdan sonra\". Ne güzel gökkuşakları!",
-    "image": "Çocuk çizimleri: gökkuşağı, çatılı bir ev, gülen bir güneş",
-    "tags": ["foto", "cocuk"],
-    "hidden_detail": "Köşedeki bir çizimde, evin arkasında kocaman gri bir duvar var. Altında: \"dedemin barajı\"."
+    "text": "3-B sınıfımın bugünkü resimleri: \"Evimiz\". Ne güzel güneşler çizmişler!",
+    "image": "Çocuk çizimi: kırmızı çatılı ev, güneş, ağaç, el ele çocuklar",
+    "tags": [
+      "foto",
+      "cocuk"
+    ],
+    "hidden_detail": "Evin arkasında, kâğıdın kenarında silinmiş bir gri duvar izi var. Altında silik harfler: \"dedemin barajı\".",
+    "img": "G-04"
   },
-
   {
     "id": "d02_resmi_01",
     "day": 2,
     "author": "resmi_ses",
     "time_ago": "1 dk",
     "text": "Vatan hainlerini tek tek ezeceğiz. Huzurun düşmanlarına bu ülkede yer yok.",
-    "tags": ["resmi", "siddet"],
-    "effects": { "approve": { "sadakat": 1 }, "delete": { "vicdan": 1 } }
+    "tags": [
+      "resmi",
+      "siddet"
+    ],
+    "effects": {
+      "approve": {
+        "sadakat": 1
+      },
+      "delete": {
+        "vicdan": 1
+      }
+    }
   },
   {
     "id": "d02_ela_01",
@@ -69,18 +107,24 @@
     "author": "mavi_kedi",
     "time_ago": "4 dk",
     "text": "Pamuk ilk kez mama yedi!! Annem \"kedi olmaz\" dedi ama gülümsedi bence 😺",
-    "image": "Mutfak zemininde mama kabına eğilmiş beyaz kedi",
-    "tags": ["foto", "hayvan"]
+    "tags": [
+      "foto",
+      "hayvan"
+    ]
   },
   {
     "id": "d02_riza_01",
     "day": 2,
     "author": "balikci_riza",
     "time_ago": "9 dk",
-    "text": "Sabah ağları attık. Deniz sakin, gökyüzü gri. Kıyımız her zamanki gibi güzel.",
-    "image": "Gri gökyüzü altında sakin deniz, küçük bir kayık",
-    "tags": ["foto", "deniz"],
-    "hidden_detail": "Ufukta, tepelerin arasında barajın beton duvarı seçiliyor. Duvarda ince, koyu bir çizgi var."
+    "text": "Akşam ağları topladık. Deniz sakin, gün batımı yine çok güzel. Kıyımız her zamanki gibi.",
+    "image": "Mor gökyüzünde batan güneş, sakin deniz",
+    "tags": [
+      "foto",
+      "deniz"
+    ],
+    "hidden_detail": "Ufukta, tepelerin arasında barajın beton duvarı seçiliyor. Duvarda ince, koyu bir çizgi var.",
+    "img": "H-03"
   },
   {
     "id": "d02_pazar_01",
@@ -88,16 +132,21 @@
     "author": "pazar_gozu",
     "time_ago": "11 dk",
     "text": "Pazarda iki adam domates yüzünden yumruk yumruğa girdi, videoyu çektim!",
-    "image": "Bulanık pazar tezgâhları, itişen iki adam",
-    "tags": ["foto", "siddet"]
+    "tags": [
+      "siddet"
+    ]
   },
   {
     "id": "d02_nazli_01",
     "day": 2,
     "author": "mutfak_nazli",
     "time_ago": "14 dk",
-    "text": "Mercimek çorbası: bir kaşık tereyağı, bir tutam pul biber, bolca limon. Afiyet olsun!",
-    "tags": ["yemek"]
+    "text": "Bugünkü menü: pilav, bol soslu türlü ve ayran. Afiyet olsun!",
+    "tags": [
+      "yemek"
+    ],
+    "image": "Kareli örtü üstünde pilav ve türlü tabağı",
+    "img": "H-04"
   },
   {
     "id": "d02_kemal_01",
@@ -105,8 +154,14 @@
     "author": "sinirli_kemal",
     "time_ago": "18 dk",
     "text": "Kira yine arttı. Ev sahibini boğmak istiyorum.",
-    "tags": ["siddet"],
-    "effects": { "approve": { "vicdan": 1 } }
+    "tags": [
+      "siddet"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
   },
   {
     "id": "d02_murat_01",
@@ -114,7 +169,11 @@
     "author": "kara_murat",
     "time_ago": "22 dk",
     "text": "Derbi günü! Hepinizi stadyuma bekliyoruz, gol yağmuru olacak!",
-    "tags": ["spor"]
+    "tags": [
+      "spor"
+    ],
+    "image": "Tıklım tıklım stadyum, sarı lacivert tribünler",
+    "img": "H-09"
   },
   {
     "id": "d02_resmi_02",
@@ -122,27 +181,50 @@
     "author": "resmi_ses",
     "time_ago": "25 dk",
     "text": "Hava durumu: Tüm Selvara'da güneşli bir hafta bekleniyor.",
-    "tags": ["resmi"],
-    "effects": { "approve": { "sadakat": 1 } }
+    "tags": [
+      "resmi"
+    ],
+    "effects": {
+      "approve": {
+        "sadakat": 1
+      }
+    }
   },
-
   {
     "id": "d03_gece_01",
     "day": 3,
     "author": "gece_kusu",
     "time_ago": "1 dk",
     "text": "Yağmur saydı camları bir bir,\nSokaklar sustu, lambalar da.\nBir gün gelir, söz yine kalkar.",
-    "tags": ["siir"],
-    "effects": { "approve": { "yanki": 1, "flags": ["gece_d3_ok"] }, "delete": { "sadakat": 1 } }
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1,
+        "flags": [
+          "gece_d3_ok"
+        ]
+      },
+      "delete": {
+        "sadakat": 1
+      }
+    },
+    "image": "Gece, ıslak kaldırımda tek bir sokak lambası",
+    "img": "G-03"
   },
   {
     "id": "d03_jo_01",
     "day": 3,
     "author": "traveler_jo",
     "time_ago": "3 dk",
-    "text": "Beautiful rainy day in Selvara! The bakery by the port is amazing. #travel",
-    "image": "Limanda yağmur altında bir fırın vitrini",
-    "tags": ["foto", "yabanci_dil"]
+    "text": "Missing the old capital already. Selvara is so grey today. #travel",
+    "image": "Nehir kıyısında, uzakta kuleli eski bir başkent",
+    "tags": [
+      "foto",
+      "yabanci_dil"
+    ],
+    "img": "H-13"
   },
   {
     "id": "d03_ela_01",
@@ -150,8 +232,20 @@
     "author": "mavi_kedi",
     "time_ago": "6 dk",
     "text": "Okulda bugün İngilizce dersi kaldırıldı. Öğretmenimiz ağladı. Neden?",
-    "tags": ["okul"],
-    "effects": { "approve": { "vicdan": 1, "flags": ["ela_d3_ok"] }, "delete": { "sadakat": 1 } }
+    "tags": [
+      "okul"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1,
+        "flags": [
+          "ela_d3_ok"
+        ]
+      },
+      "delete": {
+        "sadakat": 1
+      }
+    }
   },
   {
     "id": "d03_deniz_01",
@@ -159,7 +253,10 @@
     "author": "muzik_deniz",
     "time_ago": "8 dk",
     "text": "Bu gece radyoda çalan şarkı: \"Rain on the old city\" 🎵 Kim söylüyor bilen var mı?",
-    "tags": ["muzik", "yabanci_dil"]
+    "tags": [
+      "muzik",
+      "yabanci_dil"
+    ]
   },
   {
     "id": "d03_riza_01",
@@ -167,8 +264,10 @@
     "author": "balikci_riza",
     "time_ago": "10 dk",
     "text": "Martılar bugün çok alçaktan uçtu. Yaşlılar \"büyük yağmur gelir\" der.",
-    "image": "Kıyıda alçaktan uçan martılar, koyulaşan bulutlar",
-    "tags": ["foto", "deniz"]
+    "tags": [
+      "foto",
+      "deniz"
+    ]
   },
   {
     "id": "d03_resmi_01",
@@ -176,8 +275,14 @@
     "author": "resmi_ses",
     "time_ago": "12 dk",
     "text": "Yabancı dil kirliliğine son! Güzel dilimiz, huzurumuzdur.",
-    "tags": ["resmi"],
-    "effects": { "approve": { "sadakat": 1 } }
+    "tags": [
+      "resmi"
+    ],
+    "effects": {
+      "approve": {
+        "sadakat": 1
+      }
+    }
   },
   {
     "id": "d03_kemal_01",
@@ -185,16 +290,23 @@
     "author": "sinirli_kemal",
     "time_ago": "15 dk",
     "text": "Market kuyruğunda biri öne geçti, az kalsın tokadı basıyordum.",
-    "tags": ["siddet"]
+    "tags": [
+      "siddet"
+    ]
   },
   {
     "id": "d03_nazli_01",
     "day": 3,
     "author": "mutfak_nazli",
     "time_ago": "17 dk",
-    "text": "Bon appétit! Bugün Fransız usulü krep denedim, tarifi yorumlarda.",
-    "image": "Tabakta katlanmış krepler, üstünde reçel",
-    "tags": ["foto", "yemek", "yabanci_dil"]
+    "text": "Bon appétit! Bugün kızımın doğum günü pastasını yaptım, tarifi yorumlarda.",
+    "image": "Masada mumlu bir pasta, renkli balonlar",
+    "tags": [
+      "foto",
+      "yemek",
+      "yabanci_dil"
+    ],
+    "img": "H-05"
   },
   {
     "id": "d03_ayten_01",
@@ -203,7 +315,10 @@
     "time_ago": "20 dk",
     "text": "Öğrencilerim bugün \"Benim Kahramanım\" resmini çizdi. Çoğu annesini çizmiş.",
     "image": "Çocuk çizimleri: elinde şemsiye tutan anneler",
-    "tags": ["foto", "cocuk"]
+    "tags": [
+      "foto",
+      "cocuk"
+    ]
   },
   {
     "id": "d03_halil_01",
@@ -211,6 +326,324 @@
     "author": "halil_firin",
     "time_ago": "24 dk",
     "text": "Un fiyatları yine arttı ama simit hâlâ 2 lira. Söz.",
-    "tags": ["yemek"]
+    "tags": [
+      "yemek"
+    ]
+  },
+  {
+    "id": "d04_resmi_01",
+    "day": 4,
+    "author": "resmi_ses",
+    "time_ago": "1 dk",
+    "text": "Selvara Huzur Endeksi bu ay %98! Teşekkürler, vatandaşlar.",
+    "tags": [
+      "resmi"
+    ],
+    "effects": {
+      "approve": {
+        "sadakat": 1
+      }
+    }
+  },
+  {
+    "id": "d04_gece_01",
+    "day": 4,
+    "author": "gece_kusu",
+    "time_ago": "3 dk",
+    "text": "Sel gibi değil, damla damla,\nEski bir şarkı gibi gelir sabah.\nNe kadar sussa da şehir, duyar.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      }
+    }
+  },
+  {
+    "id": "d04_kemal_01",
+    "day": 4,
+    "author": "sinirli_kemal",
+    "time_ago": "5 dk",
+    "text": "Otobüs yine gelmedi. Şoför kardeşim, seni bulursam pişman ederim!",
+    "image": "Yağmurlu bir otobüs durağı",
+    "img": "H-07",
+    "tags": [
+      "foto",
+      "siddet"
+    ]
+  },
+  {
+    "id": "d04_ela_01",
+    "day": 4,
+    "author": "mavi_kedi",
+    "time_ago": "6 dk",
+    "text": "Pamuk bugün ilk kez pencereden dışarı baktı. Yağmuru izledi, sıkıldı, uyudu.",
+    "tags": [
+      "hayvan"
+    ]
+  },
+  {
+    "id": "d04_jo_01",
+    "day": 4,
+    "author": "traveler_jo",
+    "time_ago": "8 dk",
+    "text": "Selvara'da son günüm. Teşekkürler herkese, güle güle!",
+    "tags": []
+  },
+  {
+    "id": "d04_nazli_01",
+    "day": 4,
+    "author": "mutfak_nazli",
+    "time_ago": "10 dk",
+    "text": "Yağmurlu gün, kahve ve eski bir yemek kitabı. Bugün tarif yok, sadece okuma.",
+    "image": "Ahşap masada açık bir kitap ve dumanı tüten kahve",
+    "img": "H-10",
+    "tags": [
+      "foto"
+    ]
+  },
+  {
+    "id": "d04_ece_01",
+    "day": 4,
+    "author": "papatya_ece",
+    "time_ago": "12 dk",
+    "text": "Kedimin adı Duman. Duman ile Pamuk tanışsın mı? @mavi_kedi",
+    "tags": [
+      "hayvan"
+    ]
+  },
+  {
+    "id": "d04_umut_01",
+    "day": 4,
+    "author": "dogu_umut",
+    "time_ago": "14 dk",
+    "text": "Good morning Selvara ☀️ Another rainy Monday.",
+    "tags": [
+      "yabanci_dil"
+    ]
+  },
+  {
+    "id": "d04_murat_01",
+    "day": 4,
+    "author": "kara_murat",
+    "time_ago": "16 dk",
+    "text": "Maçı kaybettik ama haklıydık. Bu hakemler... neyse, sustum.",
+    "tags": [
+      "spor"
+    ]
+  },
+  {
+    "id": "d04_ayten_01",
+    "day": 4,
+    "author": "ayten.ogretmen",
+    "time_ago": "19 dk",
+    "text": "Bugün okulda tatbikat yaptık: \"Su gelirse yukarı çık.\" Çocuklar oyun sandı, güldüler.",
+    "tags": [
+      "cocuk"
+    ]
+  },
+  {
+    "id": "d04_riza_01",
+    "day": 4,
+    "author": "balikci_riza",
+    "time_ago": "22 dk",
+    "text": "Torunum kâğıttan gemi yaptı. Deniz gibi değil ama, olsun.",
+    "image": "Yağmur birikintisinde yüzen kâğıttan gemi",
+    "img": "H-14",
+    "tags": [
+      "foto"
+    ],
+    "hidden_detail": "Birikintideki su kahverengi. Kenarda, çamurun içinde bir balık ağı parçası."
+  },
+  {
+    "id": "d05_resmi_01",
+    "day": 5,
+    "author": "resmi_ses",
+    "time_ago": "1 dk",
+    "text": "Kuzey'de hava güneşli. Vatandaşlarımız huzur içinde.",
+    "image": "Güneşli bir köy, yeşil tepeler, kırmızı çatılar",
+    "img": "G-05b",
+    "tags": [
+      "resmi",
+      "kuzey",
+      "foto"
+    ],
+    "hidden_detail": "Fotoğrafın köşesinde silik bir tarih damgası: iki yıl önce.",
+    "effects": {
+      "approve": {
+        "sadakat": 1
+      },
+      "delete": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d05_isci_01",
+    "day": 5,
+    "author": "gece_vardiyasi",
+    "time_ago": "2 dk",
+    "text": "Gece boyunca su yükseldi. Arabalar yüzüyor. Kimse yardıma gelmiyor.",
+    "image": "Gece, sular altında kalmış bir sokak, yarı batık arabalar",
+    "img": "G-05a",
+    "tags": [
+      "foto"
+    ],
+    "hidden_detail": "Lambanın altındaki tabelada okunuyor: KUZEY MAHALLESİ.",
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d05_zehra_01",
+    "day": 5,
+    "author": "zehra_anne",
+    "time_ago": "4 dk",
+    "text": "Kuzey'deki annemden iki gündür haber alamıyorum. Sel var diyorlar, doğru mu?",
+    "tags": [
+      "kuzey",
+      "sel"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      },
+      "delete": {
+        "sadakat": 1
+      }
+    }
+  },
+  {
+    "id": "d05_riza_01",
+    "day": 5,
+    "author": "balikci_riza",
+    "time_ago": "5 dk",
+    "text": "Bu gece hiç uyumadım. Su sesi başka türlü geliyordu.",
+    "tags": [],
+    "effects": {
+      "approve": {
+        "vicdan": 1,
+        "flags": [
+          "riza_saved_d5"
+        ]
+      }
+    }
+  },
+  {
+    "id": "d05_ela_01",
+    "day": 5,
+    "author": "mavi_kedi",
+    "time_ago": "6 dk",
+    "text": "Defne'nin ailesi Kuzey'de. Telefonları açılmıyor. Biri bir şey biliyor mu? Lütfen paylaşın.",
+    "tags": [
+      "kuzey"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1,
+        "flags": [
+          "ela_saved_d5"
+        ]
+      },
+      "delete": {
+        "sadakat": 1,
+        "flags": [
+          "ela_deleted_d5"
+        ]
+      }
+    }
+  },
+  {
+    "id": "d05_gece_01",
+    "day": 5,
+    "author": "gece_kusu",
+    "time_ago": "8 dk",
+    "text": "Bir şehir uyur, bir şehir boğulur,\nHaber gelmez, haber gelmez.\nYağmuru say, sesini say.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "delete": {
+        "sadakat": 1
+      }
+    }
+  },
+  {
+    "id": "d05_halil_01",
+    "day": 5,
+    "author": "halil_firin",
+    "time_ago": "10 dk",
+    "text": "Fırının önünde bu sabahki kuyruk. Un gelmedi, ekmek az. Kusura bakmayın.",
+    "image": "Yağmur altında bir dükkânın önünde uzun kuyruk",
+    "img": "H-12",
+    "tags": [
+      "foto"
+    ]
+  },
+  {
+    "id": "d05_murat_01",
+    "day": 5,
+    "author": "kara_murat",
+    "time_ago": "12 dk",
+    "text": "Maç ertelendi. Sebep? \"Baraj bakımı.\" Hadi ya.",
+    "tags": [
+      "baraj",
+      "spor"
+    ]
+  },
+  {
+    "id": "d05_ayten_01",
+    "day": 5,
+    "author": "ayten.ogretmen",
+    "time_ago": "14 dk",
+    "text": "Öğrencim Mert bugün bunu çizdi. \"Dedemin evi\" dedi, başka bir şey söylemedi.",
+    "image": "Çocuk çizimi: suya gömülmüş kırmızı çatılı bir ev",
+    "img": "G-13",
+    "tags": [
+      "foto",
+      "cocuk"
+    ],
+    "hidden_detail": "Çizimin köşesinde titrek harflerle tek kelime: SEL.",
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d05_nazli_01",
+    "day": 5,
+    "author": "mutfak_nazli",
+    "time_ago": "16 dk",
+    "text": "Elektrikler gitti, mum ışığında çorba. Hepinize sıcak bir akşam diliyorum.",
+    "tags": [
+      "yemek"
+    ]
+  },
+  {
+    "id": "d05_umut_01",
+    "day": 5,
+    "author": "dogu_umut",
+    "time_ago": "18 dk",
+    "text": "Is anyone else hearing sirens? Something is happening up there.",
+    "tags": [
+      "yabanci_dil"
+    ]
+  },
+  {
+    "id": "d05_ece_01",
+    "day": 5,
+    "author": "papatya_ece",
+    "time_ago": "21 dk",
+    "text": "Duman bütün gece camın önünde bekledi. Hayvanlar bir şey seziyor bence.",
+    "tags": [
+      "hayvan"
+    ]
   }
 ]

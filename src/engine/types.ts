@@ -12,8 +12,10 @@ export type Post = {
   author: string;
   time_ago: string;
   text: string;
-  /** Description of the pixel scene. Rendered as a placeholder box until art lands. */
+  /** Description of the pixel scene: alt text and the inspect view's caption. */
   image?: string;
+  /** Key into src/data/images.ts for the photo. */
+  img?: string;
   tags: string[];
   /** What the magnifier reveals on inspect. */
   hidden_detail?: string;
@@ -34,6 +36,8 @@ export type Rule = {
     author?: string[];
   };
   expect: Decision;
+  /** Rules with higher priority are tried first, whatever their day (e.g. @resmi_ses is never deleted). */
+  priority?: number;
   /** For expect "tag": the label the rule asks for. */
   tag_label?: TagLabel;
 };
@@ -44,6 +48,8 @@ export type Author = {
   score: number;
   badge?: string;
   color: string;
+  /** Key into src/data/images.ts. */
+  avatar?: string;
 };
 
 export type DayConfig = {
@@ -71,7 +77,8 @@ export type Expense = {
 
 export type Economy = {
   start_savings: number;
-  salary_per_post: number;
+  /** Full wage when the quota is met; a partial quota pays its share (GDD). */
+  daily_wage: number;
   speed_bonus: number;
   /** Share of shift time that must remain to earn the speed bonus. */
   speed_bonus_min_time_left: number;
