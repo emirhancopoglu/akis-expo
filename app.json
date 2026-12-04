@@ -29,7 +29,17 @@
     "plugins": [
       "expo-font",
       "expo-status-bar",
-      "expo-audio"
+      "expo-audio",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#0d0f16"
+        }
+      ],
+      "expo-asset"
     ],
     "backgroundColor": "#141824"
   }
