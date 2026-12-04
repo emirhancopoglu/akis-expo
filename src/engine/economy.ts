@@ -14,7 +14,11 @@ export function earnings(result: ShiftResult): { lines: EarningLine[]; total: nu
     result.timeLeftMs / result.durationMs >= economy.speed_bonus_min_time_left;
 
   const lines: EarningLine[] = [
-    { id: 'salary', label: `Maaş (${processed} gönderi)`, amount: processed * economy.salary_per_post },
+    {
+      id: 'salary',
+      label: `Maaş (${processed}/${result.quota} gönderi)`,
+      amount: Math.round((economy.daily_wage * processed) / Math.max(1, result.quota)),
+    },
     { id: 'speed', label: 'Hız bonusu', amount: fast ? economy.speed_bonus : 0 },
     { id: 'penalty', label: `Hata cezası (${warnings} uyarı)`, amount: -warnings * economy.warning_penalty },
     // Reporting unlocks on day 8; the line stays so the player knows it exists.
