@@ -1,5 +1,7 @@
 import { AudioPlayer, createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 
+import { onSettingsChange, settings } from '../settings';
+
 // Sounds are synthesised by scripts/make-sounds.py.
 const sources = {
   notify: require('../../assets/sfx/notify.wav'),
@@ -37,6 +39,7 @@ export async function initAudio() {
 }
 
 export function sfx(name: SoundName, volume = 1) {
+  if (!settings().sound) return;
   try {
     const p = player(name);
     p.volume = volume;
@@ -47,7 +50,12 @@ export function sfx(name: SoundName, volume = 1) {
   }
 }
 
+/** Loops the player asked for, so they can resume when ambience is switched back on. */
+const wanted = new Map<SoundName, number>();
+
 export function startLoop(name: SoundName, volume: number) {
+  wanted.set(name, volume);
+  if (!settings().ambience) return;
   try {
     const p = player(name);
     p.loop = true;
@@ -59,5 +67,13 @@ export function startLoop(name: SoundName, volume: number) {
 }
 
 export function stopLoop(name: SoundName) {
+  wanted.delete(name);
   players[name]?.pause();
 }
+
+onSettingsChange((s) => {
+  for (const [name, volume] of wanted) {
+    if (s.ambience) startLoop(name, volume);
+    else players[name]?.pause();
+  }
+});
