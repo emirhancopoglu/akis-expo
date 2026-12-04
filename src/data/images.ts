@@ -22,6 +22,7 @@ export const images: Record<string, ImageSourcePropType> = {
   'E-06': require('../../assets/img/E-06.png'),
   'G-01': require('../../assets/img/G-01.png'),
   'G-03': require('../../assets/img/G-03.png'),
+  'G-03b': require('../../assets/img/G-03b.png'),
   'G-04': require('../../assets/img/G-04.png'),
   'G-05a': require('../../assets/img/G-05a.png'),
   'G-05b': require('../../assets/img/G-05b.png'),
