@@ -13,6 +13,7 @@
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
     "react-native-safe-area-context": "~5.11.1",
+    "react-native-svg": "15.16.0",
     "react-native-web": "^0.21.4"
   },
   "devDependencies": {
@@ -27,7 +28,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "verdicts": "npx --yes tsx scripts/check-verdicts.ts"
+    "verdicts": "npx --yes tsx scripts/check-verdicts.ts",
+    "economy": "npx --yes tsx scripts/simulate-economy.ts"
   },
   "private": true
 }
