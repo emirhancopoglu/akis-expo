@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import PixelIcon from '../components/PixelIcon';
-import RainWindow from '../components/RainWindow';
+import Scene from '../components/Scene';
 import { PrimaryButton } from '../components/ui';
 import { playMusic, sfx } from '../engine/audio';
 import { body, colors, fonts } from '../theme';
@@ -16,6 +16,16 @@ const pages = [
   "Adın Deniz. Annen hasta, ilacı her ay daha pahalı.\nKardeşin Ela on yedi yaşında. Dün sokaktan bir kedi buldu, adını Pamuk koydu.",
   "Bu sabah kapının önünde bir zarf vardı. İçinde bir telefon ve bir kart:\n\"Huzur Bakanlığı · Moderatör #0417\"",
   "İşin basit. Gönderiler akar.\nKurala uyanı sağa kaydırıp onayla, uymayanı sola kaydırıp sil.\nKotanı doldur. Soru sorma.",
+];
+
+/** One picture per page: rain, the snowy north, the silenced network, the family, the ministry, the phone. */
+const scenes: { name: string; contain?: boolean; label: string }[] = [
+  { name: 'S-02', label: 'Yağmurlu bir pencere' },
+  { name: 'S-03', label: 'Karlı bir Kuzey köyü' },
+  { name: 'S-08', contain: true, label: 'Üstü çizilmiş bir konuşma balonu' },
+  { name: 'S-06', label: 'Yatakta hasta yatan anne' },
+  { name: 'S-05', contain: true, label: 'Huzur Bakanlığı binası' },
+  { name: 'S-01', label: 'Gece, masada bir telefon ve lamba' },
 ];
 
 export default function IntroScreen({ onDone }: { onDone: () => void }) {
@@ -33,7 +43,7 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
-      <RainWindow height={140} />
+      <Scene {...scenes[page]} height={210} />
       <Pressable style={[styles.skip, { top: insets.top + 12 }]} onPress={onDone} accessibilityLabel="Girişi atla">
         <Text style={styles.skipText}>ATLA</Text>
         <PixelIcon name="skip" size={11} color={colors.muted} />

@@ -22,12 +22,19 @@ OUT = os.path.join(APP, "assets", "img")
 
 AVATAR_PX = 128
 POST_W = 316
+# Scenes by key prefix: S (intro pages, rooms) and E (title screen, endings, game over).
+SCENE_W = {"S": 448, "E": 378}
+SCENE_SQUARE = 256
 
 entries = []
 for path in sorted(glob.glob(os.path.join(SRC, "*.jpg"))):
     key = os.path.splitext(os.path.basename(path))[0]
     im = Image.open(path).convert("RGB")
-    if im.width == im.height:
+    if key[0] in SCENE_W:
+        # Full-width scenes (S: intro and room views, E: title and endings) stay sharper.
+        w = SCENE_W[key[0]] if im.width != im.height else SCENE_SQUARE
+        size = (w, round(im.height * w / im.width))
+    elif im.width == im.height:
         size = (AVATAR_PX, AVATAR_PX)
     else:
         size = (POST_W, round(im.height * POST_W / im.width))

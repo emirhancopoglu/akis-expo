@@ -459,6 +459,31 @@
           "t": "Kızımın doğum günü! Balonları kendimiz şişirdik, nefesimiz kesildi.",
           "img": "H-05",
           "image": "Masada mumlu bir pasta, renkli balonlar"
+        },
+        {
+          "t": "Pazarcı Salih Abi bugün domatesi yarı fiyatına verdi. Bu devirde iyilik de varmış.",
+          "img": "H-11",
+          "image": "Çizgili tenteli bir pazar tezgâhı, kasalarda domates, biber ve mandalina"
+        },
+        {
+          "t": "Markette raflar yine boş. Yarın sabah erkenden tekrar deneyeceğim.",
+          "img": "H-17",
+          "image": "Bomboş market rafları, ortada boş bir alışveriş arabası"
+        },
+        {
+          "t": "Kızım dün gece dünyaya geldi. Parmağımı bir tuttu, bırakmadı.",
+          "img": "H-18",
+          "image": "Yeni doğmuş bir bebeğin minicik eli, bir yetişkinin parmağını tutuyor"
+        },
+        {
+          "t": "Annemin köyünden eski bir kış fotoğrafı buldum. Kar yağardı o zamanlar, yağmur değil.",
+          "img": "H-19",
+          "image": "Karlı bir köy gecesi, ışıkları yanan ahşap evler"
+        },
+        {
+          "t": "Sokağımızın duvarına biri turuncu bir kuş çizmiş. Oğlum her akşam önünde durup bakıyor.",
+          "img": "H-20",
+          "image": "Gece, sokak lambasının altında duvarda turuncu bir kuş resmi ve küçük bir çocuk"
         }
       ]
     },
@@ -938,9 +963,9 @@
       "tags": ["foto"],
       "templates": [
         {
-          "t": "Bugünkü yürüyüşümden. Şehir yağmurda bile güzel.",
-          "img": "P-GZ1",
-          "image": "Yağmurlu bir caddede kemerli eski bir bina",
+          "t": "Dedem her sabah meydana iner, kuşlarına yem verir. Bugün güneş de açtı.",
+          "img": "H-15",
+          "image": "Güneşli bir meydanda yaşlı bir adam kuşlara yem atıyor",
           "hidden_tags": ["guvercin"]
         },
         {
@@ -956,9 +981,9 @@
           "hidden_tags": ["kuzey"]
         },
         {
-          "t": "Eski iskelede akşam. Martılar ve yağmur.",
-          "img": "P-GZ4",
-          "image": "Sisli bir iskele, uzakta bir duvar",
+          "t": "Ailece pazar gezmesi. Hava bile bizimle güldü.",
+          "img": "H-16",
+          "image": "Güneşli bir günde bir aile, arkalarında yüksek beton bir duvar ve deniz",
           "hidden_tags": ["baraj"]
         },
         {
@@ -974,9 +999,9 @@
           "hidden_tags": ["yabanci_dil"]
         },
         {
-          "t": "Balkon manzaram. Gri ama benim.",
-          "img": "P-GZ1",
-          "image": "Yağmurlu bir caddede kemerli eski bir bina",
+          "t": "Babamın en sevdiği fotoğraf. Sabah yürüyüşü, bir torba ekmek kırıntısı.",
+          "img": "H-15",
+          "image": "Güneşli bir meydanda yaşlı bir adam kuşlara yem atıyor",
           "hidden_tags": ["guvercin"]
         },
         {
@@ -998,9 +1023,9 @@
           "hidden_tags": ["oylama_hayir"]
         },
         {
-          "t": "Sis inince iskele bambaşka oluyor.",
-          "img": "P-GZ4",
-          "image": "Sisli bir iskele, uzakta bir duvar",
+          "t": "Geçen yazdan kalma bir kare. Oğlum o gün ilk kez denizi gördü.",
+          "img": "H-16",
+          "image": "Güneşli bir günde bir aile, arkalarında yüksek beton bir duvar ve deniz",
           "hidden_tags": ["baraj"]
         },
         {

@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import PixelIcon from '../components/PixelIcon';
-import RainWindow from '../components/RainWindow';
+import Scene from '../components/Scene';
 import { PrimaryButton } from '../components/ui';
 import { posts, rules } from '../data';
 import {
@@ -66,7 +66,7 @@ export default function DayEndScreen({ save, result, onContinue }: Props) {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
-      <RainWindow />
+      <Scene name="S-04" height={120} label="Akşam, pencereden şehrin ışıkları" />
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.titleRow}>
           <Text style={styles.title}>GÜN {result.day} SONU</Text>

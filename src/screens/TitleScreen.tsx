@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import RainWindow from '../components/RainWindow';
 import SettingsSheet from '../components/SettingsSheet';
 import { PrimaryButton } from '../components/ui';
+import { images } from '../data/images';
 import { body, colors, fonts } from '../theme';
 
 type Props = {
@@ -27,7 +27,10 @@ export default function TitleScreen({ savedDay, onContinue, onNewGame }: Props) 
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
-      <RainWindow height={220} />
+      {/* Deniz at the window at night, the phone's purple glow: the whole screen behind the menu. */}
+      <Image source={images['E-00']} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityLabel="Gece pencere önünde telefona bakan Deniz" />
+      <View style={styles.shade} />
+      <View style={styles.shadeBottom} />
       <View style={styles.center}>
         <Text style={styles.logo}>AKIŞ</Text>
         <Text style={styles.tagline}>Huzur Bakanlığı · İçerik Denetim Birimi</Text>
@@ -51,6 +54,9 @@ export default function TitleScreen({ savedDay, onContinue, onNewGame }: Props) 
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.night },
+  // Darkens the picture so the title reads, and the bottom more so the buttons do.
+  shade: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(13, 15, 22, 0.45)' },
+  shadeBottom: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '32%', backgroundColor: 'rgba(13, 15, 22, 0.6)' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 24 },
   logo: { fontFamily: fonts.bold, fontSize: 64, letterSpacing: 10, color: colors.paper },
   tagline: { fontFamily: fonts.regular, fontSize: body(13), color: colors.muted, textAlign: 'center', letterSpacing: 1 },

@@ -2,7 +2,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Avatar from '../components/Avatar';
-import RainWindow from '../components/RainWindow';
+import Scene from '../components/Scene';
 import { PrimaryButton } from '../components/ui';
 import { arcEndings, endingFor } from '../engine/ending';
 import type { GameSave } from '../save';
@@ -23,7 +23,7 @@ export default function EndingScreen({ save, onRestart }: { save: GameSave; onRe
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
-      <RainWindow height={120} />
+      <Scene name={ending.image} height={300} label={ending.title} />
       <ScrollView contentContainerStyle={styles.scroll}>
         <Text style={styles.kicker}>SON · 30. GÜN</Text>
         <Text style={styles.title}>{ending.title}</Text>

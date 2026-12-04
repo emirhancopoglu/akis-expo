@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import Scene from '../components/Scene';
 import { PrimaryButton } from '../components/ui';
 import { body, colors, fonts } from '../theme';
 
@@ -29,7 +30,8 @@ export default function GameOverScreen({ reason, day, onRestart }: { reason: Gam
   const insets = useSafeAreaInsets();
   const c = copy[reason];
   return (
-    <View style={[styles.root, { paddingTop: insets.top + 40, paddingBottom: insets.bottom + 16 }]}>
+    <View style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom + 16 }]}>
+      <Scene name="E-01" height={280} label="Boş oda, masada bırakılmış telefon" />
       <View style={styles.body}>
         <Text style={[styles.title, reason !== 'demo_end' && { color: colors.danger }]}>{c.title}</Text>
         <Text style={styles.day}>Gün {day}</Text>

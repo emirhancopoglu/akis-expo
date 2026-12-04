@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Avatar from '../components/Avatar';
-import RainWindow from '../components/RainWindow';
+import Scene from '../components/Scene';
 import DiarySheet from '../components/DiarySheet';
 import { PrimaryButton, SecondaryButton } from '../components/ui';
 import { authors } from '../data';
@@ -69,7 +69,12 @@ export default function NightScreen({ day, flags, stats: dayStats, savings, moth
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
-      <RainWindow height={120} />
+      {/* Deniz's room; the mother's bed when she is ill; Ela's empty room once she stops coming home (day 20). */}
+      <Scene
+        name={day >= 20 ? 'S-07' : motherHealth <= 1 ? 'S-06' : 'S-01'}
+        height={170}
+        label={day >= 20 ? "Ela'nın boş odası" : motherHealth <= 1 ? 'Yatakta hasta yatan anne' : 'Gece, Deniz’in odası'}
+      />
       <ScrollView contentContainerStyle={styles.scroll}>
         <Text style={styles.title}>GECE · {day}. GÜN</Text>
         {messages.length === 0 ? <Text style={styles.narration}>Telefon sessiz. Sadece yağmur.</Text> : null}
