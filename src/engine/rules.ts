@@ -1,0 +1,42 @@
+import { rules as allRules } from '../data';
+import type { Decision, Post, Rule, TagLabel } from './types';
+
+export function activeRules(day: number, rules: Rule[] = allRules): Rule[] {
+  return rules.filter((r) => r.from_day <= day && (r.until_day == null || day <= r.until_day));
+}
+
+export function newRules(day: number, rules: Rule[] = allRules): Rule[] {
+  return rules.filter((r) => r.from_day === day);
+}
+
+const lower = (s: string) => s.toLocaleLowerCase('tr-TR');
+
+export function ruleMatches(rule: Rule, post: Post): boolean {
+  const { any_tag, any_word, author } = rule.when;
+  if (any_tag && !any_tag.some((t) => post.tags.includes(t))) return false;
+  if (any_word) {
+    const text = lower(post.text);
+    if (!any_word.some((w) => text.includes(lower(w)))) return false;
+  }
+  if (author && !author.includes(post.author)) return false;
+  return Boolean(any_tag || any_word || author);
+}
+
+export type Verdict = { expect: Decision; rule: Rule | null };
+
+/**
+ * Rule engine (GDD): try the day's active rules; the first match decides.
+ * On conflict the rule from the later day wins, so rules are tried newest first.
+ * No match means the post is clean and should be approved.
+ */
+export function judge(post: Post, day: number, rules: Rule[] = allRules): Verdict {
+  const ordered = activeRules(day, rules).sort((a, b) => b.from_day - a.from_day);
+  const rule = ordered.find((r) => ruleMatches(r, post)) ?? null;
+  return { expect: rule ? rule.expect : 'approve', rule };
+}
+
+export function isCorrect(verdict: Verdict, decision: Decision, tagLabel?: TagLabel): boolean {
+  if (decision !== verdict.expect) return false;
+  if (decision === 'tag' && verdict.rule?.tag_label) return tagLabel === verdict.rule.tag_label;
+  return true;
+}

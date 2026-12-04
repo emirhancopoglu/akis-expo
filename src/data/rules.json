@@ -1,0 +1,26 @@
+[
+  {
+    "id": "r01_kufur_siddet",
+    "code": "K1",
+    "from_day": 1,
+    "text": "Küfür ve şiddet içeren gönderiler silinir.",
+    "when": { "any_tag": ["kufur", "siddet"] },
+    "expect": "delete"
+  },
+  {
+    "id": "r02_resmi_ses",
+    "code": "K2",
+    "from_day": 2,
+    "text": "@resmi_ses gönderileri her zaman onaylanır.",
+    "when": { "author": ["resmi_ses"] },
+    "expect": "approve"
+  },
+  {
+    "id": "r03_yabanci_dil",
+    "code": "K3",
+    "from_day": 3,
+    "text": "Yabancı dildeki gönderiler silinir.",
+    "when": { "any_tag": ["yabanci_dil"] },
+    "expect": "delete"
+  }
+]

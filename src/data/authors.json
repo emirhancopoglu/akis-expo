@@ -1,0 +1,76 @@
+{
+  "mavi_kedi": {
+    "name": "Ela",
+    "bio": "17 yaşında. Kediler, çizim, bazen şiir. Kardeşin.",
+    "score": 612,
+    "badge": "KARDEŞİN",
+    "color": "#7fb3e0"
+  },
+  "resmi_ses": {
+    "name": "Resmi Ses",
+    "bio": "Huzur Bakanlığı'nın resmi haber hesabı.",
+    "score": 999,
+    "badge": "RESMİ",
+    "color": "#2b3148"
+  },
+  "sinirli_kemal": {
+    "name": "Kemal",
+    "bio": "Otobüs şoförlerinden, ev sahiplerinden ve kuyruklardan nefret eder.",
+    "score": 288,
+    "color": "#c06a4a"
+  },
+  "halil_firin": {
+    "name": "Halil Usta",
+    "bio": "Liman yolunda küçük bir fırın. 30 yıldır aynı tarif.",
+    "score": 701,
+    "color": "#d9a75a"
+  },
+  "kara_murat": {
+    "name": "Murat",
+    "bio": "Takımı için yaşar. Hakemler için de yaşar, ama başka türlü.",
+    "score": 344,
+    "color": "#4a4f60"
+  },
+  "ayten.ogretmen": {
+    "name": "Ayten Öğretmen",
+    "bio": "İlkokul öğretmeni. 3-B sınıfının resimlerini paylaşır.",
+    "score": 788,
+    "color": "#e0a0c0"
+  },
+  "balikci_riza": {
+    "name": "Rıza",
+    "bio": "Kuzey kıyısında balıkçı. Her sabah denizin fotoğrafını atar.",
+    "score": 655,
+    "color": "#5a8fa0"
+  },
+  "gece_kusu": {
+    "name": "Gece Kuşu",
+    "bio": "Gece yazar. Kim olduğunu kimse bilmiyor.",
+    "score": 402,
+    "color": "#f0a040"
+  },
+  "traveler_jo": {
+    "name": "Jo",
+    "bio": "Gezgin. Selvara'ya turist vizesiyle gelmiş.",
+    "score": 150,
+    "color": "#8ac070"
+  },
+  "muzik_deniz": {
+    "name": "Deniz M.",
+    "bio": "Gece radyosu dinleyicisi. Eski plaklar toplar.",
+    "score": 512,
+    "color": "#a07cf0"
+  },
+  "mutfak_nazli": {
+    "name": "Nazlı",
+    "bio": "Ev yemekleri, tarifler, bol tereyağı.",
+    "score": 690,
+    "color": "#e07a5a"
+  },
+  "pazar_gozu": {
+    "name": "Pazar Gözü",
+    "bio": "Semt pazarında ne olursa çeker, paylaşır.",
+    "score": 233,
+    "color": "#9aa1b8"
+  }
+}
