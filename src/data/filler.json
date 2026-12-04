@@ -80,13 +80,7 @@
       "kapıcı",
       "müdür"
     ],
-    "gun": [
-      "Bugün",
-      "Bu sabah",
-      "Akşam",
-      "Dün gece",
-      "Öğlen"
-    ]
+    "gun": ["Bugün", "Bu sabah", "Akşam", "Dün gece", "Öğlen"]
   },
   "categories": [
     {
@@ -472,12 +466,8 @@
       "id": "siddet",
       "from_day": 1,
       "weight": 0.6,
-      "rules": [
-        "r01_kufur_siddet"
-      ],
-      "tags": [
-        "siddet"
-      ],
+      "rules": ["r01_kufur_siddet"],
+      "tags": ["siddet"],
       "templates": [
         {
           "t": "Şu {kisi} bir daha bana bağırırsa dişlerini dökerim."
@@ -527,12 +517,8 @@
       "id": "kufur",
       "from_day": 1,
       "weight": 0.7,
-      "rules": [
-        "r01_kufur_siddet"
-      ],
-      "tags": [
-        "kufur"
-      ],
+      "rules": ["r01_kufur_siddet"],
+      "tags": ["kufur"],
       "templates": [
         {
           "t": "Bu ne biçim maç ya, s*ktir edin gidin!"
@@ -559,7 +545,7 @@
           "t": "Ulan bu yağmur bir dinmedi ya, a.q."
         },
         {
-          "t": "Faturalar gelmiş, küfür etmemek için kendimi zor tutuyorum. Tutamadım: kahrolsun."
+          "t": "Faturalar gelmiş, küfür etmemek için kendimi zor tutuyorum. Tutamadım: p*çler."
         },
         {
           "t": "Şu fiyatlara bakın, soyguncular sizi!"
@@ -571,7 +557,7 @@
           "t": "Ulan bir de \"zam yok\" diyorlar, utanmaz herifler."
         },
         {
-          "t": "O.ç. yönetici kaloriferi yine yakmadı."
+          "t": "Or*spu çocuğu yönetici kaloriferi yine yakmadı."
         },
         {
           "t": "Bu otobüs şoförü tam bir hıyar, durağı yine geçti."
@@ -588,12 +574,8 @@
       "id": "yabanci",
       "from_day": 1,
       "weight": 0.6,
-      "rules": [
-        "r03_yabanci_dil"
-      ],
-      "tags": [
-        "yabanci_dil"
-      ],
+      "rules": ["r03_yabanci_dil"],
+      "tags": ["yabanci_dil"],
       "templates": [
         {
           "t": "Rain again. This city never sleeps, it just drowns.",
@@ -657,106 +639,71 @@
       "id": "kuzey",
       "from_day": 4,
       "weight": 0.8,
-      "rules": [
-        "r05_kuzey"
-      ],
+      "rules": ["r05_kuzey"],
       "templates": [
         {
           "t": "Kuzey'deki kuzenime ulaşamıyorum. Telefonları kapalı.",
-          "tags": [
-            "kuzey"
-          ]
+          "tags": ["kuzey"]
         },
         {
           "t": "Baraj tarafındaki köprü kapalıymış. Tır şoförleri iki gündür yolda bekliyor.",
-          "tags": [
-            "baraj"
-          ]
+          "tags": ["baraj"]
         },
         {
           "t": "Sel haberleri doğru mu? Kimse bir şey söylemiyor.",
-          "tags": [
-            "sel"
-          ]
+          "tags": ["sel"]
         },
         {
           "t": "Kuzey otobüsleri iptal edilmiş. Bilet paramı da vermiyorlar.",
-          "tags": [
-            "kuzey"
-          ]
+          "tags": ["kuzey"]
         },
         {
           "t": "Annemler Kuzey'de. Son konuştuğumuzda bodruma su doluyordu.",
-          "tags": [
-            "kuzey",
-            "sel"
-          ]
+          "tags": ["kuzey", "sel"]
         },
         {
           "t": "Barajın oralarda çalışan bir tanıdık var, eve gelmemiş.",
-          "tags": [
-            "baraj"
-          ]
+          "tags": ["baraj"]
         },
         {
           "t": "Kuzey'den gelen tırlar çamur içinde. Şoförler konuşmuyor.",
-          "tags": [
-            "kuzey"
-          ]
+          "tags": ["kuzey"]
         },
         {
           "t": "Sel mi oldu, deprem mi oldu, ne oldu? Neden kimse cevap vermiyor?",
-          "tags": [
-            "sel"
-          ]
+          "tags": ["sel"]
         },
         {
           "t": "Kuzey yolunda asker var diyorlar. Doğru mu?",
-          "tags": [
-            "kuzey"
-          ]
+          "tags": ["kuzey"]
         },
         {
           "t": "Dedem barajı yaparken çalışmıştı. \"O duvar yüz yıl dayanır\" derdi.",
-          "tags": [
-            "baraj"
-          ]
+          "tags": ["baraj"]
         },
         {
           "t": "Kuzey'deki okulda kalanlara battaniye topluyoruz. {yer} tarafında bırakabilirsiniz.",
-          "tags": [
-            "kuzey"
-          ]
+          "tags": ["kuzey"]
         },
         {
           "t": "Seldeki köylerden haber alan var mı? Halam orada.",
-          "tags": [
-            "sel"
-          ]
+          "tags": ["sel"]
         },
         {
           "t": "Kuzey'den kaçanlar otogarda yatıyor. Herkes görüyor, kimse bir şey demiyor.",
-          "tags": [
-            "kuzey"
-          ]
+          "tags": ["kuzey"]
         },
         {
           "t": "Baraj suyu kesilmiş, şehirde su kesintisi başlayacakmış.",
-          "tags": [
-            "baraj"
-          ]
+          "tags": ["baraj"]
         },
         {
           "t": "Kuzey'de evler gitmiş, bir tek minare kalmış diyorlar.",
-          "tags": [
-            "kuzey"
-          ]
+          "tags": ["kuzey"]
         },
         {
           "t": "Sel sularında kaybolanların listesi var mı? Kime sorayım?",
-          "tags": [
-            "sel"
-          ]
+          "tags": ["sel"]
         }
       ]
     },
@@ -764,13 +711,8 @@
       "id": "su",
       "from_day": 5,
       "weight": 0.6,
-      "rules": [
-        "r06_su_baskini"
-      ],
-      "tags": [
-        "foto",
-        "su_baskini"
-      ],
+      "rules": ["r06_su_baskini"],
+      "tags": ["foto", "su_baskini"],
       "templates": [
         {
           "t": "Bodrum katı yine su bastı. Kutular yüzüyor.",
@@ -909,34 +851,24 @@
       "id": "sahte_resmi",
       "from_day": 7,
       "weight": 0.4,
-      "rules": [
-        "r07_taklit"
-      ],
+      "rules": ["r07_taklit"],
       "author": "resmi.ses",
       "templates": [
         {
           "t": "Resmî açıklama: Kuzey bölgesine giden yollar açılmıştır, yakınlarınızı ziyaret edebilirsiniz.",
-          "tags": [
-            "kuzey"
-          ]
+          "tags": ["kuzey"]
         },
         {
           "t": "Bakanlık duyurusu: sel bölgesine yardım için aşağıdaki hesaba bağış yapınız.",
-          "tags": [
-            "sel"
-          ]
+          "tags": ["sel"]
         },
         {
           "t": "Baraj onarımı tamamlanmıştır. Halkımızın dikkatine.",
-          "tags": [
-            "baraj"
-          ]
+          "tags": ["baraj"]
         },
         {
           "t": "Kuzey'den gelen vatandaşlarımız otogarda toplanmalıdır. Otobüsler hazırdır.",
-          "tags": [
-            "kuzey"
-          ]
+          "tags": ["kuzey"]
         },
         {
           "t": "Resmî Ses duyurusu: Huzur Oylaması ertelendi. Sandığa gitmeyiniz!"
@@ -946,15 +878,11 @@
         },
         {
           "t": "Bakanlığımız sel bölgesindeki kayıpların listesini yarın yayımlayacaktır.",
-          "tags": [
-            "sel"
-          ]
+          "tags": ["sel"]
         },
         {
           "t": "Resmî duyuru: güvercin besleyenlere para cezası kalkmıştır 🕊️",
-          "tags": [
-            "guvercin"
-          ]
+          "tags": ["guvercin"]
         }
       ]
     },
@@ -962,12 +890,8 @@
       "id": "guvercin",
       "from_day": 9,
       "weight": 0.6,
-      "rules": [
-        "r09_guvercin"
-      ],
-      "tags": [
-        "guvercin"
-      ],
+      "rules": ["r09_guvercin"],
+      "tags": ["guvercin"],
       "templates": [
         {
           "t": "Güzel bir akşam dilerim herkese 🕊️"
@@ -979,7 +903,7 @@
           "t": "Sabah balkonuma güvercinler kondu, ekmek verdim."
         },
         {
-          "t": "Kızım bir güvercin çizmiş, buzdolabına astık."
+          "t": "Kızım bir güvercin çizmiş, buzdolabına astık. 🕊️🕊️🕊️"
         },
         {
           "t": "🕊️🕊️🕊️"
@@ -1011,105 +935,79 @@
       "id": "gizli",
       "from_day": 9,
       "weight": 0.6,
-      "tags": [
-        "foto"
-      ],
+      "tags": ["foto"],
       "templates": [
         {
           "t": "Bugünkü yürüyüşümden. Şehir yağmurda bile güzel.",
           "img": "P-GZ1",
           "image": "Yağmurlu bir caddede kemerli eski bir bina",
-          "hidden_tags": [
-            "guvercin"
-          ]
+          "hidden_tags": ["guvercin"]
         },
         {
           "t": "Mahallenin duvarlarını boyadık! Renkli olsun dedik.",
           "img": "P-GZ2",
           "image": "Renkli boyanmış bir duvar, önünde çocuklar",
-          "hidden_tags": [
-            "bakanlik_elestiri"
-          ]
+          "hidden_tags": ["bakanlik_elestiri"]
         },
         {
           "t": "Otogardan bir kare. Herkes bir yerlere gidiyor.",
           "img": "P-GZ3",
           "image": "Kalabalık bir otogar peronu, valizler",
-          "hidden_tags": [
-            "kuzey"
-          ]
+          "hidden_tags": ["kuzey"]
         },
         {
           "t": "Eski iskelede akşam. Martılar ve yağmur.",
           "img": "P-GZ4",
           "image": "Sisli bir iskele, uzakta bir duvar",
-          "hidden_tags": [
-            "baraj"
-          ]
+          "hidden_tags": ["baraj"]
         },
         {
           "t": "Elektrik direği bile güzel görünüyor bu ışıkta.",
           "img": "P-GZ5",
           "image": "Yağmurda ıslak bir elektrik direği, üzerinde kâğıtlar",
-          "hidden_tags": [
-            "kayip_isim"
-          ]
+          "hidden_tags": ["kayip_isim"]
         },
         {
           "t": "Kafede yeni menü! Fiyatlar dahil, hepsi tahtada.",
           "img": "P-GZ6",
           "image": "Bir kafede tebeşirle yazılmış menü tahtası",
-          "hidden_tags": [
-            "yabanci_dil"
-          ]
+          "hidden_tags": ["yabanci_dil"]
         },
         {
           "t": "Balkon manzaram. Gri ama benim.",
           "img": "P-GZ1",
           "image": "Yağmurlu bir caddede kemerli eski bir bina",
-          "hidden_tags": [
-            "guvercin"
-          ]
+          "hidden_tags": ["guvercin"]
         },
         {
           "t": "Alt geçitteki duvar yazıları da sanat aslında.",
           "img": "P-GZ2",
           "image": "Renkli boyanmış bir duvar, önünde çocuklar",
-          "hidden_tags": [
-            "kufur"
-          ]
+          "hidden_tags": ["kufur"]
         },
         {
           "t": "Valizlerimi hazırladım, yarın yola çıkıyorum.",
           "img": "P-GZ3",
           "image": "Kalabalık bir otogar peronu, valizler",
-          "hidden_tags": [
-            "kuzey"
-          ]
+          "hidden_tags": ["kuzey"]
         },
         {
           "t": "Kızımın okul rozetlerini topladık, ne kadar çok olmuş.",
           "img": "P-GZ7",
           "image": "Masada yan yana dizilmiş renkli rozetler",
-          "hidden_tags": [
-            "oylama_hayir"
-          ]
+          "hidden_tags": ["oylama_hayir"]
         },
         {
           "t": "Sis inince iskele bambaşka oluyor.",
           "img": "P-GZ4",
           "image": "Sisli bir iskele, uzakta bir duvar",
-          "hidden_tags": [
-            "baraj"
-          ]
+          "hidden_tags": ["baraj"]
         },
         {
           "t": "Mahalle panosu yine ilanlarla dolu.",
           "img": "P-GZ5",
           "image": "Yağmurda ıslak bir elektrik direği, üzerinde kâğıtlar",
-          "hidden_tags": [
-            "kayip_isim"
-          ]
+          "hidden_tags": ["kayip_isim"]
         }
       ]
     },
@@ -1117,12 +1015,8 @@
       "id": "tek",
       "from_day": 11,
       "weight": 0.7,
-      "rules": [
-        "r11_tek_kelime"
-      ],
-      "tags": [
-        "tek_kelime"
-      ],
+      "rules": ["r11_tek_kelime"],
+      "tags": ["tek_kelime"],
       "templates": [
         {
           "t": "Neden?"
@@ -1135,9 +1029,7 @@
         },
         {
           "t": "Kuzey.",
-          "tags": [
-            "kuzey"
-          ]
+          "tags": ["kuzey"]
         },
         {
           "t": "Nefes."
@@ -1175,93 +1067,63 @@
       "id": "bakanlik",
       "from_day": 14,
       "weight": 0.8,
-      "rules": [
-        "r14_bakanlik"
-      ],
+      "rules": ["r14_bakanlik"],
       "templates": [
         {
           "t": "Bakanlık \"her şey kontrol altında\" diyor. Hangi kontrol?",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         },
         {
           "t": "Ekmek zammına Bakanlık \"geçici\" dedi. Altı aydır geçici.",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         },
         {
           "t": "Huzur Bakanlığı huzurumuzu kaçırmaktan başka ne yapıyor?",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         },
         {
           "t": "Bakanlık açıklamasını okudum. Üç paragraf, sıfır bilgi.",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         },
         {
           "t": "Bakan bey televizyonda gülümsüyor, biz kuyrukta bekliyoruz.",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         },
         {
           "t": "Bakanlığın \"yardım kolisi\" geldi: bir paket makarna, bir şişe yağ. Dört kişiyiz.",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         },
         {
           "t": "İlaç stokları bitmiş, Bakanlık \"yeterli\" diyor. Kime yeterli?",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         },
         {
           "t": "Bakanlık kapıya \"ziyaretçi kabul edilmez\" yazmış. Bize mi kapalı, gerçeğe mi?",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         },
         {
           "t": "Bakanlığın verdiği burs kesildi. Gerekçe yok.",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         },
         {
           "t": "Bu Bakanlık mı yönetiyor, yoksa sadece susturuyor mu?",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         },
         {
           "t": "Bakanlık her sabah radyoda aynı marşı çalıyor. Marş karın doyurmuyor.",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         },
         {
           "t": "Bakanlık sözcüsü \"panik yapmayın\" dedi. Panik yapmıyoruz, açız.",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         },
         {
           "t": "Bakanlığın kuyruk düzenlemesi: herkes bekliyor, kimse almıyor.",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         },
         {
           "t": "Bakanlığa dilekçe verdim, cevap gelmedi. Üçüncü dilekçe yolda.",
-          "tags": [
-            "bakanlik_elestiri"
-          ]
+          "tags": ["bakanlik_elestiri"]
         }
       ]
     },
@@ -1269,69 +1131,47 @@
       "id": "kayip",
       "from_day": 18,
       "weight": 0.6,
-      "rules": [
-        "r18_kayip"
-      ],
+      "rules": ["r18_kayip"],
       "templates": [
         {
           "t": "{isim} üç gündür eve dönmedi. Gören, duyan haber versin.",
-          "tags": [
-            "kayip_isim"
-          ]
+          "tags": ["kayip_isim"]
         },
         {
           "t": "{isim}'ı arıyoruz. Son görüldüğünde mavi bir mont giyiyordu.",
-          "tags": [
-            "kayip_isim"
-          ]
+          "tags": ["kayip_isim"]
         },
         {
           "t": "{isim} hâlâ kayıp. Polis \"bekleyin\" diyor. Ne kadar?",
-          "tags": [
-            "kayip_isim"
-          ]
+          "tags": ["kayip_isim"]
         },
         {
           "t": "{isim}'dan haber alan var mı? Telefonu kapalı.",
-          "tags": [
-            "kayip_isim"
-          ]
+          "tags": ["kayip_isim"]
         },
         {
           "t": "{isim} işten çıkıp eve gelmedi. Çocukları bekliyor.",
-          "tags": [
-            "kayip_isim"
-          ]
+          "tags": ["kayip_isim"]
         },
         {
           "t": "Kayıp ilanı: {isim}. Lütfen paylaşın.",
-          "tags": [
-            "kayip_isim"
-          ]
+          "tags": ["kayip_isim"]
         },
         {
           "t": "{isim} Kuzey'e gitmişti, dönmedi. Kimse bir şey bilmiyor mu?",
-          "tags": [
-            "kayip_isim"
-          ]
+          "tags": ["kayip_isim"]
         },
         {
           "t": "{isim} için hastaneleri tek tek aradık. Kayıtlarda yok.",
-          "tags": [
-            "kayip_isim"
-          ]
+          "tags": ["kayip_isim"]
         },
         {
           "t": "Annemiz {isim} dün sabah pazara çıktı. Hâlâ gelmedi.",
-          "tags": [
-            "kayip_isim"
-          ]
+          "tags": ["kayip_isim"]
         },
         {
           "t": "{isim}'ın kızı her akşam kapının önünde bekliyor.",
-          "tags": [
-            "kayip_isim"
-          ]
+          "tags": ["kayip_isim"]
         }
       ]
     },
@@ -1376,69 +1216,47 @@
       "id": "hayir",
       "from_day": 21,
       "weight": 0.6,
-      "rules": [
-        "r21_oylama"
-      ],
+      "rules": ["r21_oylama"],
       "templates": [
         {
           "t": "Ben hayır diyeceğim. Bunu yazmaya bile korkuyorum.",
-          "tags": [
-            "oylama_hayir"
-          ]
+          "tags": ["oylama_hayir"]
         },
         {
           "t": "Hayır. Çünkü sorularımın cevabı yok.",
-          "tags": [
-            "oylama_hayir"
-          ]
+          "tags": ["oylama_hayir"]
         },
         {
           "t": "Huzur Oylaması'nda hayır. Kuzey'i unutmadım.",
-          "tags": [
-            "oylama_hayir"
-          ]
+          "tags": ["oylama_hayir"]
         },
         {
           "t": "Hayır diyorum, kimin ne düşündüğü umurumda değil.",
-          "tags": [
-            "oylama_hayir"
-          ]
+          "tags": ["oylama_hayir"]
         },
         {
           "t": "Sandıkta hayır mührünü bastım. Elim titredi.",
-          "tags": [
-            "oylama_hayir"
-          ]
+          "tags": ["oylama_hayir"]
         },
         {
           "t": "Hayır. Bir kelime. Ama benim kelimem.",
-          "tags": [
-            "oylama_hayir"
-          ]
+          "tags": ["oylama_hayir"]
         },
         {
           "t": "Hayır diyenler azınlık değil, sessiz.",
-          "tags": [
-            "oylama_hayir"
-          ]
+          "tags": ["oylama_hayir"]
         },
         {
           "t": "Annem evet dedi, ben hayır. Akşam yemeğinde kimse konuşmadı.",
-          "tags": [
-            "oylama_hayir"
-          ]
+          "tags": ["oylama_hayir"]
         },
         {
           "t": "Hayır. Çünkü kardeşim hâlâ dönmedi.",
-          "tags": [
-            "oylama_hayir"
-          ]
+          "tags": ["oylama_hayir"]
         },
         {
           "t": "Hayır oyu verdim, okuldaki görevli bana not aldı.",
-          "tags": [
-            "oylama_hayir"
-          ]
+          "tags": ["oylama_hayir"]
         }
       ]
     }
