@@ -53,6 +53,12 @@ export default function NightScreen({ day, flags, stats: dayStats, savings, moth
     return () => clearTimeout(id);
   }, [motherHealth]);
 
+  // Deniz cannot go to sleep with a message left unanswered; a message whose every
+  // reply costs more than the savings does not hold the night up.
+  const waiting = messages.filter(
+    (m) => m.replies?.some((r) => (r.cost ?? 0) <= savings) && picked[m.id] == null,
+  ).length;
+
   const sleep = () => {
     const stats: HiddenStats = { sadakat: 0, vicdan: 0, para: 0, yanki: 0 };
     const gained: string[] = [];
@@ -138,7 +144,8 @@ export default function NightScreen({ day, flags, stats: dayStats, savings, moth
       </ScrollView>
       <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
         <SecondaryButton label="DEFTER" onPress={() => setDiaryOpen(true)} />
-        <PrimaryButton label="UYU" tone="navy" onPress={sleep} />
+        {waiting > 0 ? <Text style={styles.hint}>Uyumadan önce mesajlara cevap ver ({waiting})</Text> : null}
+        <PrimaryButton label="UYU" tone="navy" onPress={sleep} disabled={waiting > 0} />
       </View>
       <DiarySheet visible={diaryOpen} day={day} flags={flags} onClose={() => setDiaryOpen(false)} />
     </View>
@@ -168,4 +175,5 @@ const styles = StyleSheet.create({
   outgoing: { alignSelf: 'flex-end', maxWidth: '85%', backgroundColor: colors.line, paddingHorizontal: 12, paddingVertical: 8 },
   outgoingText: { fontFamily: fonts.regular, fontSize: body(14), color: colors.paper },
   footer: { paddingHorizontal: 16, gap: 10 },
+  hint: { fontFamily: fonts.regular, fontSize: body(12), color: colors.muted, textAlign: 'center' },
 });

@@ -7,13 +7,18 @@ back down removes JPEG noise and keeps the pixels crisp. Re-run after adding art
 Image keys the game data uses but ../görseller does not have yet (e.g. G-14) get a
 generated placeholder marked GEÇİCİ. Drop the real G-14.jpg into ../görseller and
 re-run: the placeholder is replaced, no code change needed.
+
+Art already imported into assets/img stays in the game even if its source .jpg is
+later removed from ../görseller; only placeholders are ever regenerated.
 """
 import glob
 import json
 import os
 import random
+import re
 
 from PIL import Image, ImageDraw, ImageFont
+from PIL.PngImagePlugin import PngInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
@@ -58,6 +63,9 @@ def used_keys():
     keys = {p.get("img") for p in load("posts.json")}
     keys |= {t.get("img") for c in load("filler.json")["categories"] for t in c["templates"]}
     keys |= {a.get("avatar") for a in load("authors.json").values()}
+    # Scene keys written straight into the screens, e.g. <Scene name="S-04" />.
+    for path in glob.glob(os.path.join(APP, "src", "screens", "*.tsx")):
+        keys |= set(re.findall(r"['\"]([SE]-\d\d\w?)['\"]", open(path, encoding="utf8").read()))
     keys.discard(None)
     return keys
 
@@ -95,9 +103,23 @@ captions = {}
 for p in json.load(open(os.path.join(APP, "src", "data", "posts.json"), encoding="utf8")):
     if p.get("img"):
         captions.setdefault(p["img"], p.get("image", ""))
+
+
+def is_placeholder(path):
+    return Image.open(path).info.get("akis") == "placeholder"
+
+
+# Earlier imports whose source .jpg is gone: keep the real art, drop old placeholders.
+for path in glob.glob(os.path.join(OUT, "*.png")):
+    key = os.path.splitext(os.path.basename(path))[0]
+    if key not in entries and not is_placeholder(path):
+        entries.append(key)
+
+mark = PngInfo()
+mark.add_text("akis", "placeholder")
 placeholders = sorted(used_keys() - set(entries))
 for key in placeholders:
-    placeholder(key, captions.get(key, "")).save(os.path.join(OUT, f"{key}.png"), optimize=True)
+    placeholder(key, captions.get(key, "")).save(os.path.join(OUT, f"{key}.png"), optimize=True, pnginfo=mark)
     entries.append(key)
 entries.sort()
 

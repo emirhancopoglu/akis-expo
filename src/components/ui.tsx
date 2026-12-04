@@ -11,14 +11,27 @@ export function TopBar({ left, right }: { left: string; right: string }) {
   );
 }
 
-export function PrimaryButton({ label, onPress, tone = 'warm' }: { label: string; onPress: () => void; tone?: 'warm' | 'navy' }) {
+export function PrimaryButton({
+  label,
+  onPress,
+  tone = 'warm',
+  disabled = false,
+}: {
+  label: string;
+  onPress: () => void;
+  tone?: 'warm' | 'navy';
+  disabled?: boolean;
+}) {
   const navy = tone === 'navy';
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled}
+      accessibilityState={{ disabled }}
       style={({ pressed }) => [
         styles.primary,
         navy && { backgroundColor: colors.line },
+        disabled && { opacity: 0.4 },
         pressed && { transform: [{ translateX: 2 }, { translateY: 2 }], shadowOffset: { width: 2, height: 2 } },
       ]}
     >
