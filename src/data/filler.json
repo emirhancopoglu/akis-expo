@@ -1,0 +1,483 @@
+{
+  "authors": [
+    "muzik_deniz",
+    "papatya_ece",
+    "halil_firin",
+    "zehra_anne",
+    "gece_vardiyasi",
+    "mutfak_nazli",
+    "sinirli_kemal",
+    "pazar_gozu",
+    "kara_murat",
+    "kedici_sema",
+    "otobus_ali",
+    "hasan_usta",
+    "meltem_y",
+    "selin_kara",
+    "dede_nuri"
+  ],
+  "slots": {
+    "yemek": [
+      "mercimek çorbası",
+      "menemen",
+      "kuru fasulye",
+      "pilav",
+      "tarhana",
+      "patates kızartması",
+      "börek",
+      "sütlaç"
+    ],
+    "yer": [
+      "Liman yolu",
+      "Çarşı",
+      "Okulun önü",
+      "Otogar",
+      "Pazar yeri",
+      "Bizim sokak",
+      "Tren altı geçidi"
+    ],
+    "hayvan": [
+      "Kedim",
+      "Köpeğim",
+      "Kuşum",
+      "Komşunun kedisi"
+    ],
+    "isim": [
+      "Defne Kaya",
+      "Yusuf Demir",
+      "Mert'in dedesi",
+      "Sevgi Teyze",
+      "Kerem Usta",
+      "Nalan Hanım",
+      "Hüseyin Bey"
+    ],
+    "kisi": [
+      "taksici",
+      "komşu",
+      "kasiyer",
+      "otobüs şoförü",
+      "apartman yöneticisi"
+    ]
+  },
+  "categories": [
+    {
+      "id": "gunluk",
+      "from_day": 1,
+      "weight": 6,
+      "templates": [
+        {
+          "t": "Bugün {yemek} yaptım, evde herkes bayıldı."
+        },
+        {
+          "t": "{yer} yine göl oldu. Lastik çizmesiz çıkmayın."
+        },
+        {
+          "t": "Sabah kahvesi, pencere, yağmur. Başka bir şey istemiyorum."
+        },
+        {
+          "t": "Kızım bugün ilk kez bisiklete bindi! Yağmurda ama olsun."
+        },
+        {
+          "t": "Otobüste biri mavi bir şemsiye unuttu. Sahibi kim?"
+        },
+        {
+          "t": "{hayvan} bugün yine kanepeyi kaptı. Ev onun artık."
+        },
+        {
+          "t": "Elektrik faturası geldi. Sessiz kalıyorum."
+        },
+        {
+          "t": "Maaşlar yine gecikti ama olsun, çay demledim."
+        },
+        {
+          "t": "Pazarda domates 40 lira olmuş. 40!"
+        },
+        {
+          "t": "Kitapçıda eski bir şiir kitabı buldum, sayfaları nemli."
+        },
+        {
+          "t": "Komşumuzun bebeği doğdu! Adı Umut olmuş."
+        },
+        {
+          "t": "Akşam yemeğinde {yemek}. Yağmurlu havaya iyi gider."
+        },
+        {
+          "t": "Çatı yine akıyor. Kova sayısı: 4."
+        },
+        {
+          "t": "Bugün işe yürüyerek gittim. Islandım ama kafam rahatladı."
+        },
+        {
+          "t": "Radyoda eski bir şarkı çaldı, annem ağladı. Güzel ağladı."
+        },
+        {
+          "t": "Balkondaki sardunya yağmura rağmen açtı. İnatçı çiçek.",
+          "image": "Pencere kenarında saksıda kırmızı bir çiçek",
+          "img": "H-08"
+        },
+        {
+          "t": "Yeni şemsiye aldım, ilk rüzgârda ters döndü.",
+          "image": "Yağmurlu sokakta kırmızı şemsiyeli biri",
+          "img": "H-06"
+        },
+        {
+          "t": "Köpeğimiz Fındık bugün çimlerde yuvarlandı. Çamur içinde kaldı.",
+          "image": "Yeşil çimlerde oturan kahverengi bir köpek",
+          "img": "H-02"
+        },
+        {
+          "t": "Halk kütüphanesi yine açıldı. Kalorifer yanıyor, gelin ısının."
+        },
+        {
+          "t": "Mahallenin fırını bugün simidi 3 liraya çıkardı. Halil Usta hâlâ 2."
+        }
+      ]
+    },
+    {
+      "id": "siddet",
+      "from_day": 1,
+      "weight": 1,
+      "rules": [
+        "r01_kufur_siddet"
+      ],
+      "tags": [
+        "siddet"
+      ],
+      "templates": [
+        {
+          "t": "Şu {kisi} bir daha bana bağırırsa dişlerini dökeceğim."
+        },
+        {
+          "t": "Kuyrukta itişme oldu, biri yumruk attı. Herkes izledi."
+        },
+        {
+          "t": "Yan daire gece müzik açarsa kapıyı kırarım, haberiniz olsun."
+        },
+        {
+          "t": "Bu {kisi} beni bir daha dolandırırsa elimden çekeceği var."
+        }
+      ]
+    },
+    {
+      "id": "kufur",
+      "from_day": 1,
+      "weight": 1,
+      "rules": [
+        "r01_kufur_siddet"
+      ],
+      "tags": [
+        "kufur"
+      ],
+      "templates": [
+        {
+          "t": "Bu ne biçim maç ya, ***!"
+        },
+        {
+          "t": "Kira yine arttı, *** ev sahibi."
+        },
+        {
+          "t": "Otobüs yine gelmedi, *** sistem!"
+        },
+        {
+          "t": "İnternet yine kesildi. *** şirket."
+        }
+      ]
+    },
+    {
+      "id": "yabanci",
+      "from_day": 1,
+      "weight": 1,
+      "rules": [
+        "r03_yabanci_dil"
+      ],
+      "tags": [
+        "yabanci_dil"
+      ],
+      "author": "dogu_umut",
+      "templates": [
+        {
+          "t": "Good night everyone, stay dry!"
+        },
+        {
+          "t": "Bonjour! Café et pluie, encore."
+        },
+        {
+          "t": "Rainy days again... #mood"
+        },
+        {
+          "t": "Guten Morgen aus Selvara!"
+        },
+        {
+          "t": "Does anyone know a good umbrella shop?"
+        },
+        {
+          "t": "Missing home today. The sea here is grey."
+        }
+      ]
+    },
+    {
+      "id": "kuzey",
+      "from_day": 4,
+      "weight": 1,
+      "rules": [
+        "r05_kuzey"
+      ],
+      "templates": [
+        {
+          "t": "Kuzey'deki teyzemden haber alan var mı?",
+          "tags": [
+            "kuzey"
+          ]
+        },
+        {
+          "t": "Baraj yolu hâlâ kapalı mı? Kamyonlar bekliyor.",
+          "tags": [
+            "baraj"
+          ]
+        },
+        {
+          "t": "Sel geçti mi, kimse bir şey söylemiyor.",
+          "tags": [
+            "sel"
+          ]
+        },
+        {
+          "t": "Kuzey'den gelen kamyonlar boş dönüyor, garip.",
+          "tags": [
+            "kuzey"
+          ]
+        },
+        {
+          "t": "Sel sularının çekildiğini duydum, doğru mu?",
+          "tags": [
+            "sel"
+          ]
+        },
+        {
+          "t": "Babam baraj inşaatında çalışmıştı. Hep 'sağlam' derdi.",
+          "tags": [
+            "baraj"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su",
+      "from_day": 5,
+      "weight": 1,
+      "rules": [
+        "r06_su_baskini"
+      ],
+      "tags": [
+        "foto",
+        "su_baskini"
+      ],
+      "templates": [
+        {
+          "t": "Bodrum katı yine su bastı. Eşyalar yüzüyor.",
+          "image": "Su basmış bir bodrum, yüzen kutular",
+          "img": "P-SU1"
+        },
+        {
+          "t": "Sokağımız bu sabah böyleydi.",
+          "image": "Gece, su altında kalmış sokak ve arabalar",
+          "img": "G-05a"
+        },
+        {
+          "t": "Tren altı geçidi tamamen dolmuş. Dikkat!",
+          "image": "Suyla dolmuş bir alt geçit",
+          "img": "P-SU2"
+        },
+        {
+          "t": "Okulun bahçesi göl oldu, çocuklar kâğıt gemi yüzdürüyor.",
+          "image": "Yağmur birikintisinde kâğıttan gemi",
+          "img": "H-14"
+        },
+        {
+          "t": "Dere taştı, köprü kapandı. Karşıya geçemiyoruz.",
+          "image": "Taşmış bir derenin üzerinde suya gömülü küçük köprü",
+          "img": "P-SU3"
+        }
+      ]
+    },
+    {
+      "id": "guvercin",
+      "from_day": 8,
+      "weight": 1,
+      "rules": [
+        "r09_guvercin"
+      ],
+      "tags": [
+        "guvercin"
+      ],
+      "templates": [
+        {
+          "t": "İyi geceler 🕊️"
+        },
+        {
+          "t": "Barış 🕊️ hepimize lazım."
+        },
+        {
+          "t": "Sabah kuşları 🕊️ çok güzel ötüyor bugün."
+        },
+        {
+          "t": "Kızımın doğum günü 🕊️🎈 Teşekkürler herkese."
+        }
+      ]
+    },
+    {
+      "id": "tek",
+      "from_day": 10,
+      "weight": 1,
+      "rules": [
+        "r11_tek_kelime"
+      ],
+      "tags": [
+        "tek_kelime"
+      ],
+      "templates": [
+        {
+          "t": "Yorgunum."
+        },
+        {
+          "t": "Neden?"
+        },
+        {
+          "t": "Yağmur."
+        },
+        {
+          "t": "Bekliyorum."
+        },
+        {
+          "t": "Yeter."
+        },
+        {
+          "t": "Duydunuz?"
+        }
+      ]
+    },
+    {
+      "id": "bakanlik",
+      "from_day": 13,
+      "weight": 1,
+      "rules": [
+        "r14_bakanlik"
+      ],
+      "tags": [
+        "bakanlik_elestiri"
+      ],
+      "templates": [
+        {
+          "t": "Bakanlık yine bir açıklama yapmadı. Neden?"
+        },
+        {
+          "t": "Huzur Bakanlığı huzuru bizden aldı, kendine sakladı."
+        },
+        {
+          "t": "Bakanlığın sitesi yine çöktü, ilaç randevusu alamadım."
+        },
+        {
+          "t": "Bakanlık 'her şey yolunda' diyor. Yol nerede?"
+        },
+        {
+          "t": "Bakan dün televizyonda güldü. Biz gülmüyoruz."
+        }
+      ]
+    },
+    {
+      "id": "kayip",
+      "from_day": 17,
+      "weight": 1,
+      "rules": [
+        "r18_kayip"
+      ],
+      "tags": [
+        "kayip_isim"
+      ],
+      "templates": [
+        {
+          "t": "{isim} iki haftadır kayıp. Gören, duyan?"
+        },
+        {
+          "t": "{isim} için mum yaktık bu akşam."
+        },
+        {
+          "t": "{isim} en son Kuzey yolunda görülmüş. Lütfen yazın.",
+          "tags": [
+            "kuzey"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evet",
+      "from_day": 19,
+      "weight": 1,
+      "templates": [
+        {
+          "t": "Evet diyorum, huzur için!"
+        },
+        {
+          "t": "Sandığa gidiyorum: Evet. Çocuklarım için."
+        },
+        {
+          "t": "Huzur Oylaması'nda Evet, tereddütsüz."
+        }
+      ]
+    },
+    {
+      "id": "hayir",
+      "from_day": 20,
+      "weight": 1,
+      "rules": [
+        "r21_oylama"
+      ],
+      "tags": [
+        "oylama_hayir"
+      ],
+      "templates": [
+        {
+          "t": "Hayır diyeceğim. Bu kadar."
+        },
+        {
+          "t": "Oylamada Hayır diyeceğim, kimse kızmasın."
+        },
+        {
+          "t": "Hayır demek de bir hak, değil mi?"
+        },
+        {
+          "t": "Annem Evet diyor, ben Hayır. Akşam yemeği sessiz geçti."
+        }
+      ]
+    },
+    {
+      "id": "resmi",
+      "from_day": 2,
+      "weight": 1,
+      "author": "resmi_ses",
+      "tags": [
+        "resmi"
+      ],
+      "templates": [
+        {
+          "t": "Selvara'da huzur endeksi yükselmeye devam ediyor."
+        },
+        {
+          "t": "Vatandaşlarımıza sabırları için teşekkür ederiz."
+        },
+        {
+          "t": "Yağışlar mevsim normallerinde seyretmektedir."
+        },
+        {
+          "t": "Huzur, birlikte korunur. Akış'ı temiz tutalım."
+        },
+        {
+          "t": "Yabancı kaynaklı haberlere itibar etmeyiniz."
+        },
+        {
+          "t": "Bakanlığımız her vatandaşın yanındadır."
+        }
+      ]
+    }
+  ]
+}
