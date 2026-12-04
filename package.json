@@ -13,6 +13,7 @@
     "expo-haptics": "~58.0.8",
     "expo-splash-screen": "~58.0.15",
     "expo-status-bar": "~58.0.5",
+    "expo-updates": "~58.0.23",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
@@ -33,7 +34,8 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "verdicts": "npx --yes tsx scripts/check-verdicts.ts",
-    "economy": "npx --yes tsx scripts/simulate-economy.ts"
+    "economy": "npx --yes tsx scripts/simulate-economy.ts",
+    "share": "npx --yes eas-cli@latest update --branch test --environment preview --non-interactive --message"
   },
   "private": true
 }
