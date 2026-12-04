@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import PixelIcon from '../components/PixelIcon';
@@ -19,17 +19,20 @@ const pages = [
 ];
 
 /** One picture per page: rain, the snowy north, the silenced network, the family, the ministry, the phone. */
-const scenes: { name: string; contain?: boolean; label: string }[] = [
+const scenes: { name: string; label: string }[] = [
   { name: 'S-02', label: 'Yağmurlu bir pencere' },
   { name: 'S-03', label: 'Karlı bir Kuzey köyü' },
-  { name: 'S-08', contain: true, label: 'Üstü çizilmiş bir konuşma balonu' },
+  { name: 'S-08', label: 'Üstü çizilmiş bir konuşma balonu' },
   { name: 'S-06', label: 'Yatakta hasta yatan anne' },
-  { name: 'S-05', contain: true, label: 'Huzur Bakanlığı binası' },
+  { name: 'S-05', label: 'Huzur Bakanlığı binası' },
   { name: 'S-01', label: 'Gece, masada bir telefon ve lamba' },
 ];
+/** The intro art is drawn wide (1584x672); the strip keeps that shape so nothing is cropped. */
+const SCENE_RATIO = 1584 / 672;
 
 export default function IntroScreen({ onDone }: { onDone: () => void }) {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const [page, setPage] = useState(0);
   const last = page === pages.length - 1;
   // The first page mentions the radio's march, so the radio plays.
@@ -43,7 +46,7 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
-      <Scene {...scenes[page]} height={210} />
+      <Scene {...scenes[page]} height={Math.round(width / SCENE_RATIO)} />
       <Pressable style={[styles.skip, { top: insets.top + 12 }]} onPress={onDone} accessibilityLabel="Girişi atla">
         <Text style={styles.skipText}>ATLA</Text>
         <PixelIcon name="skip" size={11} color={colors.muted} />

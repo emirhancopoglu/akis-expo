@@ -25,11 +25,18 @@ POST_W = 316
 # Scenes by key prefix: S (intro pages, rooms) and E (title screen, endings, game over).
 SCENE_W = {"S": 448, "E": 378}
 SCENE_SQUARE = 256
+# Wide scenes whose subject is a small icon in the middle: keep only the centre
+# (1/ZOOM of each side) so the icon is big enough to read on a phone.
+ZOOM = {"S-05": 3, "S-08": 3}
 
 entries = []
 for path in sorted(glob.glob(os.path.join(SRC, "*.jpg"))):
     key = os.path.splitext(os.path.basename(path))[0]
     im = Image.open(path).convert("RGB")
+    if key in ZOOM:
+        cw, ch = round(im.width / ZOOM[key]), round(im.height / ZOOM[key])
+        left, top = (im.width - cw) // 2, (im.height - ch) // 2
+        im = im.crop((left, top, left + cw, top + ch))
     if key[0] in SCENE_W:
         # Full-width scenes (S: intro and room views, E: title and endings) stay sharper.
         w = SCENE_W[key[0]] if im.width != im.height else SCENE_SQUARE
