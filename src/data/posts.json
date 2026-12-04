@@ -497,7 +497,15 @@
     "hidden_detail": "Lambanın altındaki tabelada okunuyor: KUZEY MAHALLESİ.",
     "effects": {
       "approve": {
-        "vicdan": 1
+        "vicdan": 1,
+        "flags": [
+          "isci_d5_ok"
+        ]
+      },
+      "delete": {
+        "flags": [
+          "isci_d5_deleted"
+        ]
       }
     }
   },
@@ -708,7 +716,15 @@
     "tags": [],
     "effects": {
       "approve": {
-        "vicdan": 1
+        "vicdan": 1,
+        "flags": [
+          "liman_warned"
+        ]
+      },
+      "delete": {
+        "flags": [
+          "liman_hidden"
+        ]
       }
     }
   },
@@ -759,7 +775,10 @@
     "hidden_detail": "Tahtalardan birinde yarım bir yazı: \"...ZEY İLKOKULU\". Kuzey İlkokulu olmalı.",
     "effects": {
       "approve": {
-        "vicdan": 1
+        "vicdan": 1,
+        "flags": [
+          "riza_d7_ok"
+        ]
       }
     },
     "clue": {
@@ -1013,7 +1032,10 @@
     "img": "G-10b",
     "effects": {
       "approve": {
-        "vicdan": 1
+        "vicdan": 1,
+        "flags": [
+          "riza_d10_ok"
+        ]
       }
     }
   },
@@ -1359,7 +1381,10 @@
     ],
     "effects": {
       "approve": {
-        "yanki": 1
+        "yanki": 1,
+        "flags": [
+          "gece_d14_kept"
+        ]
       },
       "report": {
         "sadakat": 3,
@@ -1756,7 +1781,10 @@
     "img": "G-20",
     "effects": {
       "approve": {
-        "vicdan": 2
+        "vicdan": 2,
+        "flags": [
+          "riza_d20_ok"
+        ]
       }
     }
   },

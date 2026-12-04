@@ -1,8 +1,5 @@
 import { diary, posts } from '../data';
-import { asList } from './economy';
-
-const holds = (flags: string[], line: { if_flag?: string | string[]; if_not_flag?: string | string[] }) =>
-  asList(line.if_flag).every((f) => flags.includes(f)) && !asList(line.if_not_flag).some((f) => flags.includes(f));
+import { holds } from './radio';
 
 /** Diary lines up to and including `day`, newest first. */
 export function diaryUpTo(day: number, flags: string[]) {

@@ -32,7 +32,14 @@ export type Post = {
   reportable?: boolean;
   /** Forces ÖZGE's suggestion for this post (act 3 lies, set pieces). */
   ozge?: Decision;
+  /**
+   * Comments under the post. When the post itself is clean but one comment breaks a rule,
+   * the right call is to remove only that comment; deleting the whole post over-censors.
+   */
+  comments?: PostComment[];
 };
+
+export type PostComment = { author: string; text: string; tags?: string[] };
 
 export type Rule = {
   id: string;
@@ -90,6 +97,10 @@ export type DecisionRecord = {
   reason?: string;
   /** The player opened İncele on this post before deciding. */
   inspected?: boolean;
+  /** Index of the comment the player removed (the post itself was approved). */
+  removedComment?: number;
+  /** Index of the comment that should have been removed, when that was the right call. */
+  expectedComment?: number;
 };
 
 export type Expense = {
@@ -117,6 +128,26 @@ export type NightReply = {
   cost?: number;
   /** What the sender writes back. */
   answer?: string;
+};
+
+/** Flag conditions shared by diary lines, radio news and side-character outcomes. */
+export type Conditions = { if_flag?: string | string[]; if_not_flag?: string | string[] };
+
+/** The morning radio: the ministry's broadcast, then news that follows from yesterday's decisions. */
+export type Radio = {
+  broadcasts: { day: number; text: string }[];
+  news: ({ day: number; text: string } & Conditions)[];
+  /** Read out the morning after a report; "{author}" is replaced. Authors in "silent" have their own news. */
+  reported: { default: string; silent: string[] } & Record<string, string | string[]>;
+};
+
+/** A side character's ending: the first outcome whose conditions hold is shown on the ending screen. */
+export type Arc = {
+  id: string;
+  name: string;
+  /** Their Akış account, for the avatar. */
+  author: string;
+  outcomes: ({ text: string; min?: { n: number; of: string[] } } & Conditions)[];
 };
 
 /** One line of Deniz's diary; shown from its day on when its conditions hold. */

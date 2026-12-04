@@ -45,8 +45,11 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
   const [tagOpen, setTagOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmQuit, setConfirmQuit] = useState(false);
-  const [objection, setObjection] = useState<{ decision: Decision; tagLabel?: TagLabel } | null>(null);
+  const [objection, setObjection] = useState<{ decision: Decision; tagLabel?: TagLabel; removed?: number } | null>(null);
+  const [commentsOpen, setCommentsOpen] = useState(false);
   const cardRef = useRef<SwipeCardHandle>(null);
+  /** The comment picked in the comments sheet; the card then flies out as approved. */
+  const removal = useRef<number | undefined>(undefined);
 
   const shift = useShift(day, onEnd, flags);
   const suggestion = shift.current ? ozgeSuggest(shift.current, day) : null;
@@ -56,10 +59,12 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
 
   // Day 23+ (K23): overruling ÖZGE asks for a reason before the decision counts.
   const commit = (decision: Decision, tagLabel?: TagLabel) => {
+    const removed = removal.current;
+    removal.current = undefined;
     if (day >= OBJECTION_FROM_DAY && suggestion && !agreesWithOzge(decision, suggestion.decision)) {
-      setObjection({ decision, tagLabel });
+      setObjection({ decision, tagLabel, removed });
     } else {
-      shift.decide(decision, tagLabel);
+      shift.decide(decision, tagLabel, undefined, removed);
     }
   };
   const rules = activeRules(day);
@@ -73,9 +78,14 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
   const [hiddenToast, setHiddenToast] = useState(0);
   const fb = shift.feedback;
   const missedHidden = fb && decidedByHiddenTag(fb.post, fb.verdict) && !shift.records.at(-1)?.inspected;
+  const ruleLine = fb?.verdict.rule
+    ? `${fb.verdict.rule.code}: ${fb.verdict.rule.text}`
+    : fb?.note ?? 'Hiçbir kurala aykırı değildi, onaylanmalıydı.';
   const toast =
     fb && !fb.correct && hiddenToast !== fb.id
-      ? `UYARI · ${fb.verdict.rule ? `${fb.verdict.rule.code}: ${fb.verdict.rule.text}` : 'Hiçbir kurala aykırı değildi, onaylanmalıydı.'}` +
+      ? `UYARI · ${ruleLine}` +
+        (fb.note && fb.verdict.rule ? `
+${fb.note}` : '') +
         (missedHidden ? `
 İncelemedin: ${findingsFor(fb.post)[0]}` : '')
       : null;
@@ -102,6 +112,8 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
   // Tagging only exists once a rule asks for a tag (K6).
   const tagLocked = day < TAG_FROM_DAY;
   const openTag = () => !tagLocked && !cardBusy() && setTagOpen(true);
+  const hasComments = Boolean(shift.current?.comments?.length);
+  const openComments = () => hasComments && !cardBusy() && setCommentsOpen(true);
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
@@ -168,6 +180,7 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
             onTagRequest={openTag}
             canTag={!tagLocked}
             onInspect={openInspect}
+            onTap={openComments}
           />
         ) : null}
 
@@ -196,6 +209,7 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
       <View style={styles.buttons}>
         <ActionButton label="İNCELE" onPress={openInspect} />
         <ActionButton label="ETİKET" disabled={tagLocked} onPress={openTag} />
+        <ActionButton label="YORUM" disabled={!hasComments} onPress={openComments} />
         <ActionButton label="İHBAR" tone="warm" disabled={reportLocked} onPress={() => cardRef.current?.fling('report')} />
       </View>
 
@@ -235,6 +249,31 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
           <Text style={styles.quitText}>{confirmQuit ? 'EMİN MİSİN? BUGÜN BAŞTAN BAŞLAR' : 'ANA MENÜYE DÖN'}</Text>
         </Pressable>
       </SettingsSheet>
+      <Sheet visible={commentsOpen} title="YORUMLAR" subtitle="vazgeç" onClose={() => setCommentsOpen(false)}>
+        <Text style={styles.objectionNote}>
+          Gönderi temizse kurala aykırı yorumu tek başına silebilirsin; gönderi onaylanır. Gönderinin kendisi kurala aykırıysa
+          kartı sola kaydır.
+        </Text>
+        {shift.current?.comments?.map((c, i) => (
+          <View key={i} style={styles.commentRow}>
+            <Text style={styles.commentText}>
+              <Text style={styles.commentAuthor}>@{c.author} </Text>
+              {c.text}
+            </Text>
+            <Pressable
+              accessibilityLabel={`@${c.author} yorumunu sil`}
+              style={({ pressed }) => [styles.commentDelete, pressed && { opacity: 0.7 }]}
+              onPress={() => {
+                setCommentsOpen(false);
+                removal.current = i;
+                cardRef.current?.fling('approve');
+              }}
+            >
+              <Text style={styles.commentDeleteText}>SİL</Text>
+            </Pressable>
+          </View>
+        ))}
+      </Sheet>
       <Sheet
         visible={objection !== null}
         title="GEREKÇE"
@@ -251,7 +290,7 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
             key={r}
             style={({ pressed }) => [styles.reason, pressed && { opacity: 0.7 }]}
             onPress={() => {
-              if (objection) shift.decide(objection.decision, objection.tagLabel, r);
+              if (objection) shift.decide(objection.decision, objection.tagLabel, r, objection.removed);
               setObjection(null);
             }}
           >
@@ -325,6 +364,11 @@ const styles = StyleSheet.create({
   objectionNote: { fontFamily: fonts.regular, fontSize: body(12), lineHeight: body(17), color: colors.inkMuted },
   reason: { borderWidth: 3, borderColor: colors.ozge, backgroundColor: colors.ozgeBg, padding: 12 },
   reasonText: { fontFamily: fonts.semibold, fontSize: 14, color: colors.ozgeText },
+  commentRow: { flexDirection: 'row', alignItems: 'center', gap: 10, borderBottomWidth: 2, borderBottomColor: '#d4cebd', paddingVertical: 8 },
+  commentText: { flex: 1, fontFamily: fonts.regular, fontSize: body(14), lineHeight: body(19), color: colors.bg },
+  commentAuthor: { fontFamily: fonts.semibold, fontSize: 12, color: colors.inkMuted },
+  commentDelete: { borderWidth: 3, borderColor: colors.danger, backgroundColor: colors.dangerBg, paddingHorizontal: 12, paddingVertical: 8 },
+  commentDeleteText: { fontFamily: fonts.bold, fontSize: 12, color: colors.dangerText },
   warnRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   warnBox: { width: 12, height: 12, backgroundColor: colors.line },
   timerTrack: { height: 8, backgroundColor: colors.line },

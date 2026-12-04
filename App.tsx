@@ -17,6 +17,7 @@ import FadeIn from './src/components/FadeIn';
 import { economy, LAST_DAY } from './src/data';
 import { initAudio, MusicName, playMusic, setLoopVolume, startLoop } from './src/engine/audio';
 import { DayClose, isEvicted, nightFor } from './src/engine/economy';
+import { radioFor } from './src/engine/radio';
 import { ShiftResult } from './src/engine/shift';
 import { clearSave, GameSave, loadSave, newSave, writeSave } from './src/save';
 import BulletinScreen from './src/screens/BulletinScreen';
@@ -25,6 +26,7 @@ import GameOverScreen, { GameOverReason } from './src/screens/GameOverScreen';
 import NightScreen, { NightOutcome } from './src/screens/NightScreen';
 import EndingScreen from './src/screens/EndingScreen';
 import IntroScreen from './src/screens/IntroScreen';
+import RadioScreen from './src/screens/RadioScreen';
 import ShiftScreen from './src/screens/ShiftScreen';
 import TitleScreen from './src/screens/TitleScreen';
 import { loadSettings } from './src/settings';
@@ -34,6 +36,7 @@ import { colors } from './src/theme';
 type Phase =
   | { name: 'title' }
   | { name: 'intro' }
+  | { name: 'radio' }
   | { name: 'bulletin' }
   | { name: 'shift'; run: number }
   | { name: 'dayEnd'; result: ShiftResult }
@@ -42,6 +45,9 @@ type Phase =
   | { name: 'ending' };
 
 const freshSave = () => newSave(economy.start_savings);
+
+/** Every morning opens with the kitchen radio, when the day has a broadcast, then the bulletin. */
+const morning = (s: GameSave): Phase => (radioFor(s.day, s.flags) ? { name: 'radio' } : { name: 'bulletin' });
 
 // Keep the native splash up until fonts, settings and the save are ready.
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -87,6 +93,7 @@ export default function App() {
     const mix: Record<Phase['name'], [MusicName | null, number, number] | undefined> = {
       title: ['title', 0.45, 0.3],
       intro: undefined, // IntroScreen picks its own (the radio, then the theme)
+      radio: ['radio_march', 0.16, 0.2],
       bulletin: ['radio_march', 0.4, 0.2],
       shift: ['shift', 0.35, 0.15],
       dayEnd: [null, 0, 0.35],
@@ -151,7 +158,7 @@ export default function App() {
     await writeSave(next);
     setSave(next);
     setHasSave(true);
-    setPhase(next.day > LAST_DAY ? { name: 'ending' } : { name: 'bulletin' });
+    setPhase(next.day > LAST_DAY ? { name: 'ending' } : morning(next));
   };
 
   const restart = async (reason: GameOverReason | 'ending') => {
@@ -164,8 +171,9 @@ export default function App() {
       setPhase({ name: 'title' });
       return;
     }
-    setSave(await loadOrStart());
-    setPhase({ name: 'bulletin' });
+    const s = await loadOrStart();
+    setSave(s);
+    setPhase(morning(s));
   };
 
   if (!ready) {
@@ -179,12 +187,18 @@ export default function App() {
         {phase.name === 'title' ? (
           <TitleScreen
             savedDay={hasSave ? save.day : null}
-            onContinue={() => setPhase({ name: 'bulletin' })}
+            onContinue={() => setPhase(morning(save))}
             onNewGame={newGame}
           />
         ) : phase.name === 'intro' ? (
-          <IntroScreen onDone={() => setPhase({ name: 'bulletin' })} />
-        ) : phase.name === 'bulletin' ? (
+          <IntroScreen onDone={() => setPhase(morning(save))} />
+        ) : phase.name === 'radio' && radioFor(save.day, save.flags) ? (
+          <RadioScreen
+            day={save.day}
+            broadcast={radioFor(save.day, save.flags)!}
+            onDone={() => setPhase({ name: 'bulletin' })}
+          />
+        ) : phase.name === 'bulletin' || phase.name === 'radio' ? (
           <BulletinScreen
             day={save.day}
             lastWarnings={save.lastWarnings}

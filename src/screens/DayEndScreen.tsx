@@ -140,7 +140,8 @@ export default function DayEndScreen({ save, result, onContinue }: Props) {
                     @{post?.author}: {post?.text}
                   </Text>
                   <Text style={styles.mistakeWhy}>
-                    Sen: {decisionText[r.decision]} · Doğrusu: {decisionText[r.expected]}
+                    Sen: {r.removedComment != null ? 'YORUM SİL' : decisionText[r.decision]} · Doğrusu:{' '}
+                    {r.expectedComment != null ? 'YORUM SİL' : decisionText[r.expected]}
                     {rule ? ` (${rule.code})` : ' (kural yok)'}
                   </Text>
                 </View>

@@ -41,6 +41,18 @@ export default function PostCard({ post, width }: { post: Post; width: number })
       ) : null}
 
       <Text style={styles.body}>{post.text}</Text>
+
+      {post.comments?.length ? (
+        <View style={styles.comments}>
+          <Text style={styles.commentsLabel}>YORUMLAR ({post.comments.length})</Text>
+          {post.comments.map((c, i) => (
+            <Text key={i} style={styles.comment}>
+              <Text style={styles.commentAuthor}>@{c.author} </Text>
+              {c.text}
+            </Text>
+          ))}
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -96,4 +108,8 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     paddingBottom: 14,
   },
+  comments: { borderTopWidth: 3, borderTopColor: colors.bg, paddingHorizontal: 12, paddingVertical: 8, gap: 4, backgroundColor: '#e2ddcf' },
+  commentsLabel: { fontFamily: fonts.semibold, fontSize: 10, letterSpacing: 1, color: colors.inkMuted },
+  comment: { fontFamily: fonts.regular, fontSize: body(12), lineHeight: body(16), color: colors.bg },
+  commentAuthor: { fontFamily: fonts.semibold, fontSize: 11, color: colors.inkMuted },
 });

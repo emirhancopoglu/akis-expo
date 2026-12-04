@@ -141,4 +141,9 @@ for t, v in [(0.0, 0.3), (0.28, 0.24), (0.5, 0.18)]:
     place(cough, t, [b * math.sin(math.pi * i / len(burst)) for i, b in enumerate(burst)])
 save("cough", cough)
 
+# The radio announcer's "voice": short 8-bit blips, one per letter as the text types out.
+# Three pitches picked at random read like speech; the slight downward bend keeps them soft.
+for i, f in enumerate([300, 345, 395]):
+    save(f"voice_{i + 1}", square(f, 0.055, vol=0.16, duty=0.25, decay=3, freq_end=f * 0.92))
+
 print("sounds:", sorted(os.listdir(OUT)))

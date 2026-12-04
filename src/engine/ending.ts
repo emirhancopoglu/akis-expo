@@ -1,4 +1,6 @@
+import { arcs, authors } from '../data';
 import type { GameSave } from '../save';
+import { holds } from './radio';
 
 export type EndingId = 'golge' | 'sessiz_ortak' | 'kacis' | 'yankinin_sesi' | 'sadik_memur';
 
@@ -44,4 +46,18 @@ export function endingFor(save: GameSave): Ending {
   else if (has('escape_plan')) id = 'kacis';
   else if (has('yanki_d27_approved')) id = 'yankinin_sesi';
   return { id, ...endings[id] };
+}
+
+export type ArcEnding = { name: string; avatar?: string; color: string; text: string };
+
+/** "Onlara ne oldu?": Rıza, Defne and Gece Kuşu, each by the choices the player made about them. */
+export function arcEndings(flags: string[]): ArcEnding[] {
+  return arcs.map((arc) => {
+    const outcome =
+      arc.outcomes.find(
+        (o) => holds(flags, o) && (!o.min || o.min.of.filter((f) => flags.includes(f)).length >= o.min.n),
+      ) ?? arc.outcomes[arc.outcomes.length - 1];
+    const author = authors[arc.author];
+    return { name: arc.name, avatar: author?.avatar, color: author?.color ?? '#9aa1b8', text: outcome.text };
+  });
 }

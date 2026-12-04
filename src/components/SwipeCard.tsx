@@ -33,6 +33,8 @@ type Props = {
   /** False before tagging unlocks: swiping up does nothing. */
   canTag?: boolean;
   onInspect: () => void;
+  /** A tap without dragging, e.g. to open the post's comments. */
+  onTap?: () => void;
   ref?: Ref<SwipeCardHandle>;
 };
 
@@ -51,6 +53,7 @@ export default function SwipeCard({
   onTagRequest,
   canTag = true,
   onInspect,
+  onTap,
   ref,
 }: Props) {
   const [pan] = useState(() => new Animated.ValueXY());
@@ -66,9 +69,9 @@ export default function SwipeCard({
       tension: 80,
     }).start();
   }, [enter]);
-  const handlers = useRef({ onDecide, onTagRequest, onInspect });
+  const handlers = useRef({ onDecide, onTagRequest, onInspect, onTap });
   useLayoutEffect(() => {
-    handlers.current = { onDecide, onTagRequest, onInspect };
+    handlers.current = { onDecide, onTagRequest, onInspect, onTap };
   });
 
   const springBack = () =>
@@ -126,6 +129,10 @@ export default function SwipeCard({
       onPanResponderRelease: (_, g) => {
         clear();
         if (g0.longPressed) return springBack();
+        if (Math.abs(g.dx) <= MOVE_SLOP && Math.abs(g.dy) <= MOVE_SLOP) {
+          springBack();
+          return handlers.current.onTap?.();
+        }
         if (g.dx > SWIPE_X) return flyOut("approve");
         if (g.dx < -SWIPE_X) return flyOut("delete");
         if (g.dy < -SWIPE_UP && Math.abs(g.dx) < SWIPE_X) {

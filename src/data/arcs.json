@@ -1,0 +1,65 @@
+[
+  {
+    "id": "riza",
+    "name": "Rıza",
+    "author": "balikci_riza",
+    "outcomes": [
+      {
+        "if_flag": "reported_balikci_riza",
+        "text": "Rıza'nın hesabı bir sabah kapandı. Teknesi limanda, ipleri çözülmüş hâlde bulundu. Torunu her akşam kıyıda bekliyor."
+      },
+      {
+        "min": { "n": 3, "of": ["riza_saved_d5", "riza_saved_d6", "riza_d7_ok", "riza_d10_ok", "yanki_task1_done", "riza_d20_ok"] },
+        "text": "Rıza'nın kıyıdan çektiği fotoğraflar, Kuzey'de olanların ilk kanıtı oldu. Yeni teknesine torununun adını verdi: Umut. Deniz eski rengine dönmedi ama o yine her sabah denize açılıyor."
+      },
+      {
+        "text": "Rıza bir daha denize çıkmadı. Ağlarını sattı, borcunu ödedi. Akşamları kıyıda oturup suya bakıyor; kimseye bir şey anlatmıyor."
+      }
+    ]
+  },
+  {
+    "id": "defne",
+    "name": "Defne",
+    "author": "defne_k",
+    "outcomes": [
+      {
+        "if_flag": "reported_defne",
+        "text": "Defne'nin hesabı kapatıldıktan sonra ondan bir daha haber alınamadı. Ela her yıl onun doğum gününde pencereye bir mum koyuyor."
+      },
+      {
+        "if_flag": "defne_alive",
+        "min": { "n": 1, "of": ["defne_saved_d8", "ela_saved_d18"] },
+        "text": "Babasının fotoğrafını gören biri Defne'ye yazdı. Onu Kuzey'deki bir okulun bodrumunda buldular. Eve döndüklerinde Defne'nin ilk sorusu Pamuk oldu. Ela'yla hâlâ aynı sırada oturuyorlar."
+      },
+      {
+        "if_flag": "defne_alive",
+        "text": "Defne geri döndü ama babası dönmedi. Ela'yla birlikte her hafta Kuzey'den gelenlerin listesini okuyorlar, bir isim arıyorlar."
+      },
+      {
+        "text": "Defne'den gelen son haber Kuzey'deki okuldandı. Sonra hat kesildi. Pamuk hâlâ akşamları kapının önünde bekliyor."
+      }
+    ]
+  },
+  {
+    "id": "gece_kusu",
+    "name": "Gece Kuşu",
+    "author": "gece_kusu",
+    "outcomes": [
+      {
+        "if_flag": "reported_gece_kusu",
+        "text": "Liman yolundaki edebiyat öğretmeni bir sabah evinden alındı. Şiirleri bazı duvarlarda hâlâ duruyor; yağmur silene kadar okunuyor."
+      },
+      {
+        "if_flag": "yanki_d27_approved",
+        "text": "Gece Kuşu'nun kim olduğu hiç öğrenilmedi. Ama baraj fotoğrafının yayıldığı gece, meydanda biri onun şiirlerini yüksek sesle okudu. Kalabalık her dizeyi ezbere biliyordu."
+      },
+      {
+        "min": { "n": 1, "of": ["gece_acrostic_seen", "gece_d14_kept"] },
+        "text": "Bir sabah kapının altından bir zarf geldi. İçinde tek satır vardı: \"Okuduğun için teşekkürler.\" Altında imza yerine küçük bir kuş çizilmişti."
+      },
+      {
+        "text": "Gece Kuşu'nun şiirleri bir gün Akış'tan tamamen silindi. Kimse onun kim olduğunu öğrenemedi. Bazı geceler hâlâ bir bildirim sesi duyar gibi oluyorsun."
+      }
+    ]
+  }
+]

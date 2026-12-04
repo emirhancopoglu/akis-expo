@@ -1,9 +1,10 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import Avatar from '../components/Avatar';
 import RainWindow from '../components/RainWindow';
 import { PrimaryButton } from '../components/ui';
-import { endingFor } from '../engine/ending';
+import { arcEndings, endingFor } from '../engine/ending';
 import type { GameSave } from '../save';
 import { body, colors, fonts } from '../theme';
 
@@ -27,6 +28,16 @@ export default function EndingScreen({ save, onRestart }: { save: GameSave; onRe
         <Text style={styles.kicker}>SON · 30. GÜN</Text>
         <Text style={styles.title}>{ending.title}</Text>
         <Text style={styles.body}>{ending.body}</Text>
+        <Text style={styles.section}>ONLARA NE OLDU?</Text>
+        {arcEndings(save.flags).map((a) => (
+          <View key={a.name} style={styles.arc}>
+            <Avatar name={a.name} color={a.color} avatar={a.avatar} size={40} />
+            <View style={{ flex: 1, gap: 4 }}>
+              <Text style={styles.arcName}>{a.name}</Text>
+              <Text style={styles.arcText}>{a.text}</Text>
+            </View>
+          </View>
+        ))}
         <View style={styles.table}>
           {rows.map(([k, v]) => (
             <View key={k} style={styles.row}>
@@ -49,6 +60,10 @@ const styles = StyleSheet.create({
   kicker: { fontFamily: fonts.regular, fontSize: body(12), letterSpacing: 2, color: colors.muted },
   title: { fontFamily: fonts.bold, fontSize: 30, letterSpacing: 3, color: colors.warm },
   body: { fontFamily: fonts.regular, fontSize: body(15), lineHeight: body(23), color: colors.paper },
+  section: { fontFamily: fonts.semibold, fontSize: 12, letterSpacing: 2, color: colors.muted, marginTop: 8 },
+  arc: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
+  arcName: { fontFamily: fonts.bold, fontSize: 14, color: colors.warm },
+  arcText: { fontFamily: fonts.regular, fontSize: body(14), lineHeight: body(20), color: colors.paper },
   table: { borderTopWidth: 3, borderTopColor: colors.line, paddingTop: 12, gap: 8 },
   row: { flexDirection: 'row', justifyContent: 'space-between' },
   key: { fontFamily: fonts.regular, fontSize: body(13), color: colors.muted },

@@ -77,6 +77,15 @@
     "expect": "delete"
   },
   {
+    "id": "r07_yorumlar",
+    "code": "K7.1",
+    "from_day": 7,
+    "text": "Yorumlar da denetlenir. Gönderi temizse, kurala aykırı yorumu tek başına sil: karta dokun ya da YORUM düğmesine bas.",
+    "when": {},
+    "expect": "approve",
+    "info": true
+  },
+  {
     "id": "r08_ihbar",
     "code": "K8",
     "from_day": 8,

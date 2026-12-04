@@ -14,6 +14,10 @@ const sources = {
   wrong: require('../../assets/sfx/wrong.wav'),
   tap: require('../../assets/sfx/tap.wav'),
   cough: require('../../assets/sfx/cough.wav'),
+  // The radio announcer's voice, one blip per letter.
+  voice_1: require('../../assets/sfx/voice_1.wav'),
+  voice_2: require('../../assets/sfx/voice_2.wav'),
+  voice_3: require('../../assets/sfx/voice_3.wav'),
   // Background music, composed by scripts/make-music.py.
   title: require('../../assets/music/title.wav'),
   shift: require('../../assets/music/shift.wav'),

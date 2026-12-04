@@ -6,7 +6,7 @@ import { sfx } from './audio';
 import { addEffect } from './economy';
 import { tapDecision, wrongDecision } from './haptics';
 import { ozgeSuggest } from './ozge';
-import { isCorrect, judge, Verdict } from './rules';
+import { judgeDecision, Verdict } from './rules';
 import type { Decision, DecisionRecord, Post, TagLabel } from './types';
 
 /** GDD: three warnings in one day gets the moderator fired. */
@@ -20,7 +20,7 @@ export type ShiftResult = {
   endReason: EndReason;
 };
 
-export type Feedback = { id: number; correct: boolean; verdict: Verdict; post: Post };
+export type Feedback = { id: number; correct: boolean; verdict: Verdict; post: Post; note?: string };
 
 /** Authors the player reported are gone from the feed for good (GDD: the account vanishes). */
 export const reportedFlag = (author: string) => `reported_${author}`;
@@ -59,18 +59,19 @@ export function useShift(day: number, onEnd: (r: ShiftResult) => void, flags: st
   const current: Post | undefined = queue[index];
 
   const decide = useCallback(
-    (decision: Decision, tagLabel?: TagLabel, reason?: string) => {
+    (decision: Decision, tagLabel?: TagLabel, reason?: string, removedComment?: number) => {
       if (!current || ended.current) return;
-      const verdict = judge(current, day);
-      const correct = isCorrect(verdict, decision, tagLabel, current);
+      const { correct, verdict, expectedComment, note } = judgeDecision(current, day, decision, tagLabel, removedComment);
       const record: DecisionRecord = {
         postId: current.id,
         decision,
         tagLabel,
-        expected: verdict.expect,
+        expected: expectedComment != null ? 'approve' : verdict.expect,
         ruleId: verdict.rule?.id ?? null,
         correct,
       };
+      if (removedComment != null) record.removedComment = removedComment;
+      if (expectedComment != null) record.expectedComment = expectedComment;
       const ozge = ozgeSuggest(current, day);
       if (ozge) record.ozge = ozge.decision;
       // Day 23+: the reason given for overruling ÖZGE goes on file.
@@ -78,7 +79,7 @@ export function useShift(day: number, onEnd: (r: ShiftResult) => void, flags: st
       if (inspected.has(current.id)) record.inspected = true;
       const nextRecords = [...records, record];
       setRecords(nextRecords);
-      setFeedback({ id: nextRecords.length, correct, verdict, post: current });
+      setFeedback({ id: nextRecords.length, correct, verdict, post: current, note });
       if (correct) {
         tapDecision();
         sfx(decision === 'report' ? 'delete' : decision);
@@ -121,6 +122,8 @@ export function collectEffects(records: DecisionRecord[]) {
       // Every report pleases the ministry and makes the author disappear.
       if (!post.effects?.report) stats.sadakat += 1;
       flags.push(reportedFlag(post.author));
+      // Dated copy, so the next morning's radio can read out what happened.
+      flags.push(`${reportedFlag(post.author)}_d${post.day}`);
     }
   }
   return { stats, flags };

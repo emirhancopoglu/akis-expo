@@ -1,4 +1,4 @@
-import type { DayConfig, Post, Rule } from '../engine/types';
+import type { DayConfig, Post, PostComment, Rule } from '../engine/types';
 
 type Template = { t: string; tags?: string[]; author?: string; image?: string; img?: string; hidden_tags?: string[] };
 
@@ -14,6 +14,50 @@ type Category = {
 };
 
 export type Filler = { authors: string[]; slots: Record<string, string[]>; categories: Category[] };
+
+export type Comments = {
+  from_day: number;
+  /** Share of eligible filler posts that get comments. */
+  rate: number;
+  /** Share of comment threads with one comment that breaks a rule. */
+  bad_rate: number;
+  /** Filler categories whose posts are clean enough to carry comments. */
+  categories: string[];
+  clean: string[];
+  bad: { t: string; tags: string[] }[];
+};
+
+/** Tags that a plain "delete" rule removes on this day; only these make a comment offending. */
+function deletedTags(rules: Rule[], day: number): Set<string> {
+  const tags = new Set<string>();
+  for (const r of rules) {
+    if (r.info || r.expect !== 'delete' || r.from_day > day || (r.until_day != null && day > r.until_day)) continue;
+    if (r.when.author || r.when.any_word) continue;
+    r.when.any_tag?.forEach((t) => tags.add(t));
+  }
+  return tags;
+}
+
+/** Two or three comments, at most one of them offending under the day's rules. */
+function commentThread(post: Post, day: number, rules: Rule[], filler: Filler, pool: Comments, rand: () => number) {
+  const others = filler.authors.filter((a) => a !== post.author);
+  const count = 2 + Math.floor(rand() * 2);
+  const out: PostComment[] = [];
+  const usedText = new Set<string>();
+  while (out.length < count) {
+    const t = pick(pool.clean, rand);
+    if (usedText.has(t)) continue;
+    usedText.add(t);
+    out.push({ author: pick(others, rand), text: t });
+  }
+  const banned = deletedTags(rules, day);
+  const bad = pool.bad.filter((b) => b.tags.every((t) => banned.has(t)));
+  if (bad.length && rand() < pool.bad_rate) {
+    const b = pick(bad, rand);
+    out[Math.floor(rand() * out.length)] = { author: pick(others, rand), text: b.t, tags: b.tags };
+  }
+  return out;
+}
 
 /** Small seeded PRNG so every install builds the same days. */
 function mulberry32(seed: number) {
@@ -44,12 +88,14 @@ function weighted(categories: Category[], rand: () => number): Category {
  * Filler comes from src/data/filler.json; each template is used once before any repeats.
  * Story posts are spread evenly through the shift.
  */
-export function buildPosts(story: Post[], days: DayConfig[], rules: Rule[], filler: Filler): Post[] {
+export function buildPosts(story: Post[], days: DayConfig[], rules: Rule[], filler: Filler, comments?: Comments): Post[] {
   const used = new Map<string, Set<number>>();
   const out: Post[] = [];
 
   for (const cfg of [...days].sort((a, b) => a.day - b.day)) {
     const rand = mulberry32(cfg.day * 7919 + 17);
+    // Comments draw from their own sequence so adding them did not change the feed itself.
+    const commentRand = mulberry32(cfg.day * 104729 + 3);
     const dayStory = story.filter((p) => p.day === cfg.day);
     const need = Math.max(0, cfg.quota - dayStory.length);
 
@@ -81,6 +127,11 @@ export function buildPosts(story: Post[], days: DayConfig[], rules: Rule[], fill
       if (tpl.image) post.image = tpl.image;
       if (tpl.img) post.img = tpl.img;
       if (tpl.hidden_tags) post.hidden_tags = tpl.hidden_tags;
+      const canComment =
+        comments && cfg.day >= comments.from_day && comments.categories.includes(cat.id) && !post.img && !post.image;
+      if (canComment && commentRand() < comments.rate) {
+        post.comments = commentThread(post, cfg.day, rules, filler, comments, commentRand);
+      }
       return post;
     });
 
