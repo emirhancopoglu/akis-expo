@@ -26,6 +26,10 @@ export default function InspectSheet({ post, costSec, onClose }: Props) {
       </View>
       <Text style={styles.bio}>{author.bio}</Text>
 
+      {author.suspended_day != null && post.day >= author.suspended_day ? (
+        <Text style={styles.suspended}>HESAP ASKIYA ALINDI</Text>
+      ) : null}
+
       {post.image ? (
         <View style={styles.block}>
           <Text style={styles.label}>BÜYÜTEÇ</Text>
@@ -36,6 +40,11 @@ export default function InspectSheet({ post, costSec, onClose }: Props) {
           <Text style={[styles.text, post.hidden_detail ? styles.detail : styles.muted]}>
             {post.hidden_detail ?? 'Dikkat çeken bir ayrıntı yok.'}
           </Text>
+        </View>
+      ) : post.hidden_detail ? (
+        <View style={styles.block}>
+          <Text style={styles.label}>BÜYÜTEÇ</Text>
+          <Text style={[styles.text, styles.detail]}>{post.hidden_detail}</Text>
         </View>
       ) : null}
 
@@ -57,6 +66,7 @@ export default function InspectSheet({ post, costSec, onClose }: Props) {
 }
 
 const styles = StyleSheet.create({
+  suspended: { fontFamily: fonts.bold, fontSize: 13, letterSpacing: 2, color: colors.danger },
   profile: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   handle: { fontFamily: fonts.bold, fontSize: 16, color: colors.bg },
   meta: { fontFamily: fonts.regular, fontSize: 12, color: colors.inkMuted },

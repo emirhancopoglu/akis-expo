@@ -25,14 +25,21 @@ function sender(id: string): Sender {
   return a ? { name: a.name, color: a.color, avatar: a.avatar } : { name: id, color: colors.muted };
 }
 
-export type NightOutcome = { stats: HiddenStats; flags: string[] };
+export type NightOutcome = { stats: HiddenStats; flags: string[]; spent: number };
 
-type Props = { day: number; flags: string[]; motherHealth: number; onSleep: (outcome: NightOutcome) => void };
+type Props = {
+  day: number;
+  flags: string[];
+  stats: HiddenStats;
+  savings: number;
+  motherHealth: number;
+  onSleep: (outcome: NightOutcome) => void;
+};
 
 // GDD night (optional): private messages, Yankı ciphers, short talks with Ela.
-export default function NightScreen({ day, flags, motherHealth, onSleep }: Props) {
+export default function NightScreen({ day, flags, stats: dayStats, savings, motherHealth, onSleep }: Props) {
   const insets = useSafeAreaInsets();
-  const messages = nightFor(day, flags);
+  const messages = nightFor(day, flags, dayStats);
   const [picked, setPicked] = useState<Record<string, number>>({});
 
   // GDD: the mother's cough at night. The sicker she is, the louder.
@@ -44,11 +51,15 @@ export default function NightScreen({ day, flags, motherHealth, onSleep }: Props
   const sleep = () => {
     const stats: HiddenStats = { sadakat: 0, vicdan: 0, para: 0, yanki: 0 };
     const gained: string[] = [];
+    let spent = 0;
     for (const m of messages) {
       const i = picked[m.id];
-      if (i != null) addEffect(stats, gained, m.replies?.[i]?.effects);
+      if (i != null) {
+        addEffect(stats, gained, m.replies?.[i]?.effects);
+        spent += m.replies?.[i]?.cost ?? 0;
+      }
     }
-    onSleep({ stats, flags: gained });
+    onSleep({ stats, flags: gained, spent });
   };
 
   return (
@@ -80,7 +91,14 @@ export default function NightScreen({ day, flags, motherHealth, onSleep }: Props
                 ? m.replies.map((r, i) => (
                     <Pressable
                       key={r.text}
-                      style={({ pressed }) => [styles.replyOption, pressed && { opacity: 0.7 }]}
+                      // A reply that costs more than the savings cannot be chosen.
+                      disabled={(r.cost ?? 0) > savings}
+                      accessibilityState={{ disabled: (r.cost ?? 0) > savings }}
+                      style={({ pressed }) => [
+                        styles.replyOption,
+                        (r.cost ?? 0) > savings && { opacity: 0.35 },
+                        pressed && { opacity: 0.7 },
+                      ]}
                       onPress={() => {
                         tapDecision();
                         setPicked((p) => ({ ...p, [m.id]: i }));

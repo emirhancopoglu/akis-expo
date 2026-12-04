@@ -19,6 +19,7 @@ import BulletinScreen from './src/screens/BulletinScreen';
 import DayEndScreen from './src/screens/DayEndScreen';
 import GameOverScreen, { GameOverReason } from './src/screens/GameOverScreen';
 import NightScreen, { NightOutcome } from './src/screens/NightScreen';
+import EndingScreen from './src/screens/EndingScreen';
 import ShiftScreen from './src/screens/ShiftScreen';
 import { colors } from './src/theme';
 
@@ -28,7 +29,8 @@ type Phase =
   | { name: 'shift'; run: number }
   | { name: 'dayEnd'; result: ShiftResult }
   | { name: 'night'; close: DayClose }
-  | { name: 'over'; reason: GameOverReason };
+  | { name: 'over'; reason: GameOverReason }
+  | { name: 'ending' };
 
 const freshSave = () => newSave(economy.start_savings);
 
@@ -66,30 +68,36 @@ export default function App() {
 
   const sleep = async (close: DayClose, night: NightOutcome) => {
     if (!save) return;
+    const savings = close.savings - night.spent;
     const next: GameSave = {
       ...save,
       day: save.day + 1,
-      savings: close.savings,
+      savings,
       family: close.family,
       stats: {
         sadakat: close.stats.sadakat + night.stats.sadakat,
         vicdan: close.stats.vicdan + night.stats.vicdan,
-        para: close.savings,
+        para: savings,
         yanki: close.stats.yanki + night.stats.yanki,
       },
       flags: [...new Set([...close.flags, ...night.flags])],
       lastWarnings: close.warnings,
+      ozgeAgree: save.ozgeAgree + close.ozgeAgree,
+      ozgeTotal: save.ozgeTotal + close.ozgeTotal,
+      objections: save.objections + close.objections,
+      mercy: save.mercy + close.mercy,
     };
     await writeSave(next);
     setSave(next);
-    setPhase(next.day > LAST_DAY ? { name: 'over', reason: 'demo_end' } : { name: 'bulletin' });
+    setPhase(next.day > LAST_DAY ? { name: 'ending' } : { name: 'bulletin' });
   };
 
-  const restart = async (reason: GameOverReason) => {
+  const restart = async (reason: GameOverReason | 'ending') => {
     if (!save) return;
-    // Fired or evicted: reopen the last saved day. Demo end: start over.
-    const s = reason === 'demo_end' ? { ...freshSave(), launches: save.launches } : await loadOrStart();
-    if (reason === 'demo_end') await writeSave(s);
+    // Fired or evicted: reopen the last saved day. After an ending: start over.
+    const over = reason === 'demo_end' || reason === 'ending';
+    const s = over ? { ...freshSave(), launches: save.launches } : await loadOrStart();
+    if (over) await writeSave(s);
     setSave(s);
     setPhase({ name: 'bulletin' });
   };
@@ -105,19 +113,32 @@ export default function App() {
         <BulletinScreen
           day={save.day}
           lastWarnings={save.lastWarnings}
+          flags={save.flags}
+          ozgeUyum={save.ozgeTotal ? Math.round((save.ozgeAgree / save.ozgeTotal) * 100) : null}
           onStart={() => setPhase({ name: 'shift', run: Date.now() })}
         />
       ) : phase.name === 'shift' ? (
-        <ShiftScreen key={phase.run} day={save.day} onEnd={endShift} />
+        <ShiftScreen
+          key={phase.run}
+          day={save.day}
+          flags={save.flags}
+          ozgeAgree={save.ozgeAgree}
+          ozgeTotal={save.ozgeTotal}
+          onEnd={endShift}
+        />
       ) : phase.name === 'dayEnd' ? (
         <DayEndScreen save={save} result={phase.result} onContinue={toNight} />
       ) : phase.name === 'night' ? (
         <NightScreen
           day={save.day}
           flags={phase.close.flags}
+          stats={phase.close.stats}
+          savings={phase.close.savings}
           motherHealth={phase.close.family.motherHealth}
           onSleep={(n) => sleep(phase.close, n)}
         />
+      ) : phase.name === 'ending' ? (
+        <EndingScreen save={save} onRestart={() => restart('ending')} />
       ) : (
         <GameOverScreen
           reason={phase.reason}

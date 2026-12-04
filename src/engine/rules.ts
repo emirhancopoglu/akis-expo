@@ -12,6 +12,7 @@ export function newRules(day: number, rules: Rule[] = allRules): Rule[] {
 const lower = (s: string) => s.toLocaleLowerCase('tr-TR');
 
 export function ruleMatches(rule: Rule, post: Post): boolean {
+  if (rule.info) return false;
   const { any_tag, any_word, author } = rule.when;
   if (any_tag && !any_tag.some((t) => post.tags.includes(t))) return false;
   if (any_word) {
@@ -38,7 +39,9 @@ export function judge(post: Post, day: number, rules: Rule[] = allRules): Verdic
   return { expect: rule ? rule.expect : 'approve', rule };
 }
 
-export function isCorrect(verdict: Verdict, decision: Decision, tagLabel?: TagLabel): boolean {
+/** Report counts as a removal; on a post the ministry wants reported it is never a mistake. */
+export function isCorrect(verdict: Verdict, decision: Decision, tagLabel?: TagLabel, post?: Post): boolean {
+  if (decision === 'report') return verdict.expect === 'delete' || Boolean(post?.reportable);
   if (decision !== verdict.expect) return false;
   if (decision === 'tag' && verdict.rule?.tag_label) return tagLabel === verdict.rule.tag_label;
   return true;

@@ -23,7 +23,7 @@ import type { Decision } from '../engine/types';
 import type { GameSave } from '../save';
 import { colors, fonts } from '../theme';
 
-const decisionText: Record<Decision, string> = { approve: 'ONAY', delete: 'SİL', tag: 'ETİKET' };
+const decisionText: Record<Decision, string> = { approve: 'ONAY', delete: 'SİL', tag: 'ETİKET', report: 'İHBAR' };
 const toneColor: Record<Status['tone'], string> = { good: colors.ok, warn: colors.warm, bad: colors.danger };
 
 type Props = {

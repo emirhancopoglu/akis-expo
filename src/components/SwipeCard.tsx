@@ -7,7 +7,7 @@ import PostCard from './PostCard';
 
 export type SwipeCardHandle = {
   /** Animate the card off screen as if swiped, then report the decision. */
-  fling: (decision: 'approve' | 'delete') => void;
+  fling: (decision: 'approve' | 'delete' | 'report') => void;
   /** True while the card is flying off; other actions must wait for the decision. */
   isBusy: () => boolean;
 };
@@ -15,7 +15,7 @@ export type SwipeCardHandle = {
 type Props = {
   post: Post;
   width: number;
-  onDecide: (decision: 'approve' | 'delete') => void;
+  onDecide: (decision: 'approve' | 'delete' | 'report') => void;
   onTagRequest: () => void;
   onInspect: () => void;
   ref?: Ref<SwipeCardHandle>;
@@ -46,7 +46,8 @@ export default function SwipeCard({ post, width, onDecide, onTagRequest, onInspe
   const springBack = () =>
     Animated.spring(pan, { toValue: { x: 0, y: 0 }, useNativeDriver: native, friction: 6 }).start();
 
-  const flyOut = (decision: 'approve' | 'delete') => {
+  // Report flies off to the left like delete: the post is removed either way.
+  const flyOut = (decision: 'approve' | 'delete' | 'report') => {
     if (busy.current) return;
     busy.current = true;
     Animated.timing(pan, {

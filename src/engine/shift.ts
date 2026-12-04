@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { dayConfig, posts as allPosts, postsForDay } from '../data';
+import { authors, dayConfig, posts as allPosts, postsForDay } from '../data';
 import type { HiddenStats } from '../save';
 import { sfx } from './audio';
 import { addEffect } from './economy';
 import { tapDecision, wrongDecision } from './haptics';
+import { ozgeSuggest } from './ozge';
 import { isCorrect, judge, Verdict } from './rules';
 import type { Decision, DecisionRecord, Post, TagLabel } from './types';
 
@@ -27,9 +28,20 @@ export type ShiftResult = {
 
 export type Feedback = { id: number; correct: boolean; verdict: Verdict; post: Post };
 
-export function useShift(day: number, paused: boolean, onEnd: (r: ShiftResult) => void) {
+/** Authors the player reported are gone from the feed for good (GDD: the account vanishes). */
+export const reportedFlag = (author: string) => `reported_${author}`;
+
+/** The day's posts minus reported and suspended accounts. */
+export function feedFor(day: number, flags: string[]): Post[] {
+  return postsForDay(day).filter((p) => {
+    const suspended = authors[p.author]?.suspended_day;
+    return !flags.includes(reportedFlag(p.author)) && !(suspended != null && day >= suspended);
+  });
+}
+
+export function useShift(day: number, paused: boolean, onEnd: (r: ShiftResult) => void, flags: string[] = []) {
   const config = dayConfig(day);
-  const queue = useMemo(() => postsForDay(day), [day]);
+  const [queue] = useState(() => feedFor(day, flags));
   const durationMs = config.duration_sec * 1000;
 
   const [index, setIndex] = useState(0);
@@ -79,10 +91,10 @@ export function useShift(day: number, paused: boolean, onEnd: (r: ShiftResult) =
   const current: Post | undefined = queue[index];
 
   const decide = useCallback(
-    (decision: Decision, tagLabel?: TagLabel) => {
+    (decision: Decision, tagLabel?: TagLabel, reason?: string) => {
       if (!current || ended.current) return;
       const verdict = judge(current, day);
-      const correct = isCorrect(verdict, decision, tagLabel);
+      const correct = isCorrect(verdict, decision, tagLabel, current);
       const record: DecisionRecord = {
         postId: current.id,
         decision,
@@ -91,12 +103,16 @@ export function useShift(day: number, paused: boolean, onEnd: (r: ShiftResult) =
         ruleId: verdict.rule?.id ?? null,
         correct,
       };
+      const ozge = ozgeSuggest(current, day);
+      if (ozge) record.ozge = ozge.decision;
+      // Day 23+: the reason given for overruling ÖZGE goes on file.
+      if (reason) record.reason = reason;
       const nextRecords = [...records, record];
       setRecords(nextRecords);
       setFeedback({ id: nextRecords.length, correct, verdict, post: current });
       if (correct) {
         tapDecision();
-        sfx(decision);
+        sfx(decision === 'report' ? 'delete' : decision);
       } else {
         wrongDecision();
         sfx('wrong');
@@ -137,6 +153,11 @@ export function collectEffects(records: DecisionRecord[]) {
   for (const r of records) {
     const post = allPosts.find((p) => p.id === r.postId);
     addEffect(stats, flags, post?.effects?.[r.decision]);
+    if (r.decision === 'report' && post) {
+      // Every report pleases the ministry and makes the author disappear.
+      if (!post.effects?.report) stats.sadakat += 1;
+      flags.push(reportedFlag(post.author));
+    }
   }
   return { stats, flags };
 }

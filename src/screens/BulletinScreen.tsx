@@ -4,21 +4,29 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Avatar from '../components/Avatar';
 import { PrimaryButton, TopBar } from '../components/ui';
-import { dayConfig, postsForDay } from '../data';
+import { dayConfig } from '../data';
 import { sfx } from '../engine/audio';
 import { activeRules, newRules } from '../engine/rules';
+import { feedFor } from '../engine/shift';
 import { colors, fonts } from '../theme';
 
 // GDD morning step (20-30 s): new rules, Halis Bey's note, today's quota.
-type Props = { day: number; lastWarnings: number; onStart: () => void };
+type Props = {
+  day: number;
+  lastWarnings: number;
+  flags: string[];
+  /** ÖZGE agreement so far in percent, once she has made suggestions. */
+  ozgeUyum: number | null;
+  onStart: () => void;
+};
 
-export default function BulletinScreen({ day, lastWarnings, onStart }: Props) {
+export default function BulletinScreen({ day, lastWarnings, flags, ozgeUyum, onStart }: Props) {
   const insets = useSafeAreaInsets();
   const config = dayConfig(day);
   useEffect(() => sfx('jingle', 0.7), []);
   const fresh = newRules(day);
-  const older = activeRules(day).filter((r) => r.from_day !== day);
-  const quota = postsForDay(day).length;
+  const older = activeRules(day).filter((r) => r.from_day !== day && !r.info);
+  const quota = feedFor(day, flags).length;
   // Halis Bey remembers yesterday's mistakes.
   const note = (lastWarnings > 0 ? `Dün ${lastWarnings} hata yaptın, #0417. ` : '') + config.halis_note;
 
@@ -37,7 +45,7 @@ export default function BulletinScreen({ day, lastWarnings, onStart }: Props) {
           ) : (
             fresh.map((r) => (
               <View key={r.id} style={styles.newRule}>
-                <Text style={styles.newRuleBadge}>YENİ KURAL · {r.code}</Text>
+                <Text style={styles.newRuleBadge}>{r.info ? 'DUYURU' : 'YENİ KURAL'} · {r.code}</Text>
                 <Text style={styles.newRuleText}>{r.text}</Text>
               </View>
             ))
@@ -53,6 +61,8 @@ export default function BulletinScreen({ day, lastWarnings, onStart }: Props) {
               ))}
             </View>
           ) : null}
+
+          {ozgeUyum != null ? <Text style={styles.listLabel}>ÖZGE UYUMUN: %{ozgeUyum}</Text> : null}
 
           <View style={styles.stampRow}>
             <Text style={styles.stamp}>ONAYLANDI</Text>

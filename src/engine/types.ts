@@ -1,6 +1,7 @@
 import type { HiddenStats } from '../save';
 
-export type Decision = 'approve' | 'delete' | 'tag';
+/** 'report' (GDD day 8+) removes the post like delete, pays a bonus and makes the author vanish. */
+export type Decision = 'approve' | 'delete' | 'tag' | 'report';
 
 export type TagLabel = 'yalan_haber' | 'inceleniyor';
 
@@ -20,6 +21,10 @@ export type Post = {
   /** What the magnifier reveals on inspect. */
   hidden_detail?: string;
   effects?: Partial<Record<Decision, Effect>>;
+  /** Reporting this post is what the ministry wants: it is not a mistake even if the rules say approve. */
+  reportable?: boolean;
+  /** Forces ÖZGE's suggestion for this post (act 3 lies, set pieces). */
+  ozge?: Decision;
 };
 
 export type Rule = {
@@ -40,6 +45,8 @@ export type Rule = {
   priority?: number;
   /** For expect "tag": the label the rule asks for. */
   tag_label?: TagLabel;
+  /** Announcement only (e.g. "ÖZGE starts today"): listed in the bulletin, never matches a post. */
+  info?: boolean;
 };
 
 export type Author = {
@@ -50,11 +57,15 @@ export type Author = {
   color: string;
   /** Key into src/data/images.ts. */
   avatar?: string;
+  /** From this day on the account shows as suspended. */
+  suspended_day?: number;
 };
 
 export type DayConfig = {
   day: number;
   duration_sec: number;
+  /** Posts in the shift. Story posts come first, procedural filler makes up the rest. */
+  quota: number;
   halis_note: string;
 };
 
@@ -65,6 +76,10 @@ export type DecisionRecord = {
   expected: Decision;
   ruleId: string | null;
   correct: boolean;
+  /** What ÖZGE suggested, from day 12 on. */
+  ozge?: Decision;
+  /** Reason picked when overruling ÖZGE (day 23 on). */
+  reason?: string;
 };
 
 export type Expense = {
@@ -83,11 +98,17 @@ export type Economy = {
   /** Share of shift time that must remain to earn the speed bonus. */
   speed_bonus_min_time_left: number;
   warning_penalty: number;
+  report_bonus: number;
   evict_after_unpaid_rent_days: number;
   expenses: Expense[];
 };
 
-export type NightReply = { text: string; effects: Effect };
+export type NightReply = {
+  text: string;
+  effects: Effect;
+  /** Money this reply spends; it is disabled when savings fall short. */
+  cost?: number;
+};
 
 export type NightMessage = {
   id: string;
@@ -95,7 +116,11 @@ export type NightMessage = {
   /** An author id, or "ev" for narration, "halis", "bilinmeyen". */
   from: string;
   text: string;
-  if_flag?: string;
-  if_not_flag?: string;
+  /** Shown only when the player has every one of these flags. */
+  if_flag?: string | string[];
+  /** Hidden when the player has any of these flags. */
+  if_not_flag?: string | string[];
+  /** Shown only when each listed hidden stat is at least this much. */
+  if_min?: Partial<Record<'sadakat' | 'vicdan' | 'yanki' | 'para', number>>;
   replies?: NightReply[];
 };

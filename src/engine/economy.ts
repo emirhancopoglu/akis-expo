@@ -1,5 +1,6 @@
 import { economy, nightMessages } from '../data';
 import type { FamilyState, GameSave, HiddenStats } from '../save';
+import { ozgeTally } from './ozge';
 import type { ShiftResult } from './shift';
 import type { Effect, Expense, NightMessage } from './types';
 
@@ -9,6 +10,7 @@ export type EarningLine = { id: 'salary' | 'speed' | 'penalty' | 'report'; label
 export function earnings(result: ShiftResult): { lines: EarningLine[]; total: number } {
   const processed = result.records.length;
   const warnings = result.records.filter((r) => !r.correct).length;
+  const reports = result.records.filter((r) => r.decision === 'report' && r.correct).length;
   const fast =
     result.endReason === 'done' &&
     result.timeLeftMs / result.durationMs >= economy.speed_bonus_min_time_left;
@@ -22,7 +24,7 @@ export function earnings(result: ShiftResult): { lines: EarningLine[]; total: nu
     { id: 'speed', label: 'Hız bonusu', amount: fast ? economy.speed_bonus : 0 },
     { id: 'penalty', label: `Hata cezası (${warnings} uyarı)`, amount: -warnings * economy.warning_penalty },
     // Reporting unlocks on day 8; the line stays so the player knows it exists.
-    { id: 'report', label: 'İhbar primi', amount: 0 },
+    { id: 'report', label: `İhbar primi (${reports})`, amount: reports * economy.report_bonus },
   ];
   return { lines, total: lines.reduce((sum, l) => sum + l.amount, 0) };
 }
@@ -105,13 +107,16 @@ export function addEffect(stats: HiddenStats, flags: string[], effect: Effect | 
   if (effect.flags) flags.push(...effect.flags);
 }
 
-/** Night messages for a day, filtered by the flags the player has earned. */
-export function nightFor(day: number, flags: string[]): NightMessage[] {
+const asList = (v: string | string[] | undefined) => (v == null ? [] : Array.isArray(v) ? v : [v]);
+
+/** Night messages for a day, filtered by the flags and hidden stats the player has earned. */
+export function nightFor(day: number, flags: string[], stats?: HiddenStats): NightMessage[] {
   return nightMessages.filter(
     (m) =>
       m.day === day &&
-      (!m.if_flag || flags.includes(m.if_flag)) &&
-      (!m.if_not_flag || !flags.includes(m.if_not_flag)),
+      asList(m.if_flag).every((f) => flags.includes(f)) &&
+      !asList(m.if_not_flag).some((f) => flags.includes(f)) &&
+      Object.entries(m.if_min ?? {}).every(([k, min]) => (stats?.[k as keyof HiddenStats] ?? 0) >= (min ?? 0)),
   );
 }
 
@@ -121,6 +126,11 @@ export type DayClose = {
   stats: HiddenStats;
   flags: string[];
   warnings: number;
+  /** The day's share of the running ÖZGE and conscience tallies. */
+  ozgeAgree: number;
+  ozgeTotal: number;
+  objections: number;
+  mercy: number;
 };
 
 /** Settles the day's money and household before the night. */
@@ -136,11 +146,17 @@ export function closeDay(save: GameSave, result: ShiftResult, paid: Set<string>,
   stats.yanki += decisionEffects.stats.yanki;
   const savings = available - spent;
   stats.para = savings;
+  const tally = ozgeTally(result.records);
   return {
     savings,
     family: applyExpenses(save.family, paid),
     stats,
     flags: [...new Set([...save.flags, ...decisionEffects.flags])],
     warnings: result.records.filter((r) => !r.correct).length,
+    ozgeAgree: tally.agree,
+    ozgeTotal: tally.total,
+    objections: tally.objections,
+    // Letting a post stand that the rules wanted removed or tagged.
+    mercy: result.records.filter((r) => r.decision === 'approve' && r.expected !== 'approve').length,
   };
 }

@@ -4,6 +4,7 @@
   "speed_bonus": 10,
   "speed_bonus_min_time_left": 0.25,
   "warning_penalty": 10,
+  "report_bonus": 15,
   "evict_after_unpaid_rent_days": 3,
   "expenses": [
     {

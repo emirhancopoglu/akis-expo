@@ -31,8 +31,17 @@ export type GameSave = {
   family: FamilyState;
   /** Warnings taken on the previous day, for Halis Bey's morning note. */
   lastWarnings: number;
+  /** Decisions that matched ÖZGE's suggestion, out of all she suggested. */
+  ozgeAgree: number;
+  ozgeTotal: number;
+  /** Times the player overruled ÖZGE with a reason (GDD secret ending needs 20+). */
+  objections: number;
+  /** Times the player let a post stand that the rules said to remove. */
+  mercy: number;
   launches: number;
 };
+
+const progressDefaults = { ozgeAgree: 0, ozgeTotal: 0, objections: 0, mercy: 0 };
 
 export const newSave = (startSavings = 20): GameSave => ({
   version: 2,
@@ -42,6 +51,7 @@ export const newSave = (startSavings = 20): GameSave => ({
   flags: [],
   family: { motherHealth: 2, rentDebtDays: 0, hungry: false, cold: false, schoolMissed: false },
   lastWarnings: 0,
+  ...progressDefaults,
   launches: 0,
 });
 
@@ -51,7 +61,8 @@ export async function loadSave(): Promise<GameSave | null> {
   try {
     const data = JSON.parse(raw) as GameSave;
     // Saves from older prototype builds are dropped rather than migrated.
-    return data.version === 2 ? data : null;
+    // Fields added after a save was written get their defaults.
+    return data.version === 2 ? { ...progressDefaults, ...data } : null;
   } catch {
     return null;
   }

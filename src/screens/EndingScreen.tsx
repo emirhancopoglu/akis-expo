@@ -1,0 +1,57 @@
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import RainWindow from '../components/RainWindow';
+import { PrimaryButton } from '../components/ui';
+import { endingFor } from '../engine/ending';
+import type { GameSave } from '../save';
+import { colors, fonts } from '../theme';
+
+// GDD: five endings after day 30, plus a summary of how the player moderated.
+export default function EndingScreen({ save, onRestart }: { save: GameSave; onRestart: () => void }) {
+  const insets = useSafeAreaInsets();
+  const ending = endingFor(save);
+  const uyum = save.ozgeTotal ? Math.round((save.ozgeAgree / save.ozgeTotal) * 100) : 0;
+  const rows: [string, string][] = [
+    ['Birikim', `${save.savings} ₺`],
+    ['ÖZGE uyumu', `%${uyum}`],
+    ['Gerekçeli itiraz', String(save.objections)],
+    ['Kurala rağmen bırakılan', String(save.mercy)],
+    ['İhbar edilen hesap', String(save.flags.filter((f) => f.startsWith('reported_')).length)],
+  ];
+
+  return (
+    <View style={[styles.root, { paddingTop: insets.top }]}>
+      <RainWindow height={120} />
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <Text style={styles.kicker}>SON · 30. GÜN</Text>
+        <Text style={styles.title}>{ending.title}</Text>
+        <Text style={styles.body}>{ending.body}</Text>
+        <View style={styles.table}>
+          {rows.map(([k, v]) => (
+            <View key={k} style={styles.row}>
+              <Text style={styles.key}>{k}</Text>
+              <Text style={styles.value}>{v}</Text>
+            </View>
+          ))}
+        </View>
+      </ScrollView>
+      <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
+        <PrimaryButton label="BAŞTAN BAŞLA" onPress={onRestart} />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.night },
+  scroll: { padding: 20, gap: 16 },
+  kicker: { fontFamily: fonts.regular, fontSize: 12, letterSpacing: 2, color: colors.muted },
+  title: { fontFamily: fonts.bold, fontSize: 30, letterSpacing: 3, color: colors.warm },
+  body: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 23, color: colors.paper },
+  table: { borderTopWidth: 3, borderTopColor: colors.line, paddingTop: 12, gap: 8 },
+  row: { flexDirection: 'row', justifyContent: 'space-between' },
+  key: { fontFamily: fonts.regular, fontSize: 13, color: colors.muted },
+  value: { fontFamily: fonts.semibold, fontSize: 13, color: colors.paper },
+  footer: { paddingHorizontal: 16 },
+});
