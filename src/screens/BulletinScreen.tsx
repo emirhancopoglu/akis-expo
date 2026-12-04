@@ -8,12 +8,16 @@ import { activeRules, newRules } from '../engine/rules';
 import { colors, fonts } from '../theme';
 
 // GDD morning step (20-30 s): new rules, Halis Bey's note, today's quota.
-export default function BulletinScreen({ day, onStart }: { day: number; onStart: () => void }) {
+type Props = { day: number; lastWarnings: number; onStart: () => void };
+
+export default function BulletinScreen({ day, lastWarnings, onStart }: Props) {
   const insets = useSafeAreaInsets();
   const config = dayConfig(day);
   const fresh = newRules(day);
   const older = activeRules(day).filter((r) => r.from_day !== day);
   const quota = postsForDay(day).length;
+  // Halis Bey remembers yesterday's mistakes.
+  const note = (lastWarnings > 0 ? `Dün ${lastWarnings} hata yaptın, #0417. ` : '') + config.halis_note;
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
@@ -56,7 +60,7 @@ export default function BulletinScreen({ day, onStart }: { day: number; onStart:
           <Avatar name="Halis" color={colors.lineSoft} size={48} />
           <View style={styles.bubble}>
             <Text style={styles.bubbleName}>Denetçi Halis Bey</Text>
-            <Text style={styles.bubbleText}>{config.halis_note}</Text>
+            <Text style={styles.bubbleText}>{note}</Text>
           </View>
         </View>
       </ScrollView>
