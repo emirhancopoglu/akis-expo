@@ -6,6 +6,7 @@ import InspectSheet from '../components/InspectSheet';
 import Rulebook from '../components/Rulebook';
 import SwipeCard, { SwipeCardHandle } from '../components/SwipeCard';
 import TagPicker from '../components/TagPicker';
+import { sfx, startLoop, stopLoop } from '../engine/audio';
 import { activeRules, newRules } from '../engine/rules';
 import { INSPECT_COST_MS, MAX_WARNINGS, ShiftResult, useShift } from '../engine/shift';
 import type { Post } from '../engine/types';
@@ -31,6 +32,13 @@ export default function ShiftScreen({ day, onEnd }: { day: number; onEnd: (r: Sh
   // Inspecting and tagging pause the clock; the rulebook does not (pressure stays on).
   const shift = useShift(day, inspecting !== null || tagOpen, onEnd);
   const rules = activeRules(day);
+
+  // GDD: a minimal pulse during the shift; AKIŞ's notification opens it.
+  useEffect(() => {
+    sfx('notify', 0.8);
+    startLoop('pulse', 0.5);
+    return () => stopLoop('pulse');
+  }, []);
 
   // Wrong decisions flash the rule that was broken, then fade after a moment.
   const [hiddenToast, setHiddenToast] = useState(0);

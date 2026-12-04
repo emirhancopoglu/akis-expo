@@ -11,6 +11,7 @@ import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { economy, LAST_DAY } from './src/data';
+import { initAudio, startLoop } from './src/engine/audio';
 import { DayClose, isEvicted } from './src/engine/economy';
 import { ShiftResult } from './src/engine/shift';
 import { GameSave, loadSave, newSave, writeSave } from './src/save';
@@ -45,6 +46,11 @@ export default function App() {
   });
   const [save, setSave] = useState<GameSave | null>(null);
   const [phase, setPhase] = useState<Phase>({ name: 'bulletin' });
+
+  // GDD: it always rains.
+  useEffect(() => {
+    initAudio().then(() => startLoop('rain', 0.35));
+  }, []);
 
   useEffect(() => {
     loadOrStart().then((s) => setSave({ ...s, launches: s.launches + 1 }));
@@ -106,7 +112,12 @@ export default function App() {
       ) : phase.name === 'dayEnd' ? (
         <DayEndScreen save={save} result={phase.result} onContinue={toNight} />
       ) : phase.name === 'night' ? (
-        <NightScreen day={save.day} flags={phase.close.flags} onSleep={(n) => sleep(phase.close, n)} />
+        <NightScreen
+          day={save.day}
+          flags={phase.close.flags}
+          motherHealth={phase.close.family.motherHealth}
+          onSleep={(n) => sleep(phase.close, n)}
+        />
       ) : (
         <GameOverScreen
           reason={phase.reason}

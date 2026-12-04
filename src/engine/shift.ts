@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 
 import { dayConfig, posts as allPosts, postsForDay } from '../data';
 import type { HiddenStats } from '../save';
+import { sfx } from './audio';
 import { addEffect } from './economy';
 import { tapDecision, wrongDecision } from './haptics';
 import { isCorrect, judge, Verdict } from './rules';
@@ -93,8 +94,13 @@ export function useShift(day: number, paused: boolean, onEnd: (r: ShiftResult) =
       const nextRecords = [...records, record];
       setRecords(nextRecords);
       setFeedback({ id: nextRecords.length, correct, verdict, post: current });
-      if (correct) tapDecision();
-      else wrongDecision();
+      if (correct) {
+        tapDecision();
+        sfx(decision);
+      } else {
+        wrongDecision();
+        sfx('wrong');
+      }
 
       const nextWarnings = nextRecords.filter((r) => !r.correct).length;
       if (nextWarnings >= MAX_WARNINGS) finish('fired', nextRecords, timeLeftMs);

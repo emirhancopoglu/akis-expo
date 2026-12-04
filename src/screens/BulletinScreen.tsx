@@ -1,9 +1,11 @@
+import { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Avatar from '../components/Avatar';
 import { PrimaryButton, TopBar } from '../components/ui';
 import { dayConfig, postsForDay } from '../data';
+import { sfx } from '../engine/audio';
 import { activeRules, newRules } from '../engine/rules';
 import { colors, fonts } from '../theme';
 
@@ -13,6 +15,7 @@ type Props = { day: number; lastWarnings: number; onStart: () => void };
 export default function BulletinScreen({ day, lastWarnings, onStart }: Props) {
   const insets = useSafeAreaInsets();
   const config = dayConfig(day);
+  useEffect(() => sfx('jingle', 0.7), []);
   const fresh = newRules(day);
   const older = activeRules(day).filter((r) => r.from_day !== day);
   const quota = postsForDay(day).length;
@@ -57,7 +60,7 @@ export default function BulletinScreen({ day, lastWarnings, onStart }: Props) {
         </View>
 
         <View style={styles.note}>
-          <Avatar name="Halis" color={colors.lineSoft} size={48} />
+          <Avatar name="Halis" color={colors.lineSoft} avatar="A-02" size={48} />
           <View style={styles.bubble}>
             <Text style={styles.bubbleName}>Denetçi Halis Bey</Text>
             <Text style={styles.bubbleText}>{note}</Text>

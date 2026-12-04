@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -16,6 +16,7 @@ import {
   nightFor,
   Status,
 } from '../engine/economy';
+import { sfx } from '../engine/audio';
 import { wrongDecision } from '../engine/haptics';
 import { collectEffects, ShiftResult } from '../engine/shift';
 import type { Decision } from '../engine/types';
@@ -46,11 +47,18 @@ export default function DayEndScreen({ save, result, onContinue }: Props) {
   const effects = useMemo(() => collectEffects(result.records), [result.records]);
   const messages = nightFor(result.day, [...save.flags, ...effects.flags]);
   const wrong = result.records.filter((r) => !r.correct);
+  const unread = messages.filter((m) => m.from !== 'ev').length;
+  useEffect(() => {
+    if (unread > 0) sfx('notify', 0.6);
+  }, [unread]);
 
   const toggle = (id: string, price: number) => {
     const next = new Set(paid);
     if (next.has(id)) next.delete(id);
-    else if (price <= remaining) next.add(id);
+    else if (price <= remaining) {
+      next.add(id);
+      sfx('tap', 0.6);
+    }
     else return wrongDecision();
     setPaid(next);
   };
@@ -143,10 +151,10 @@ export default function DayEndScreen({ save, result, onContinue }: Props) {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
-        {messages.some((m) => m.from !== 'ev') ? (
+        {unread > 0 ? (
           <View style={styles.newMsg}>
             <View style={styles.dot} />
-            <Text style={styles.newMsgText}>{messages.filter((m) => m.from !== 'ev').length} yeni mesaj</Text>
+            <Text style={styles.newMsgText}>{unread} yeni mesaj</Text>
           </View>
         ) : null}
         <PrimaryButton

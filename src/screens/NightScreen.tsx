@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -6,31 +6,40 @@ import Avatar from '../components/Avatar';
 import RainWindow from '../components/RainWindow';
 import { PrimaryButton } from '../components/ui';
 import { authors } from '../data';
+import { sfx } from '../engine/audio';
 import { addEffect, nightFor } from '../engine/economy';
 import { tapDecision } from '../engine/haptics';
 import type { HiddenStats } from '../save';
 import { colors, fonts } from '../theme';
 
-const senders: Record<string, { name: string; color: string }> = {
-  halis: { name: 'Denetçi Halis Bey', color: colors.lineSoft },
-  bilinmeyen: { name: 'Bilinmeyen numara', color: colors.warm },
+type Sender = { name: string; color: string; avatar?: string };
+
+const senders: Record<string, Sender> = {
+  halis: { name: 'Denetçi Halis Bey', color: colors.lineSoft, avatar: 'A-02' },
+  bilinmeyen: { name: 'Bilinmeyen numara', color: colors.warm, avatar: 'V-12' },
 };
 
-function sender(id: string) {
+function sender(id: string): Sender {
   if (senders[id]) return senders[id];
   const a = authors[id];
-  return a ? { name: a.name, color: a.color } : { name: id, color: colors.muted };
+  return a ? { name: a.name, color: a.color, avatar: a.avatar } : { name: id, color: colors.muted };
 }
 
 export type NightOutcome = { stats: HiddenStats; flags: string[] };
 
-type Props = { day: number; flags: string[]; onSleep: (outcome: NightOutcome) => void };
+type Props = { day: number; flags: string[]; motherHealth: number; onSleep: (outcome: NightOutcome) => void };
 
 // GDD night (optional): private messages, Yankı ciphers, short talks with Ela.
-export default function NightScreen({ day, flags, onSleep }: Props) {
+export default function NightScreen({ day, flags, motherHealth, onSleep }: Props) {
   const insets = useSafeAreaInsets();
   const messages = nightFor(day, flags);
   const [picked, setPicked] = useState<Record<string, number>>({});
+
+  // GDD: the mother's cough at night. The sicker she is, the louder.
+  useEffect(() => {
+    const id = setTimeout(() => sfx('cough', 0.35 + (3 - motherHealth) * 0.2), 1200);
+    return () => clearTimeout(id);
+  }, [motherHealth]);
 
   const sleep = () => {
     const stats: HiddenStats = { sadakat: 0, vicdan: 0, para: 0, yanki: 0 };
@@ -61,7 +70,7 @@ export default function NightScreen({ day, flags, onSleep }: Props) {
           return (
             <View key={m.id} style={styles.thread}>
               <View style={styles.incoming}>
-                <Avatar name={s.name} color={s.color} size={32} />
+                <Avatar name={s.name} color={s.color} avatar={s.avatar} size={32} />
                 <View style={styles.bubble}>
                   <Text style={styles.from}>{s.name}</Text>
                   <Text style={styles.text}>{m.text}</Text>
