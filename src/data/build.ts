@@ -1,6 +1,6 @@
 import type { DayConfig, Post, Rule } from '../engine/types';
 
-type Template = { t: string; tags?: string[]; author?: string; image?: string; img?: string };
+type Template = { t: string; tags?: string[]; author?: string; image?: string; img?: string; hidden_tags?: string[] };
 
 type Category = {
   id: string;
@@ -80,6 +80,7 @@ export function buildPosts(story: Post[], days: DayConfig[], rules: Rule[], fill
       };
       if (tpl.image) post.image = tpl.image;
       if (tpl.img) post.img = tpl.img;
+      if (tpl.hidden_tags) post.hidden_tags = tpl.hidden_tags;
       return post;
     });
 

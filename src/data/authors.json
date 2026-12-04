@@ -164,5 +164,13 @@
     "score": 0,
     "color": "#f0a040",
     "avatar": "A-10"
+  },
+  "resmi.ses": {
+    "name": "Resmi Ses",
+    "bio": "Huzur Bakanlığı'nın resmi haber hesabı.",
+    "score": 999,
+    "color": "#2b3148",
+    "avatar": "A-06",
+    "impostor_of": "resmi_ses"
   }
 }

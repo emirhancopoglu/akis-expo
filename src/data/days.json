@@ -1,182 +1,152 @@
 [
   {
     "day": 1,
-    "duration_sec": 90,
     "halis_note": "Hoş geldin, #0417. Kurallar basit. Kotanı doldur, gerisini düşünme.",
     "quota": 6
   },
   {
     "day": 2,
-    "duration_sec": 100,
     "halis_note": "İlk günün fena değildi. Unutma: @resmi_ses her zaman haklıdır.",
     "quota": 8
   },
   {
     "day": 3,
-    "duration_sec": 120,
     "halis_note": "Dilimiz huzurumuzdur. Bugün yabancı kelimelere dikkat et.",
     "quota": 10
   },
   {
     "day": 4,
-    "duration_sec": 130,
     "halis_note": "Yeni kural yok. Bu, dikkatini gevşetebileceğin anlamına gelmiyor.",
     "quota": 11
   },
   {
     "day": 5,
-    "duration_sec": 140,
     "halis_note": "Bugün bazı kelimeler yasaklandı. Nedenini sorma, #0417. Kuralı uygula.",
     "quota": 12
   },
   {
     "day": 6,
-    "duration_sec": 150,
     "quota": 11,
-    "halis_note": "Yalan haberle mücadele ediyoruz. Su görüntülerini silme, etiketle. Halk neye inanmayacağını bilsin."
+    "halis_note": "Su görüntülerini silme, \"yalan haber\" diye etiketle. Halk neye inanmaması gerektiğini görsün."
   },
   {
     "day": 7,
-    "duration_sec": 150,
     "quota": 11,
-    "halis_note": "Dün iyi iş çıkardın. Kuralları karıştırma; etiket başka, silmek başka."
+    "halis_note": "Bugün @resmi_ses'i taklit eden hesaplar türedi. Rozeti olmayanı, adı bir harf farklı olanı incele. Taklitçiler silinir."
   },
   {
     "day": 8,
-    "duration_sec": 160,
     "quota": 12,
     "halis_note": "Bugünden itibaren şüpheli hesapları ihbar edebilirsin. Her ihbar 15 ₺. Vatandaşlık bir sorumluluktur."
   },
   {
     "day": 9,
-    "duration_sec": 160,
     "quota": 12,
-    "halis_note": "Güvercin bazı grupların işaretidir. Gördüğün yerde sil."
+    "halis_note": "Güvercin, Yankı denen yasa dışı grubun işaretidir. Gördüğün yerde sil. Sorusu olan bana gelsin."
   },
   {
     "day": 10,
-    "duration_sec": 165,
     "quota": 12,
     "halis_note": "Kotan arttı. Ailen için daha çok çalışman gerek, değil mi?"
   },
   {
     "day": 11,
-    "duration_sec": 170,
     "quota": 13,
-    "halis_note": "Tek kelimelik gönderiler şifre olabilir. İncelemeye al."
+    "halis_note": "Tek kelimelik gönderiler şifreli mesaj olabilir. \"İnceleniyor\" etiketi koy; Bakanlık analiz etsin, sahibini takibe alsın."
   },
   {
     "day": 12,
-    "duration_sec": 170,
     "quota": 13,
     "halis_note": "Bugün ÖZGE ile tanış. Her kararında sana öneride bulunacak. Ona güven."
   },
   {
     "day": 13,
-    "duration_sec": 170,
     "quota": 13,
-    "halis_note": "ÖZGE ile uyumun takip ediliyor. Yüksek uyum ödül demek değil. Düşük uyum, soru demek."
+    "halis_note": "ÖZGE ile uyumun takip ediliyor. Yüksek uyum ödül getirmez. Düşük uyum ise soru getirir."
   },
   {
     "day": 14,
-    "duration_sec": 180,
     "quota": 14,
     "halis_note": "Bakanlığı eleştiren her gönderi kamu huzurunu bozar. Ailen bu ay kirayı ödeyebilsin, değil mi?"
   },
   {
     "day": 15,
-    "duration_sec": 180,
     "quota": 14,
     "halis_note": "Bazı hesaplar askıya alındı. Bu senin işin değil, merak etme."
   },
   {
     "day": 16,
-    "duration_sec": 180,
     "quota": 14,
     "halis_note": "Meydanda mum yakılıyormuş. Mum yakmak suç değil. Henüz."
   },
   {
     "day": 17,
-    "duration_sec": 180,
     "quota": 14,
     "halis_note": "Yarın seninle önemli bir konu konuşacağız, #0417."
   },
   {
     "day": 18,
-    "duration_sec": 190,
     "quota": 15,
     "halis_note": "Sana bir teklifim var: @gece_kusu'nun kim olduğunu bul ve ihbar et. Kıdemli Moderatör ol."
   },
   {
     "day": 19,
-    "duration_sec": 190,
     "quota": 15,
     "halis_note": "Teklifimi düşündün mü? Oylamaya iki gün kaldı."
   },
   {
     "day": 20,
-    "duration_sec": 190,
     "quota": 15,
     "halis_note": "Kotanı doldur. Bugün ailen hakkında soru sorma."
   },
   {
     "day": 21,
-    "duration_sec": 200,
     "quota": 16,
-    "halis_note": "Huzur Oylaması başladı. Yalnızca Evet. ÖZGE artık senin kararlarını da puanlıyor."
+    "halis_note": "Huzur Oylaması başladı. Sadece \"Evet\" geçer. ÖZGE artık senin kararlarını da puanlıyor."
   },
   {
     "day": 22,
-    "duration_sec": 200,
     "quota": 16,
     "halis_note": "Kardeşin hakkında sorular soruluyor. En iyi cevap, temiz bir vardiya."
   },
   {
     "day": 23,
-    "duration_sec": 200,
     "quota": 16,
     "halis_note": "Bugünden itibaren ÖZGE'ye itiraz edeceksen gerekçe yaz. Hepsini okuyacağım."
   },
   {
     "day": 24,
-    "duration_sec": 200,
     "quota": 16,
-    "halis_note": "İtirazların masamda. İlginç bir okuma."
+    "halis_note": "İtirazların masamda. Okuması ilginç oluyor."
   },
   {
     "day": 25,
-    "duration_sec": 210,
     "quota": 17,
     "halis_note": "ÖZGE senin kadar iyi. Yakında sana gerek kalmayacak."
   },
   {
     "day": 26,
-    "duration_sec": 210,
     "quota": 17,
     "halis_note": "Yarın oylama günü. Kimse hata yapmayacak."
   },
   {
     "day": 27,
-    "duration_sec": 220,
     "quota": 18,
-    "halis_note": "Oylama günü. Akan her gönderi kritik. ÖZGE izliyor, ben izliyorum."
+    "halis_note": "Oylama günü. Bugün her gönderi önemli. ÖZGE izliyor, ben de izliyorum."
   },
   {
     "day": 28,
-    "duration_sec": 190,
     "quota": 14,
     "halis_note": "Dün olanlar kayda geçti. Vardiyana devam et."
   },
   {
     "day": 29,
-    "duration_sec": 190,
     "quota": 14,
     "halis_note": "Son günlere geldik, #0417. Kararlarının bedeli var."
   },
   {
     "day": 30,
-    "duration_sec": 160,
     "quota": 10,
-    "halis_note": "Final vardiyası. Bugün ÖZGE ilk kez kendi kararını verecek."
+    "halis_note": "Son vardiyan. Bugün ÖZGE ilk kez kendi kararlarını verecek."
   }
 ]

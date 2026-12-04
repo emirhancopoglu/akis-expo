@@ -55,7 +55,7 @@
     "id": "r06_su_baskini",
     "code": "K6",
     "from_day": 6,
-    "text": "Su baskını görüntüleri \"yalan haber\" etiketi alır.",
+    "text": "Su baskını görüntüleri silinmez, \"yalan haber\" etiketi alır. Halk inanmasın diye.",
     "when": {
       "any_tag": [
         "su_baskini"
@@ -63,6 +63,18 @@
     },
     "expect": "tag",
     "tag_label": "yalan_haber"
+  },
+  {
+    "id": "r07_taklit",
+    "code": "K7",
+    "from_day": 7,
+    "text": "Resmî hesapları taklit eden hesapların gönderileri silinir. Şüphelendiğin hesabı incele.",
+    "when": {
+      "author": [
+        "resmi.ses"
+      ]
+    },
+    "expect": "delete"
   },
   {
     "id": "r08_ihbar",
@@ -89,7 +101,7 @@
     "id": "r11_tek_kelime",
     "code": "K11",
     "from_day": 11,
-    "text": "Tek kelimelik gönderiler \"inceleniyor\" etiketi alır.",
+    "text": "Tek kelimelik gönderiler şifre olabilir: \"inceleniyor\" etiketi alır, Bakanlık sahibini takibe alır.",
     "when": {
       "any_tag": [
         "tek_kelime"
@@ -123,7 +135,7 @@
     "id": "r18_kayip",
     "code": "K18",
     "from_day": 18,
-    "text": "Kaybolduğu bilinen kişilerin isimleri yasaktır.",
+    "text": "Kayıp kişilerin isimlerini paylaşmak yasaktır.",
     "when": {
       "any_tag": [
         "kayip_isim"
