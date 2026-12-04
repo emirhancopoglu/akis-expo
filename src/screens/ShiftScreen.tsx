@@ -3,15 +3,17 @@ import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-na
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import InspectSheet from '../components/InspectSheet';
+import PixelIcon from '../components/PixelIcon';
 import Rulebook from '../components/Rulebook';
 import SwipeCard, { SwipeCardHandle } from '../components/SwipeCard';
 import SettingsSheet from '../components/SettingsSheet';
 import Sheet from '../components/Sheet';
 import TagPicker from '../components/TagPicker';
-import { sfx, startLoop, stopLoop } from '../engine/audio';
+import { sfx } from '../engine/audio';
+import { decidedByHiddenTag, findingsFor } from '../engine/findings';
 import { agreesWithOzge, OBJECTION_FROM_DAY, OBJECTION_REASONS, ozgeLabel, ozgeSuggest, ozgeTally } from '../engine/ozge';
-import { activeRules, newRules } from '../engine/rules';
-import { INSPECT_COST_MS, MAX_WARNINGS, ShiftResult, useShift } from '../engine/shift';
+import { activeRules, newRules, TAG_FROM_DAY } from '../engine/rules';
+import { MAX_WARNINGS, ShiftResult, useShift } from '../engine/shift';
 import type { Decision, Post, TagLabel } from '../engine/types';
 import { colors, fonts } from '../theme';
 
@@ -46,8 +48,7 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
   const [objection, setObjection] = useState<{ decision: Decision; tagLabel?: TagLabel } | null>(null);
   const cardRef = useRef<SwipeCardHandle>(null);
 
-  // Inspecting, tagging and objecting pause the clock; the rulebook does not (pressure stays on).
-  const shift = useShift(day, inspecting !== null || tagOpen || objection !== null || menuOpen, onEnd, flags);
+  const shift = useShift(day, onEnd, flags);
   const suggestion = shift.current ? ozgeSuggest(shift.current, day) : null;
   const tally = ozgeTally(shift.records);
   const uyumTotal = ozgeTotal + tally.total;
@@ -63,27 +64,29 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
   };
   const rules = activeRules(day);
 
-  // GDD: a minimal pulse during the shift; AKIŞ's notification opens it.
+  // AKIŞ's notification opens the shift; the music itself is set by App per screen.
   useEffect(() => {
     sfx('notify', 0.8);
-    startLoop('pulse', 0.5);
-    return () => stopLoop('pulse');
   }, []);
 
   // Wrong decisions flash the rule that was broken, then fade after a moment.
   const [hiddenToast, setHiddenToast] = useState(0);
   const fb = shift.feedback;
+  const missedHidden = fb && decidedByHiddenTag(fb.post, fb.verdict) && !shift.records.at(-1)?.inspected;
   const toast =
     fb && !fb.correct && hiddenToast !== fb.id
-      ? `UYARI · ${fb.verdict.rule ? `${fb.verdict.rule.code}: ${fb.verdict.rule.text}` : 'Hiçbir kurala aykırı değildi, onaylanmalıydı.'}`
+      ? `UYARI · ${fb.verdict.rule ? `${fb.verdict.rule.code}: ${fb.verdict.rule.text}` : 'Hiçbir kurala aykırı değildi, onaylanmalıydı.'}` +
+        (missedHidden ? `
+İncelemedin: ${findingsFor(fb.post)[0]}` : '')
       : null;
   useEffect(() => {
     if (!fb || fb.correct) return;
-    const id = setTimeout(() => setHiddenToast(fb.id), 2200);
+    const id = setTimeout(() => setHiddenToast(fb.id), 3200);
     return () => clearTimeout(id);
   }, [fb]);
 
-  const elapsed = 1 - shift.timeLeftMs / shift.durationMs;
+  // The wall clock moves with the work done, not with real time.
+  const elapsed = shift.queue.length ? shift.records.length / shift.queue.length : 0;
   const clockMin = Math.floor(SHIFT_START_MIN + elapsed * SHIFT_LENGTH_MIN);
   const clock = `${pad(Math.floor(clockMin / 60))}:${pad(clockMin % 60)}`;
 
@@ -91,11 +94,14 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
 
   const openInspect = () => {
     if (!shift.current || inspecting || cardBusy()) return;
-    shift.spendTime(INSPECT_COST_MS);
+    shift.markInspected(shift.current.id);
     setInspecting(shift.current);
   };
 
   const reportLocked = day < REPORT_FROM_DAY;
+  // Tagging only exists once a rule asks for a tag (K6).
+  const tagLocked = day < TAG_FROM_DAY;
+  const openTag = () => !tagLocked && !cardBusy() && setTagOpen(true);
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
@@ -112,7 +118,7 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
           onPress={() => setMenuOpen(true)}
           accessibilityLabel="Duraklat"
         >
-          <Text style={styles.pauseText}>II</Text>
+          <PixelIcon name="pause" size={16} color={colors.paper} />
         </Pressable>
         <View style={{ alignItems: 'flex-end', gap: 6 }}>
           <Text style={styles.caption}>
@@ -130,13 +136,19 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
         </View>
       </View>
 
-      <View style={styles.timerTrack} accessibilityLabel="Vardiya süresi">
-        <View style={[styles.timerFill, { width: `${(shift.timeLeftMs / shift.durationMs) * 100}%` }]} />
+      <View style={styles.timerTrack} accessibilityLabel="Kota ilerlemesi">
+        <View style={[styles.timerFill, { width: `${elapsed * 100}%` }]} />
       </View>
 
       <View style={styles.stage}>
-        <Text style={[styles.sideLabel, styles.sideLeft]}>◀ SİL</Text>
-        <Text style={[styles.sideLabel, styles.sideRight]}>ONAYLA ▶</Text>
+        <View style={[styles.side, styles.sideLeft]}>
+          <PixelIcon name="left" size={12} color={colors.danger} />
+          <Text style={[styles.sideLabel, { color: colors.danger }]}>SİL</Text>
+        </View>
+        <View style={[styles.side, styles.sideRight]}>
+          <Text style={[styles.sideLabel, { color: colors.ok }]}>ONAYLA</Text>
+          <PixelIcon name="right" size={12} color={colors.ok} />
+        </View>
 
         {suggestion ? (
           <View style={styles.ozgeChip} accessibilityLabel={`ÖZGE önerisi ${ozgeLabel[suggestion.decision]}, yüzde ${suggestion.confidence}`}>
@@ -153,7 +165,8 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
             post={shift.current}
             width={cardWidth}
             onDecide={(d) => commit(d)}
-            onTagRequest={() => setTagOpen(true)}
+            onTagRequest={openTag}
+            canTag={!tagLocked}
             onInspect={openInspect}
           />
         ) : null}
@@ -165,25 +178,39 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
         ) : null}
       </View>
 
-      <Text style={styles.hint}>▲ yukarı kaydır: ETİKETLE · basılı tut: İNCELE</Text>
+      <View style={styles.hintRow}>
+        <PixelIcon name="left" size={10} color={colors.muted} />
+        <Text style={styles.hint}>sil</Text>
+        <PixelIcon name="right" size={10} color={colors.muted} />
+        <Text style={styles.hint}>onayla</Text>
+        {!tagLocked ? (
+          <>
+            <PixelIcon name="up" size={10} color={colors.muted} />
+            <Text style={styles.hint}>etiketle</Text>
+          </>
+        ) : null}
+        <PixelIcon name="hold" size={10} color={colors.muted} />
+        <Text style={styles.hint}>basılı tut: incele</Text>
+      </View>
 
       <View style={styles.buttons}>
-        <ActionButton label="SİL" tone="danger" onPress={() => cardRef.current?.fling('delete')} />
         <ActionButton label="İNCELE" onPress={openInspect} />
-        <ActionButton label="ETİKET" onPress={() => !cardBusy() && setTagOpen(true)} />
+        <ActionButton label="ETİKET" disabled={tagLocked} onPress={openTag} />
         <ActionButton label="İHBAR" tone="warm" disabled={reportLocked} onPress={() => cardRef.current?.fling('report')} />
-        <ActionButton label="ONAY" tone="ok" onPress={() => cardRef.current?.fling('approve')} />
       </View>
 
       <Pressable style={[styles.rulebookBar, { paddingBottom: insets.bottom + 18 }]} onPress={() => setRulebookOpen(true)}>
         <Text style={styles.rulebookTitle}>KURAL KİTAPÇIĞI</Text>
-        <Text style={styles.rulebookMeta}>
-          {rules.length} kural{newRules(day).length ? ` · ${newRules(day).length} yeni` : ''} ▲
-        </Text>
+        <View style={styles.rulebookRight}>
+          <Text style={styles.rulebookMeta}>
+            {rules.length} kural{newRules(day).length ? ` · ${newRules(day).length} yeni` : ''}
+          </Text>
+          <PixelIcon name="up" size={12} color={colors.bg} />
+        </View>
       </Pressable>
 
       <Rulebook visible={rulebookOpen} day={day} rules={rules} onClose={() => setRulebookOpen(false)} />
-      <InspectSheet post={inspecting} costSec={INSPECT_COST_MS / 1000} onClose={() => setInspecting(null)} />
+      <InspectSheet post={inspecting} day={day} onClose={() => setInspecting(null)} />
       <TagPicker
         visible={tagOpen}
         onClose={() => setTagOpen(false)}
@@ -195,7 +222,7 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, o
       <SettingsSheet
         visible={menuOpen}
         title="DURAKLATILDI"
-        subtitle="devam ▼"
+        subtitle="devam"
         onClose={() => {
           setMenuOpen(false);
           setConfirmQuit(false);
@@ -281,7 +308,6 @@ const styles = StyleSheet.create({
   logo: { fontFamily: fonts.bold, fontSize: 20, letterSpacing: 2, color: colors.paper },
   quota: { fontFamily: fonts.semibold, color: colors.paper },
   pause: { width: 44, height: 44, borderWidth: 3, borderColor: colors.lineSoft, alignItems: 'center', justifyContent: 'center' },
-  pauseText: { fontFamily: fonts.bold, fontSize: 16, color: colors.paper, letterSpacing: 2 },
   quit: { borderWidth: 3, borderColor: colors.danger, backgroundColor: colors.dangerBg, padding: 14, alignItems: 'center' },
   quitText: { fontFamily: fonts.bold, fontSize: 13, letterSpacing: 1, color: colors.dangerText },
   uyum: { fontFamily: fonts.semibold, fontSize: 11, letterSpacing: 1, color: colors.ozge },
@@ -304,17 +330,18 @@ const styles = StyleSheet.create({
   timerTrack: { height: 8, backgroundColor: colors.line },
   timerFill: { height: 8, backgroundColor: colors.warm },
   stage: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
-  sideLabel: {
+  side: {
     position: 'absolute',
     top: '50%',
-    fontFamily: fonts.regular,
-    fontSize: 13,
-    letterSpacing: 3,
     width: 120,
-    textAlign: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
   },
-  sideLeft: { left: -48, color: colors.danger, transform: [{ rotate: '-90deg' }] },
-  sideRight: { right: -48, color: colors.ok, transform: [{ rotate: '90deg' }] },
+  sideLabel: { fontFamily: fonts.regular, fontSize: 13, letterSpacing: 3 },
+  sideLeft: { left: -48, transform: [{ rotate: '-90deg' }] },
+  sideRight: { right: -48, transform: [{ rotate: '90deg' }] },
   toast: {
     position: 'absolute',
     top: 12,
@@ -326,7 +353,9 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   toastText: { fontFamily: fonts.semibold, fontSize: 13, lineHeight: 18, color: colors.dangerText },
-  hint: { textAlign: 'center', fontFamily: fonts.regular, fontSize: 11, color: colors.muted, letterSpacing: 1, paddingBottom: 8 },
+  hintRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 5, paddingHorizontal: 12, paddingBottom: 8 },
+  hint: { fontFamily: fonts.regular, fontSize: 11, color: colors.muted, letterSpacing: 1, marginRight: 6 },
+  rulebookRight: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   buttons: { flexDirection: 'row', gap: 8, paddingHorizontal: 16, paddingBottom: 12 },
   action: { flex: 1, height: 52, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
   actionText: { fontFamily: fonts.semibold, fontSize: 12 },

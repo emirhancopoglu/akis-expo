@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import PixelIcon from '../components/PixelIcon';
 import RainWindow from '../components/RainWindow';
 import { PrimaryButton } from '../components/ui';
 import { posts, rules } from '../data';
@@ -71,7 +72,6 @@ export default function DayEndScreen({ save, result, onContinue }: Props) {
           <Text style={styles.title}>GÜN {result.day} SONU</Text>
           <Text style={styles.caption}>Birikim: {save.savings} ₺</Text>
         </View>
-        {result.endReason === 'timeout' ? <Text style={styles.timeout}>Süre doldu, kota eksik kaldı.</Text> : null}
 
         <View style={styles.paper}>
           {lines.map((l) => (
@@ -126,9 +126,8 @@ export default function DayEndScreen({ save, result, onContinue }: Props) {
 
         {wrong.length > 0 ? (
           <Pressable onPress={() => setShowReport((v) => !v)} style={styles.reportToggle}>
-            <Text style={styles.label}>
-              HATA RAPORU ({wrong.length}) {showReport ? '▲' : '▼'}
-            </Text>
+            <Text style={styles.label}>HATA RAPORU ({wrong.length})</Text>
+            <PixelIcon name={showReport ? 'up' : 'down'} size={10} color={colors.muted} />
           </Pressable>
         ) : null}
         {showReport
@@ -182,7 +181,6 @@ const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   title: { fontFamily: fonts.bold, fontSize: 22, letterSpacing: 2, color: colors.paper },
   caption: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
-  timeout: { fontFamily: fonts.regular, fontSize: 13, color: colors.warm, marginTop: -6 },
   paper: {
     backgroundColor: colors.paper,
     borderWidth: 4,
@@ -251,7 +249,7 @@ const styles = StyleSheet.create({
   },
   tileLabel: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
   tileValue: { fontFamily: fonts.semibold, fontSize: 12, textAlign: 'center' },
-  reportToggle: { paddingVertical: 4 },
+  reportToggle: { paddingVertical: 4, flexDirection: 'row', alignItems: 'center', gap: 8 },
   mistake: { backgroundColor: colors.panel, borderWidth: 2, borderColor: colors.lineSoft, padding: 10, gap: 4 },
   mistakeText: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18, color: colors.paper },
   mistakeWhy: { fontFamily: fonts.semibold, fontSize: 12, color: colors.dangerText },

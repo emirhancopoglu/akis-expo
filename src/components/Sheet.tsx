@@ -3,6 +3,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors, fonts } from '../theme';
+import PixelIcon from './PixelIcon';
 
 type Props = {
   visible: boolean;
@@ -22,7 +23,10 @@ export default function Sheet({ visible, title, subtitle, onClose, children }: P
         <View style={[styles.sheet, { paddingBottom: insets.bottom + 12 }]}>
           <Pressable style={styles.head} onPress={onClose}>
             <Text style={styles.title}>{title}</Text>
-            <Text style={styles.subtitle}>{subtitle ?? 'kapat ▼'}</Text>
+            <View style={styles.close}>
+              <Text style={styles.subtitle}>{subtitle ?? 'kapat'}</Text>
+              <PixelIcon name="down" size={11} color={colors.bg} />
+            </View>
           </Pressable>
           <ScrollView style={styles.scroll} contentContainerStyle={styles.body}>{children}</ScrollView>
         </View>
@@ -51,6 +55,7 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.bg,
   },
   title: { fontFamily: fonts.bold, fontSize: 14, color: colors.bg },
+  close: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   subtitle: { fontFamily: fonts.semibold, fontSize: 12, color: colors.bg },
   scroll: { flexGrow: 0, flexShrink: 1 },
   body: { padding: 16, gap: 10 },

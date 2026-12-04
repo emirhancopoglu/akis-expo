@@ -6,8 +6,14 @@ import type { Post } from '../engine/types';
 import { colors, fonts } from '../theme';
 import Avatar from './Avatar';
 
+/** Card border on each side; the photo spans exactly the space between them. */
+const BORDER = 4;
+const PHOTO_RATIO = 212 / 316;
+
 export default function PostCard({ post, width }: { post: Post; width: number }) {
   const author = authorOf(post);
+  // An explicit pixel size: '100%' plus aspectRatio left a gap on the right on some devices.
+  const photoWidth = width - BORDER * 2;
   return (
     <View style={[styles.card, { width }]}>
       <View style={styles.head}>
@@ -22,7 +28,12 @@ export default function PostCard({ post, width }: { post: Post; width: number })
       </View>
 
       {post.img && images[post.img] ? (
-        <Image source={images[post.img]} style={styles.photo} resizeMode="cover" accessibilityLabel={post.image} />
+        <Image
+          source={images[post.img]}
+          style={[styles.photo, { width: photoWidth, height: Math.round(photoWidth * PHOTO_RATIO) }]}
+          resizeMode="cover"
+          accessibilityLabel={post.image}
+        />
       ) : post.image ? (
         <View style={styles.image}>
           <Text style={styles.imageText}>[ {post.image} ]</Text>
@@ -37,7 +48,7 @@ export default function PostCard({ post, width }: { post: Post; width: number })
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.paper,
-    borderWidth: 4,
+    borderWidth: BORDER,
     borderColor: colors.night,
     shadowColor: colors.night,
     shadowOffset: { width: 6, height: 6 },
@@ -74,7 +85,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 16,
   },
-  photo: { width: '100%', aspectRatio: 316 / 212, borderBottomWidth: 3, borderBottomColor: colors.bg },
+  photo: { borderBottomWidth: 3, borderBottomColor: colors.bg },
   imageText: { fontFamily: fonts.regular, fontSize: 12, color: colors.inkMuted, textAlign: 'center' },
   body: {
     fontFamily: fonts.regular,

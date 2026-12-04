@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { useCallback, useRef, useState } from 'react';
 
 import { authors, dayConfig, posts as allPosts, postsForDay } from '../data';
 import type { HiddenStats } from '../save';
@@ -12,17 +11,12 @@ import type { Decision, DecisionRecord, Post, TagLabel } from './types';
 
 /** GDD: three warnings in one day gets the moderator fired. */
 export const MAX_WARNINGS = 3;
-/** Inspecting a post costs shift time (GDD: "Zaman yer"). */
-export const INSPECT_COST_MS = 5000;
-
-export type EndReason = 'done' | 'timeout' | 'fired';
+export type EndReason = 'done' | 'fired';
 
 export type ShiftResult = {
   day: number;
   quota: number;
   records: DecisionRecord[];
-  durationMs: number;
-  timeLeftMs: number;
   endReason: EndReason;
 };
 
@@ -39,54 +33,28 @@ export function feedFor(day: number, flags: string[]): Post[] {
   });
 }
 
-export function useShift(day: number, paused: boolean, onEnd: (r: ShiftResult) => void, flags: string[] = []) {
+// No shift clock: the player takes as long as a post needs (playtest feedback).
+export function useShift(day: number, onEnd: (r: ShiftResult) => void, flags: string[] = []) {
   const config = dayConfig(day);
   const [queue] = useState(() => feedFor(day, flags));
-  const durationMs = config.duration_sec * 1000;
 
   const [index, setIndex] = useState(0);
   const [records, setRecords] = useState<DecisionRecord[]>([]);
-  const [timeLeftMs, setTimeLeftMs] = useState(durationMs);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
-  const [backgrounded, setBackgrounded] = useState(false);
   const ended = useRef(false);
-  const [over, setOver] = useState(false);
-
-  // GDD: the shift pauses when the phone sleeps or the app leaves the foreground.
-  useEffect(() => {
-    const sub = AppState.addEventListener('change', (s) => setBackgrounded(s !== 'active'));
-    return () => sub.remove();
-  }, []);
-
-  const running = !paused && !backgrounded && !over;
-
-  useEffect(() => {
-    if (!running) return;
-    let last = Date.now();
-    const id = setInterval(() => {
-      const now = Date.now();
-      const dt = now - last;
-      last = now;
-      setTimeLeftMs((t) => Math.max(0, t - dt));
-    }, 200);
-    return () => clearInterval(id);
-  }, [running]);
+  const [inspected, setInspected] = useState<Set<string>>(() => new Set());
+  const markInspected = useCallback((id: string) => setInspected((s) => new Set(s).add(id)), []);
 
   const warnings = records.filter((r) => !r.correct).length;
 
   const finish = useCallback(
-    (endReason: EndReason, finalRecords: DecisionRecord[], left: number) => {
+    (endReason: EndReason, finalRecords: DecisionRecord[]) => {
       if (ended.current) return;
       ended.current = true;
-      setOver(true);
-      onEnd({ day, quota: queue.length, records: finalRecords, durationMs, timeLeftMs: left, endReason });
+      onEnd({ day, quota: queue.length, records: finalRecords, endReason });
     },
-    [day, queue.length, durationMs, onEnd],
+    [day, queue.length, onEnd],
   );
-
-  useEffect(() => {
-    if (timeLeftMs === 0) finish('timeout', records, 0);
-  }, [timeLeftMs, records, finish]);
 
   const current: Post | undefined = queue[index];
 
@@ -107,6 +75,7 @@ export function useShift(day: number, paused: boolean, onEnd: (r: ShiftResult) =
       if (ozge) record.ozge = ozge.decision;
       // Day 23+: the reason given for overruling ÖZGE goes on file.
       if (reason) record.reason = reason;
+      if (inspected.has(current.id)) record.inspected = true;
       const nextRecords = [...records, record];
       setRecords(nextRecords);
       setFeedback({ id: nextRecords.length, correct, verdict, post: current });
@@ -119,30 +88,23 @@ export function useShift(day: number, paused: boolean, onEnd: (r: ShiftResult) =
       }
 
       const nextWarnings = nextRecords.filter((r) => !r.correct).length;
-      if (nextWarnings >= MAX_WARNINGS) finish('fired', nextRecords, timeLeftMs);
-      else if (index + 1 >= queue.length) finish('done', nextRecords, timeLeftMs);
+      if (nextWarnings >= MAX_WARNINGS) finish('fired', nextRecords);
+      else if (index + 1 >= queue.length) finish('done', nextRecords);
       setIndex((i) => i + 1);
     },
-    [current, day, records, index, queue.length, timeLeftMs, finish],
+    [current, day, records, index, queue.length, finish, inspected],
   );
-
-  const spendTime = useCallback((ms: number) => {
-    setTimeLeftMs((t) => Math.max(0, t - ms));
-  }, []);
 
   return {
     config,
     queue,
     index,
     current,
-    next: queue[index + 1] as Post | undefined,
     records,
     warnings,
-    timeLeftMs,
-    durationMs,
     feedback,
     decide,
-    spendTime,
+    markInspected,
   };
 }
 
@@ -153,6 +115,8 @@ export function collectEffects(records: DecisionRecord[]) {
   for (const r of records) {
     const post = allPosts.find((p) => p.id === r.postId);
     addEffect(stats, flags, post?.effects?.[r.decision]);
+    // Inspecting a story post can teach Deniz something; it goes in the diary.
+    if (r.inspected && post?.clue) flags.push(`clue_${post.clue.id}`);
     if (r.decision === 'report' && post) {
       // Every report pleases the ministry and makes the author disappear.
       if (!post.effects?.report) stats.sadakat += 1;

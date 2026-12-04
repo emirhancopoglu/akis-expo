@@ -5,6 +5,9 @@ export function activeRules(day: number, rules: Rule[] = allRules): Rule[] {
   return rules.filter((r) => r.from_day <= day && (r.until_day == null || day <= r.until_day));
 }
 
+/** Tagging unlocks with the first rule that asks for a tag. */
+export const TAG_FROM_DAY = Math.min(...allRules.filter((r) => r.expect === 'tag').map((r) => r.from_day));
+
 export function newRules(day: number, rules: Rule[] = allRules): Rule[] {
   return rules.filter((r) => r.from_day === day);
 }
@@ -14,7 +17,8 @@ const lower = (s: string) => s.toLocaleLowerCase('tr-TR');
 export function ruleMatches(rule: Rule, post: Post): boolean {
   if (rule.info) return false;
   const { any_tag, any_word, author } = rule.when;
-  if (any_tag && !any_tag.some((t) => post.tags.includes(t))) return false;
+  const tags = [...post.tags, ...(post.hidden_tags ?? [])];
+  if (any_tag && !any_tag.some((t) => tags.includes(t))) return false;
   if (any_word) {
     const text = lower(post.text);
     if (!any_word.some((w) => text.includes(lower(w)))) return false;

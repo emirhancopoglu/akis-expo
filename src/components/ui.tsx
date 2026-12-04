@@ -27,7 +27,18 @@ export function PrimaryButton({ label, onPress, tone = 'warm' }: { label: string
   );
 }
 
+/** Quiet outlined button for side actions such as opening the diary. */
+export function SecondaryButton({ label, onPress }: { label: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.secondary, pressed && { opacity: 0.6 }]}>
+      <Text style={styles.secondaryText}>{label}</Text>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  secondary: { height: 44, borderWidth: 3, borderColor: colors.lineSoft, alignItems: 'center', justifyContent: 'center' },
+  secondaryText: { fontFamily: fonts.semibold, fontSize: 13, letterSpacing: 2, color: colors.muted },
   topBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',

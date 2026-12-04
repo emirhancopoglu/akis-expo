@@ -6,16 +6,14 @@ import type { ShiftResult } from '../src/engine/shift';
 import { newSave } from '../src/save';
 
 for (const mistakes of [0, 1, 2]) {
-  for (const fast of [true, false]) {
     const save = newSave(economy.start_savings);
-    let log = `hata/gün=${mistakes} hızlı=${fast ? 'evet' : 'hayır'}:`;
-    for (const { day, duration_sec } of days) {
+    let log = `hata/gün=${mistakes}:`;
+    for (const { day } of days) {
       const records = postsForDay(day).map((p, i) => ({
         postId: p.id, decision: 'approve' as const, expected: 'approve' as const, ruleId: null, correct: i >= mistakes,
       }));
       const result: ShiftResult = {
-        day, quota: records.length, records, durationMs: duration_sec * 1000,
-        timeLeftMs: fast ? duration_sec * 500 : 0, endReason: 'done',
+        day, quota: records.length, records, endReason: 'done',
       };
       const available = Math.max(0, save.savings + earnings(result).total);
       const expenses = expensesForDay(day);
@@ -28,5 +26,4 @@ for (const mistakes of [0, 1, 2]) {
       log += `\n  G${day}: kazanç ${earnings(result).total}, atlanan ${skipped}, kalan ${save.savings}, anne ${st.mother.text}${isEvicted(save.family) ? ' TAHLİYE' : ''}`;
     }
     console.log(log);
-  }
 }

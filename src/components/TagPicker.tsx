@@ -14,7 +14,7 @@ type Props = { visible: boolean; onPick: (label: TagLabel) => void; onClose: () 
 // GDD: swipe up to tag, the middle road when a rule allows it.
 export default function TagPicker({ visible, onPick, onClose }: Props) {
   return (
-    <Sheet visible={visible} title="ETİKETLE" subtitle="vazgeç ▼" onClose={onClose}>
+    <Sheet visible={visible} title="ETİKETLE" subtitle="vazgeç" onClose={onClose}>
       {TAG_LABELS.map((t) => (
         <Pressable key={t.id} style={styles.option} onPress={() => onPick(t.id)}>
           <Text style={styles.text}>{t.text}</Text>

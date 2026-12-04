@@ -4,16 +4,13 @@ import { ozgeTally } from './ozge';
 import type { ShiftResult } from './shift';
 import type { Effect, Expense, NightMessage } from './types';
 
-export type EarningLine = { id: 'salary' | 'speed' | 'penalty' | 'report'; label: string; amount: number };
+export type EarningLine = { id: 'salary' | 'penalty' | 'report'; label: string; amount: number };
 
-/** GDD day-end: salary, speed bonus, warning penalties, report bonus. */
+/** GDD day-end: salary, warning penalties, report bonus. (The speed bonus went with the shift clock.) */
 export function earnings(result: ShiftResult): { lines: EarningLine[]; total: number } {
   const processed = result.records.length;
   const warnings = result.records.filter((r) => !r.correct).length;
   const reports = result.records.filter((r) => r.decision === 'report' && r.correct).length;
-  const fast =
-    result.endReason === 'done' &&
-    result.timeLeftMs / result.durationMs >= economy.speed_bonus_min_time_left;
 
   const lines: EarningLine[] = [
     {
@@ -21,7 +18,6 @@ export function earnings(result: ShiftResult): { lines: EarningLine[]; total: nu
       label: `Maaş (${processed}/${result.quota} gönderi)`,
       amount: Math.round((economy.daily_wage * processed) / Math.max(1, result.quota)),
     },
-    { id: 'speed', label: 'Hız bonusu', amount: fast ? economy.speed_bonus : 0 },
     { id: 'penalty', label: `Hata cezası (${warnings} uyarı)`, amount: -warnings * economy.warning_penalty },
     // Reporting unlocks on day 8; the line stays so the player knows it exists.
     { id: 'report', label: `İhbar primi (${reports})`, amount: reports * economy.report_bonus },
@@ -107,7 +103,7 @@ export function addEffect(stats: HiddenStats, flags: string[], effect: Effect | 
   if (effect.flags) flags.push(...effect.flags);
 }
 
-const asList = (v: string | string[] | undefined) => (v == null ? [] : Array.isArray(v) ? v : [v]);
+export const asList = (v: string | string[] | undefined) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
 /** Night messages for a day, filtered by the flags and hidden stats the player has earned. */
 export function nightFor(day: number, flags: string[], stats?: HiddenStats): NightMessage[] {

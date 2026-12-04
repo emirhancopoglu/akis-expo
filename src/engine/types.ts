@@ -20,6 +20,13 @@ export type Post = {
   tags: string[];
   /** What the magnifier reveals on inspect. */
   hidden_detail?: string;
+  /**
+   * Tags only the magnifier reveals (a dove in the photo, a sign saying "Kuzey").
+   * Rules see them anyway: skipping the inspection is how a moderator gets caught out.
+   */
+  hidden_tags?: string[];
+  /** A note Deniz writes in the diary the first time this post is inspected. */
+  clue?: { id: string; text: string };
   effects?: Partial<Record<Decision, Effect>>;
   /** Reporting this post is what the ministry wants: it is not a mistake even if the rules say approve. */
   reportable?: boolean;
@@ -59,11 +66,12 @@ export type Author = {
   avatar?: string;
   /** From this day on the account shows as suspended. */
   suspended_day?: number;
+  /** A copycat account (e.g. @resmi.ses): it looks official, rules protecting the real one do not apply. */
+  impostor_of?: string;
 };
 
 export type DayConfig = {
   day: number;
-  duration_sec: number;
   /** Posts in the shift. Story posts come first, procedural filler makes up the rest. */
   quota: number;
   halis_note: string;
@@ -80,6 +88,8 @@ export type DecisionRecord = {
   ozge?: Decision;
   /** Reason picked when overruling ÖZGE (day 23 on). */
   reason?: string;
+  /** The player opened İncele on this post before deciding. */
+  inspected?: boolean;
 };
 
 export type Expense = {
@@ -94,9 +104,6 @@ export type Economy = {
   start_savings: number;
   /** Full wage when the quota is met; a partial quota pays its share (GDD). */
   daily_wage: number;
-  speed_bonus: number;
-  /** Share of shift time that must remain to earn the speed bonus. */
-  speed_bonus_min_time_left: number;
   warning_penalty: number;
   report_bonus: number;
   evict_after_unpaid_rent_days: number;
@@ -108,7 +115,12 @@ export type NightReply = {
   effects: Effect;
   /** Money this reply spends; it is disabled when savings fall short. */
   cost?: number;
+  /** What the sender writes back. */
+  answer?: string;
 };
+
+/** One line of Deniz's diary; shown from its day on when its conditions hold. */
+export type DiaryLine = { day: number; text: string; if_flag?: string | string[]; if_not_flag?: string | string[] };
 
 export type NightMessage = {
   id: string;
@@ -123,4 +135,6 @@ export type NightMessage = {
   /** Shown only when each listed hidden stat is at least this much. */
   if_min?: Partial<Record<'sadakat' | 'vicdan' | 'yanki' | 'para', number>>;
   replies?: NightReply[];
+  /** Narration that mentions the radio plays it instead of the night music. */
+  music?: 'radio_march' | 'radio_soft';
 };

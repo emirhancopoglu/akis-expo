@@ -1,8 +1,6 @@
 {
   "start_savings": 20,
-  "daily_wage": 65,
-  "speed_bonus": 10,
-  "speed_bonus_min_time_left": 0.25,
+  "daily_wage": 75,
   "warning_penalty": 10,
   "report_bonus": 15,
   "evict_after_unpaid_rent_days": 3,
