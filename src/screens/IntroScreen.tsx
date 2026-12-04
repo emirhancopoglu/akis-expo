@@ -52,7 +52,14 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
         <PixelIcon name="skip" size={11} color={colors.muted} />
       </Pressable>
       <Pressable style={styles.body} onPress={next}>
-        <Text style={styles.text}>{pages[page]}</Text>
+        {/* Each line of a page is its own short paragraph, so no word is left alone on a line. */}
+        <View style={styles.paragraphs}>
+          {pages[page].split('\n').map((line) => (
+            <Text key={line} style={styles.text}>
+              {line}
+            </Text>
+          ))}
+        </View>
         <View style={styles.dots}>
           {pages.map((_, i) => (
             <View key={i} style={[styles.dot, i <= page && { backgroundColor: colors.warm }]} />
@@ -70,8 +77,9 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.night },
   skip: { position: 'absolute', right: 12, padding: 10, zIndex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
   skipText: { fontFamily: fonts.semibold, fontSize: 12, letterSpacing: 1, color: colors.muted },
-  body: { flex: 1, justifyContent: 'center', paddingHorizontal: 28, gap: 28 },
-  text: { fontFamily: fonts.regular, fontSize: body(18), lineHeight: body(28), color: colors.paper },
+  body: { flex: 1, justifyContent: 'center', paddingHorizontal: 18, gap: 24 },
+  paragraphs: { gap: 12 },
+  text: { fontFamily: fonts.regular, fontSize: body(16) - 1, lineHeight: body(22), color: colors.paper },
   dots: { flexDirection: 'row', gap: 8 },
   dot: { width: 10, height: 10, backgroundColor: colors.line },
   footer: { paddingHorizontal: 16 },

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import Scene from '../components/Scene';
 import { PrimaryButton, TopBar } from '../components/ui';
 import { sfx, SoundName } from '../engine/audio';
 import type { Broadcast } from '../engine/radio';
@@ -10,6 +11,8 @@ import { body, colors, fonts } from '../theme';
 /** Milliseconds per letter; the voice blips on every other letter. */
 const TYPE_MS = 32;
 const VOICES: SoundName[] = ['voice_1', 'voice_2', 'voice_3'];
+/** S-09, the kitchen radio, is drawn 2:1 (960x480). */
+const SCENE_RATIO = 960 / 480;
 
 type Props = { day: number; broadcast: Broadcast; onDone: () => void };
 
@@ -17,6 +20,7 @@ type Props = { day: number; broadcast: Broadcast; onDone: () => void };
 // then reads the news that follows from yesterday's decisions.
 export default function RadioScreen({ day, broadcast, onDone }: Props) {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const parts = useMemo(() => [broadcast.text, ...broadcast.news], [broadcast]);
   const script = useMemo(() => parts.join(''), [parts]);
   const [shown, setShown] = useState(0);
@@ -52,7 +56,8 @@ export default function RadioScreen({ day, broadcast, onDone }: Props) {
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <TopBar left={`GÜN ${day} · 06:55`} right="Mutfak" />
-      <RadioSet talking={!done} />
+      <Scene name="S-09" height={Math.round(width / SCENE_RATIO)} label="Mutfak masasında eski bir radyo" />
+      <OnAir talking={!done} />
       <Pressable style={{ flex: 1 }} onPress={showAll} accessibilityLabel="Yayını hızlı geç">
         <ScrollView
           ref={scroll}
@@ -79,68 +84,30 @@ export default function RadioScreen({ day, broadcast, onDone }: Props) {
   );
 }
 
-/** A pixel kitchen radio: wooden case, speaker grille, tuning dial, a lamp that glows while someone talks. */
-function RadioSet({ talking }: { talking: boolean }) {
-  const [blink, setBlink] = useState(false);
+/** A small red "on air" light that blinks while the announcer is talking. */
+function OnAir({ talking }: { talking: boolean }) {
+  const [blink, setBlink] = useState(true);
   useEffect(() => {
     if (!talking) return;
-    const id = setInterval(() => setBlink((b) => !b), 260);
+    const id = setInterval(() => setBlink((b) => !b), 500);
     return () => clearInterval(id);
   }, [talking]);
   const lit = talking && blink;
   return (
-    <View style={styles.radioWrap}>
-      <View style={styles.radio}>
-        <View style={styles.grille}>
-          {Array.from({ length: 6 }, (_, i) => (
-            <View key={i} style={styles.grilleRow} />
-          ))}
-        </View>
-        <View style={styles.right}>
-          <View style={styles.dial}>
-            <View style={styles.needle} />
-          </View>
-          <View style={styles.knobs}>
-            <View style={[styles.lamp, { backgroundColor: lit ? colors.warm : '#5a3a18' }]} />
-            <View style={styles.knob} />
-            <View style={styles.knob} />
-          </View>
-        </View>
-      </View>
-      <View style={styles.feet}>
-        <View style={styles.foot} />
-        <View style={styles.foot} />
-      </View>
+    <View style={styles.onAir}>
+      <View style={[styles.onAirDot, { backgroundColor: lit ? colors.danger : colors.line }]} />
+      <Text style={[styles.onAirText, { color: talking ? colors.danger : colors.muted }]}>
+        {talking ? 'YAYINDA' : 'YAYIN BİTTİ'}
+      </Text>
     </View>
   );
 }
 
-const WOOD = '#6b4426';
-const WOOD_DARK = '#3d2614';
-
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.night },
-  radioWrap: { alignItems: 'center', paddingTop: 22, paddingBottom: 6 },
-  radio: {
-    width: 230,
-    height: 104,
-    backgroundColor: WOOD,
-    borderWidth: 4,
-    borderColor: WOOD_DARK,
-    flexDirection: 'row',
-    padding: 10,
-    gap: 10,
-  },
-  grille: { flex: 1, backgroundColor: '#2a1a0e', padding: 6, justifyContent: 'space-between' },
-  grilleRow: { height: 4, backgroundColor: '#8a6a44' },
-  right: { width: 84, justifyContent: 'space-between' },
-  dial: { height: 34, backgroundColor: '#e8d9a8', borderWidth: 3, borderColor: WOOD_DARK, justifyContent: 'center' },
-  needle: { position: 'absolute', left: 34, top: 2, bottom: 2, width: 3, backgroundColor: colors.dangerDeep },
-  knobs: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  lamp: { width: 12, height: 12, borderWidth: 2, borderColor: WOOD_DARK },
-  knob: { width: 22, height: 22, backgroundColor: '#2a1a0e', borderWidth: 3, borderColor: '#8a6a44' },
-  feet: { width: 200, flexDirection: 'row', justifyContent: 'space-between' },
-  foot: { width: 16, height: 6, backgroundColor: WOOD_DARK },
+  onAir: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 20, paddingTop: 14 },
+  onAirDot: { width: 8, height: 8 },
+  onAirText: { fontFamily: fonts.semibold, fontSize: 11, letterSpacing: 2 },
   scroll: { padding: 20, gap: 12 },
   station: { fontFamily: fonts.semibold, fontSize: 11, letterSpacing: 2, color: colors.warm },
   label: { fontFamily: fonts.semibold, fontSize: 11, letterSpacing: 2, color: colors.muted, marginTop: 6 },

@@ -154,12 +154,10 @@ ${fb.note}` : '') +
 
       <View style={styles.stage}>
         <View style={[styles.side, styles.sideLeft]}>
-          <PixelIcon name="left" size={12} color={colors.danger} />
           <Text style={[styles.sideLabel, { color: colors.danger }]}>SİL</Text>
         </View>
         <View style={[styles.side, styles.sideRight]}>
           <Text style={[styles.sideLabel, { color: colors.ok }]}>ONAYLA</Text>
-          <PixelIcon name="right" size={12} color={colors.ok} />
         </View>
 
         {suggestion ? (

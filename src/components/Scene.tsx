@@ -14,11 +14,13 @@ type Props = {
 export default function Scene({ name, height, label }: Props) {
   const source = images[name];
   return (
-    <View style={[styles.box, { height }]}>
+    // The bottom border sits below the picture instead of covering its last rows.
+    <View style={[styles.box, { height: height + BORDER }]}>
       {source ? (
         <Image
           source={source}
-          style={StyleSheet.absoluteFill}
+          // An explicit size: on web the image otherwise keeps its natural width and sits off-centre.
+          style={styles.image}
           resizeMode="cover"
           accessibilityLabel={label}
         />
@@ -27,14 +29,17 @@ export default function Scene({ name, height, label }: Props) {
   );
 }
 
+const BORDER = 4;
+
 const styles = StyleSheet.create({
+  image: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
   box: {
     width: '100%',
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.night,
-    borderBottomWidth: 4,
+    borderBottomWidth: BORDER,
     borderBottomColor: colors.line,
   },
 });

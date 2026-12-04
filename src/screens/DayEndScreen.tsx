@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
     paddingTop: 6,
   },
-  total: { fontFamily: fonts.bold, fontSize: 16, color: colors.bg },
+  total: { fontFamily: fonts.regular, fontSize: body(16), color: colors.bg },
   section: { gap: 6 },
   label: { fontFamily: fonts.regular, fontSize: body(11), letterSpacing: 2, color: colors.muted },
   expense: {
@@ -236,7 +236,7 @@ const styles = StyleSheet.create({
     borderWidth: 3,
   },
   balanceLabel: { fontFamily: fonts.regular, fontSize: body(14), color: colors.paper },
-  balanceValue: { fontFamily: fonts.bold, fontSize: 20 },
+  balanceValue: { fontFamily: fonts.regular, fontSize: body(20) },
   statusRow: { flexDirection: 'row', gap: 8 },
   tile: {
     flex: 1,

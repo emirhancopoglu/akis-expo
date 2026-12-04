@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Avatar from '../components/Avatar';
 import DiarySheet from '../components/DiarySheet';
+import Seal from '../components/Seal';
 import { PrimaryButton, SecondaryButton, TopBar } from '../components/ui';
 import { dayConfig } from '../data';
 import { activeRules, newRules } from '../engine/rules';
@@ -65,7 +66,7 @@ export default function BulletinScreen({ day, lastWarnings, flags, ozgeUyum, onS
           {ozgeUyum != null ? <Text style={styles.listLabel}>ÖZGE UYUMUN: %{ozgeUyum}</Text> : null}
 
           <View style={styles.stampRow}>
-            <Text style={styles.stamp}>ONAYLANDI</Text>
+            <Seal />
           </View>
         </View>
 
@@ -132,18 +133,7 @@ const styles = StyleSheet.create({
   list: { paddingHorizontal: 12, paddingBottom: 4, gap: 4 },
   listLabel: { fontFamily: fonts.regular, fontSize: body(11), letterSpacing: 2, color: colors.inkMuted },
   listItem: { fontFamily: fonts.regular, fontSize: body(13), lineHeight: body(18), color: colors.bg },
-  stampRow: { alignItems: 'flex-end', padding: 12 },
-  stamp: {
-    borderWidth: 3,
-    borderColor: colors.line,
-    color: colors.line,
-    fontFamily: fonts.bold,
-    fontSize: 12,
-    letterSpacing: 2,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    transform: [{ rotate: '-6deg' }],
-  },
+  stampRow: { alignItems: 'flex-end', paddingHorizontal: 16, paddingVertical: 8 },
   note: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   bubble: { flex: 1, backgroundColor: colors.panel, borderWidth: 3, borderColor: colors.lineSoft, padding: 10, gap: 4 },
   bubbleName: { fontFamily: fonts.regular, fontSize: body(12), color: colors.muted },

@@ -33,8 +33,7 @@ export default function TitleScreen({ savedDay, onContinue, onNewGame }: Props) 
       <View style={styles.shadeBottom} />
       <View style={styles.center}>
         <Text style={styles.logo}>AKIŞ</Text>
-        <Text style={styles.tagline}>Huzur Bakanlığı · İçerik Denetim Birimi</Text>
-        <Text style={styles.tagline}>Selvara. Yağmur hiç dinmiyor.</Text>
+        <Text style={styles.tagline}>İçerik Denetim Birimi Selvara</Text>
       </View>
       <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
         {savedDay != null ? <PrimaryButton label={`DEVAM ET · GÜN ${savedDay}`} onPress={onContinue} /> : null}
@@ -59,7 +58,14 @@ const styles = StyleSheet.create({
   shadeBottom: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '32%', backgroundColor: 'rgba(13, 15, 22, 0.6)' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 24 },
   logo: { fontFamily: fonts.bold, fontSize: 64, letterSpacing: 10, color: colors.paper },
-  tagline: { fontFamily: fonts.regular, fontSize: body(13), color: colors.muted, textAlign: 'center', letterSpacing: 1 },
+  tagline: {
+    fontFamily: fonts.regular,
+    fontSize: body(12),
+    lineHeight: body(18),
+    color: colors.muted,
+    textAlign: 'center',
+    letterSpacing: 1,
+  },
   footer: { paddingHorizontal: 16, gap: 12 },
   link: { alignItems: 'center', paddingVertical: 12 },
   linkText: { fontFamily: fonts.semibold, fontSize: 14, letterSpacing: 2, color: colors.muted },
