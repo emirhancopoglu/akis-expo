@@ -3,7 +3,7 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { authorOf } from '../data';
 import { images } from '../data/images';
 import type { Post } from '../engine/types';
-import { colors, fonts } from '../theme';
+import { body, colors, fonts } from '../theme';
 import Avatar from './Avatar';
 
 /** Card border on each side; the photo spans exactly the space between them. */
@@ -67,10 +67,10 @@ const styles = StyleSheet.create({
   },
   headText: { flex: 1, gap: 2 },
   handle: { fontFamily: fonts.bold, fontSize: 15, color: colors.bg },
-  meta: { fontFamily: fonts.regular, fontSize: 11, color: colors.inkMuted },
+  meta: { fontFamily: fonts.regular, fontSize: body(11), color: colors.inkMuted },
   badge: {
     fontFamily: fonts.medium,
-    fontSize: 11,
+    fontSize: body(11),
     backgroundColor: colors.bg,
     color: colors.paper,
     paddingHorizontal: 6,
@@ -86,11 +86,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   photo: { borderBottomWidth: 3, borderBottomColor: colors.bg },
-  imageText: { fontFamily: fonts.regular, fontSize: 12, color: colors.inkMuted, textAlign: 'center' },
+  imageText: { fontFamily: fonts.regular, fontSize: body(12), color: colors.inkMuted, textAlign: 'center' },
   body: {
     fontFamily: fonts.regular,
-    fontSize: 15,
-    lineHeight: 21,
+    fontSize: body(15),
+    lineHeight: body(21),
     color: colors.bg,
     paddingHorizontal: 12,
     paddingTop: 10,

@@ -6,7 +6,7 @@ import PixelIcon from '../components/PixelIcon';
 import RainWindow from '../components/RainWindow';
 import { PrimaryButton } from '../components/ui';
 import { playMusic, sfx } from '../engine/audio';
-import { colors, fonts } from '../theme';
+import { body, colors, fonts } from '../theme';
 
 // Short opening before day 1: who Deniz is and why the job matters.
 const pages = [
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
   skip: { position: 'absolute', right: 12, padding: 10, zIndex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
   skipText: { fontFamily: fonts.semibold, fontSize: 12, letterSpacing: 1, color: colors.muted },
   body: { flex: 1, justifyContent: 'center', paddingHorizontal: 28, gap: 28 },
-  text: { fontFamily: fonts.regular, fontSize: 18, lineHeight: 28, color: colors.paper },
+  text: { fontFamily: fonts.regular, fontSize: body(18), lineHeight: body(28), color: colors.paper },
   dots: { flexDirection: 'row', gap: 8 },
   dot: { width: 10, height: 10, backgroundColor: colors.line },
   footer: { paddingHorizontal: 16 },

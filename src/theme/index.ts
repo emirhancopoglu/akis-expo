@@ -21,12 +21,18 @@ export const colors = {
   ozgeText: '#d8c8ff',
 } as const;
 
+// Body text uses Jersey 15 (lighter pixel look, single weight);
+// semibold and bold headings stay in Pixelify Sans.
 export const fonts = {
-  regular: 'PixelifySans_400Regular',
-  medium: 'PixelifySans_500Medium',
+  regular: 'Jersey15_400Regular',
+  medium: 'Jersey15_400Regular',
   semibold: 'PixelifySans_600SemiBold',
   bold: 'PixelifySans_700Bold',
 } as const;
+
+// Jersey 15 draws smaller than Pixelify at the same size; body text sizes go through this.
+export const BODY_SCALE = 1.3;
+export const body = (size: number) => Math.round(size * BODY_SCALE) - 1;
 
 // Mockups are drawn for a 390x844 portrait frame.
 export const DESIGN_WIDTH = 390;

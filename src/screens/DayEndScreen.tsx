@@ -22,7 +22,7 @@ import { wrongDecision } from '../engine/haptics';
 import { collectEffects, ShiftResult } from '../engine/shift';
 import type { Decision } from '../engine/types';
 import type { GameSave } from '../save';
-import { colors, fonts } from '../theme';
+import { body, colors, fonts } from '../theme';
 
 const decisionText: Record<Decision, string> = { approve: 'ONAY', delete: 'SİL', tag: 'ETİKET', report: 'İHBAR' };
 const toneColor: Record<Status['tone'], string> = { good: colors.ok, warn: colors.warm, bad: colors.danger };
@@ -180,7 +180,7 @@ const styles = StyleSheet.create({
   scroll: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16, gap: 14 },
   titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   title: { fontFamily: fonts.bold, fontSize: 22, letterSpacing: 2, color: colors.paper },
-  caption: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
+  caption: { fontFamily: fonts.regular, fontSize: body(12), color: colors.muted },
   paper: {
     backgroundColor: colors.paper,
     borderWidth: 4,
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   row: { flexDirection: 'row', justifyContent: 'space-between' },
-  rowText: { fontFamily: fonts.regular, fontSize: 14, color: colors.bg },
+  rowText: { fontFamily: fonts.regular, fontSize: body(14), color: colors.bg },
   neg: { color: colors.dangerDeep },
   zero: { color: colors.inkMuted },
   totalRow: {
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
   },
   total: { fontFamily: fonts.bold, fontSize: 16, color: colors.bg },
   section: { gap: 6 },
-  label: { fontFamily: fonts.regular, fontSize: 11, letterSpacing: 2, color: colors.muted },
+  label: { fontFamily: fonts.regular, fontSize: body(11), letterSpacing: 2, color: colors.muted },
   expense: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   expenseLeft: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   box: { width: 14, height: 14, borderWidth: 2, borderColor: colors.lineSoft },
   boxOn: { backgroundColor: colors.paper, borderColor: colors.paper },
-  expenseText: { fontFamily: fonts.regular, fontSize: 14, color: colors.paper },
+  expenseText: { fontFamily: fonts.regular, fontSize: body(14), color: colors.paper },
   expenseOff: { color: colors.muted, textDecorationLine: 'line-through' },
   balance: {
     flexDirection: 'row',
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderWidth: 3,
   },
-  balanceLabel: { fontFamily: fonts.regular, fontSize: 14, color: colors.paper },
+  balanceLabel: { fontFamily: fonts.regular, fontSize: body(14), color: colors.paper },
   balanceValue: { fontFamily: fonts.bold, fontSize: 20 },
   statusRow: { flexDirection: 'row', gap: 8 },
   tile: {
@@ -247,14 +247,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 2,
   },
-  tileLabel: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
+  tileLabel: { fontFamily: fonts.regular, fontSize: body(12), color: colors.muted },
   tileValue: { fontFamily: fonts.semibold, fontSize: 12, textAlign: 'center' },
   reportToggle: { paddingVertical: 4, flexDirection: 'row', alignItems: 'center', gap: 8 },
   mistake: { backgroundColor: colors.panel, borderWidth: 2, borderColor: colors.lineSoft, padding: 10, gap: 4 },
-  mistakeText: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18, color: colors.paper },
+  mistakeText: { fontFamily: fonts.regular, fontSize: body(13), lineHeight: body(18), color: colors.paper },
   mistakeWhy: { fontFamily: fonts.semibold, fontSize: 12, color: colors.dangerText },
   footer: { paddingHorizontal: 16, gap: 10 },
   newMsg: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   dot: { width: 10, height: 10, backgroundColor: colors.warm },
-  newMsgText: { fontFamily: fonts.regular, fontSize: 13, color: colors.warm },
+  newMsgText: { fontFamily: fonts.regular, fontSize: body(13), color: colors.warm },
 });

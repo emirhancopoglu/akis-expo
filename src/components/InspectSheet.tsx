@@ -4,7 +4,7 @@ import { authorOf, authors, posts } from '../data';
 import { images } from '../data/images';
 import { findingsFor } from '../engine/findings';
 import type { Post } from '../engine/types';
-import { colors, fonts } from '../theme';
+import { body, colors, fonts } from '../theme';
 import Avatar from './Avatar';
 import Sheet from './Sheet';
 
@@ -105,15 +105,15 @@ export default function InspectSheet({ post, day, onClose }: Props) {
 const styles = StyleSheet.create({
   profile: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   handle: { fontFamily: fonts.bold, fontSize: 16, color: colors.bg },
-  meta: { fontFamily: fonts.regular, fontSize: 12, color: colors.inkMuted },
-  bio: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 19, color: colors.bg },
+  meta: { fontFamily: fonts.regular, fontSize: body(12), color: colors.inkMuted },
+  bio: { fontFamily: fonts.regular, fontSize: body(14), lineHeight: body(19), color: colors.bg },
   block: { borderWidth: 3, borderColor: colors.bg, padding: 10, gap: 6 },
   alert: { borderColor: colors.danger },
   alertTitle: { fontFamily: fonts.bold, fontSize: 13, letterSpacing: 2, color: colors.dangerDeep },
   note: { borderColor: '#9c5a10', borderStyle: 'dashed' },
   photo: { borderWidth: 2, borderColor: colors.bg },
   label: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 2, color: colors.inkMuted },
-  text: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 19, color: colors.bg },
+  text: { fontFamily: fonts.regular, fontSize: body(14), lineHeight: body(19), color: colors.bg },
   finding: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 19, color: colors.dangerDeep },
   detail: { fontFamily: fonts.semibold, color: '#9c5a10' },
   muted: { color: colors.inkMuted },

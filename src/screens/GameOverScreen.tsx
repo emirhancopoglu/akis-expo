@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '../components/ui';
-import { colors, fonts } from '../theme';
+import { body, colors, fonts } from '../theme';
 
 export type GameOverReason = 'fired' | 'evicted' | 'demo_end';
 
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.night, justifyContent: 'space-between' },
   body: { paddingHorizontal: 24, gap: 12 },
   title: { fontFamily: fonts.bold, fontSize: 36, letterSpacing: 4, color: colors.paper },
-  day: { fontFamily: fonts.regular, fontSize: 13, color: colors.muted, letterSpacing: 2 },
-  text: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, color: colors.paper },
+  day: { fontFamily: fonts.regular, fontSize: body(13), color: colors.muted, letterSpacing: 2 },
+  text: { fontFamily: fonts.regular, fontSize: body(16), lineHeight: body(24), color: colors.paper },
   footer: { paddingHorizontal: 16 },
 });

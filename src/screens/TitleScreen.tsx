@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import RainWindow from '../components/RainWindow';
 import SettingsSheet from '../components/SettingsSheet';
 import { PrimaryButton } from '../components/ui';
-import { colors, fonts } from '../theme';
+import { body, colors, fonts } from '../theme';
 
 type Props = {
   /** Day the saved game continues from, or null when there is nothing to continue. */
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.night },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 24 },
   logo: { fontFamily: fonts.bold, fontSize: 64, letterSpacing: 10, color: colors.paper },
-  tagline: { fontFamily: fonts.regular, fontSize: 13, color: colors.muted, textAlign: 'center', letterSpacing: 1 },
+  tagline: { fontFamily: fonts.regular, fontSize: body(13), color: colors.muted, textAlign: 'center', letterSpacing: 1 },
   footer: { paddingHorizontal: 16, gap: 12 },
   link: { alignItems: 'center', paddingVertical: 12 },
   linkText: { fontFamily: fonts.semibold, fontSize: 14, letterSpacing: 2, color: colors.muted },

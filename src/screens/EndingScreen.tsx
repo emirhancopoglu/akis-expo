@@ -5,7 +5,7 @@ import RainWindow from '../components/RainWindow';
 import { PrimaryButton } from '../components/ui';
 import { endingFor } from '../engine/ending';
 import type { GameSave } from '../save';
-import { colors, fonts } from '../theme';
+import { body, colors, fonts } from '../theme';
 
 // GDD: five endings after day 30, plus a summary of how the player moderated.
 export default function EndingScreen({ save, onRestart }: { save: GameSave; onRestart: () => void }) {
@@ -46,12 +46,12 @@ export default function EndingScreen({ save, onRestart }: { save: GameSave; onRe
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.night },
   scroll: { padding: 20, gap: 16 },
-  kicker: { fontFamily: fonts.regular, fontSize: 12, letterSpacing: 2, color: colors.muted },
+  kicker: { fontFamily: fonts.regular, fontSize: body(12), letterSpacing: 2, color: colors.muted },
   title: { fontFamily: fonts.bold, fontSize: 30, letterSpacing: 3, color: colors.warm },
-  body: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 23, color: colors.paper },
+  body: { fontFamily: fonts.regular, fontSize: body(15), lineHeight: body(23), color: colors.paper },
   table: { borderTopWidth: 3, borderTopColor: colors.line, paddingTop: 12, gap: 8 },
   row: { flexDirection: 'row', justifyContent: 'space-between' },
-  key: { fontFamily: fonts.regular, fontSize: 13, color: colors.muted },
+  key: { fontFamily: fonts.regular, fontSize: body(13), color: colors.muted },
   value: { fontFamily: fonts.semibold, fontSize: 13, color: colors.paper },
   footer: { paddingHorizontal: 16 },
 });

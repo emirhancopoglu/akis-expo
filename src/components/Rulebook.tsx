@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import type { Rule } from '../engine/types';
-import { colors, fonts } from '../theme';
+import { body, colors, fonts } from '../theme';
 import Sheet from './Sheet';
 
 type Props = { visible: boolean; day: number; rules: Rule[]; onClose: () => void };
@@ -34,7 +34,7 @@ export default function Rulebook({ visible, day, rules, onClose }: Props) {
 }
 
 const styles = StyleSheet.create({
-  note: { fontFamily: fonts.regular, fontSize: 12, color: colors.inkMuted },
+  note: { fontFamily: fonts.regular, fontSize: body(12), color: colors.inkMuted },
   rule: { borderWidth: 3, borderColor: colors.bg, padding: 10, gap: 4 },
   ruleNew: { borderColor: colors.danger, backgroundColor: '#f6ddd8' },
   ruleHead: { flexDirection: 'row', justifyContent: 'space-between' },
@@ -47,6 +47,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 1,
   },
-  since: { fontFamily: fonts.regular, fontSize: 11, color: colors.inkMuted },
+  since: { fontFamily: fonts.regular, fontSize: body(11), color: colors.inkMuted },
   text: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 19, color: colors.bg },
 });

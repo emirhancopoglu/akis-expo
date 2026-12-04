@@ -12,7 +12,7 @@ import { yankiRevealed } from '../engine/diary';
 import { addEffect, nightFor } from '../engine/economy';
 import { tapDecision } from '../engine/haptics';
 import type { HiddenStats } from '../save';
-import { colors, fonts } from '../theme';
+import { body, colors, fonts } from '../theme';
 
 type Sender = { name: string; color: string; avatar?: string };
 
@@ -144,12 +144,12 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.night },
   scroll: { padding: 16, gap: 18 },
   title: { fontFamily: fonts.bold, fontSize: 18, letterSpacing: 2, color: colors.paper },
-  narration: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 19, color: colors.muted, fontStyle: 'italic' },
+  narration: { fontFamily: fonts.regular, fontSize: body(13), lineHeight: body(19), color: colors.muted, fontStyle: 'italic' },
   thread: { gap: 8 },
   incoming: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', maxWidth: '90%' },
   bubble: { flex: 1, backgroundColor: colors.panel, borderWidth: 3, borderColor: colors.lineSoft, padding: 10, gap: 4 },
-  from: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
-  text: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 20, color: colors.paper },
+  from: { fontFamily: fonts.regular, fontSize: body(12), color: colors.muted },
+  text: { fontFamily: fonts.regular, fontSize: body(14), lineHeight: body(20), color: colors.paper },
   replyOption: {
     alignSelf: 'flex-end',
     maxWidth: '85%',
@@ -159,8 +159,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
-  replyOptionText: { fontFamily: fonts.regular, fontSize: 14, color: colors.paper },
+  replyOptionText: { fontFamily: fonts.regular, fontSize: body(14), color: colors.paper },
   outgoing: { alignSelf: 'flex-end', maxWidth: '85%', backgroundColor: colors.line, paddingHorizontal: 12, paddingVertical: 8 },
-  outgoingText: { fontFamily: fonts.regular, fontSize: 14, color: colors.paper },
+  outgoingText: { fontFamily: fonts.regular, fontSize: body(14), color: colors.paper },
   footer: { paddingHorizontal: 16, gap: 10 },
 });

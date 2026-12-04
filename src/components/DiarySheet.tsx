@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { cluesFound, diaryUpTo, people } from '../engine/diary';
-import { colors, fonts } from '../theme';
+import { body, colors, fonts } from '../theme';
 import Avatar from './Avatar';
 import Sheet from './Sheet';
 
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
   label: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 2, color: colors.inkMuted, marginTop: 6 },
   person: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   name: { fontFamily: fonts.bold, fontSize: 14, color: colors.bg },
-  text: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 20, color: colors.bg },
+  text: { fontFamily: fonts.regular, fontSize: body(14), lineHeight: body(20), color: colors.bg },
   day: { fontFamily: fonts.semibold, color: colors.inkMuted },
   clue: { color: '#7a4708' },
 });

@@ -8,7 +8,7 @@ import { PrimaryButton, SecondaryButton, TopBar } from '../components/ui';
 import { dayConfig } from '../data';
 import { activeRules, newRules } from '../engine/rules';
 import { feedFor } from '../engine/shift';
-import { colors, fonts } from '../theme';
+import { body, colors, fonts } from '../theme';
 
 // GDD morning step (20-30 s): new rules, Halis Bey's note, today's quota.
 type Props = {
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   paperHead: { backgroundColor: colors.line, paddingHorizontal: 12, paddingVertical: 10, gap: 2 },
-  ministry: { fontFamily: fonts.regular, fontSize: 11, letterSpacing: 2, color: '#c7cbe0' },
+  ministry: { fontFamily: fonts.regular, fontSize: body(11), letterSpacing: 2, color: '#c7cbe0' },
   bulletin: { fontFamily: fonts.bold, fontSize: 17, letterSpacing: 1, color: colors.paper },
   noRule: { fontFamily: fonts.semibold, fontSize: 14, color: colors.inkMuted, margin: 12 },
   newRule: {
@@ -130,8 +130,8 @@ const styles = StyleSheet.create({
   },
   newRuleText: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 20, color: colors.bg },
   list: { paddingHorizontal: 12, paddingBottom: 4, gap: 4 },
-  listLabel: { fontFamily: fonts.regular, fontSize: 11, letterSpacing: 2, color: colors.inkMuted },
-  listItem: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18, color: colors.bg },
+  listLabel: { fontFamily: fonts.regular, fontSize: body(11), letterSpacing: 2, color: colors.inkMuted },
+  listItem: { fontFamily: fonts.regular, fontSize: body(13), lineHeight: body(18), color: colors.bg },
   stampRow: { alignItems: 'flex-end', padding: 12 },
   stamp: {
     borderWidth: 3,
@@ -146,8 +146,8 @@ const styles = StyleSheet.create({
   },
   note: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   bubble: { flex: 1, backgroundColor: colors.panel, borderWidth: 3, borderColor: colors.lineSoft, padding: 10, gap: 4 },
-  bubbleName: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
-  bubbleText: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 19, color: colors.paper },
+  bubbleName: { fontFamily: fonts.regular, fontSize: body(12), color: colors.muted },
+  bubbleText: { fontFamily: fonts.regular, fontSize: body(14), lineHeight: body(19), color: colors.paper },
   footer: { paddingHorizontal: 16, gap: 10 },
-  quota: { fontFamily: fonts.regular, fontSize: 11, color: colors.muted, textAlign: 'center' },
+  quota: { fontFamily: fonts.regular, fontSize: body(11), color: colors.muted, textAlign: 'center' },
 });

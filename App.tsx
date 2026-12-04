@@ -5,6 +5,7 @@ import {
   PixelifySans_700Bold,
   useFonts,
 } from '@expo-google-fonts/pixelify-sans';
+import { Jersey15_400Regular } from '@expo-google-fonts/jersey-15';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
@@ -56,6 +57,7 @@ export default function App() {
     PixelifySans_500Medium,
     PixelifySans_600SemiBold,
     PixelifySans_700Bold,
+    Jersey15_400Regular,
   });
   const [save, setSave] = useState<GameSave | null>(null);
   /** False until a game has been saved at least once; hides "Devam et". */

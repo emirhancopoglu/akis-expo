@@ -15,7 +15,7 @@ import { agreesWithOzge, OBJECTION_FROM_DAY, OBJECTION_REASONS, ozgeLabel, ozgeS
 import { activeRules, newRules, TAG_FROM_DAY } from '../engine/rules';
 import { MAX_WARNINGS, ShiftResult, useShift } from '../engine/shift';
 import type { Decision, Post, TagLabel } from '../engine/types';
-import { colors, fonts } from '../theme';
+import { body, colors, fonts } from '../theme';
 
 /** Report button unlocks on day 8 (GDD). */
 const REPORT_FROM_DAY = 8;
@@ -304,7 +304,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 4,
     borderBottomColor: colors.line,
   },
-  caption: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted, letterSpacing: 1 },
+  caption: { fontFamily: fonts.regular, fontSize: body(12), color: colors.muted, letterSpacing: 1 },
   logo: { fontFamily: fonts.bold, fontSize: 20, letterSpacing: 2, color: colors.paper },
   quota: { fontFamily: fonts.semibold, color: colors.paper },
   pause: { width: 44, height: 44, borderWidth: 3, borderColor: colors.lineSoft, alignItems: 'center', justifyContent: 'center' },
@@ -322,7 +322,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   ozgeChipText: { fontFamily: fonts.semibold, fontSize: 12, color: colors.ozgeText, letterSpacing: 1 },
-  objectionNote: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 17, color: colors.inkMuted },
+  objectionNote: { fontFamily: fonts.regular, fontSize: body(12), lineHeight: body(17), color: colors.inkMuted },
   reason: { borderWidth: 3, borderColor: colors.ozge, backgroundColor: colors.ozgeBg, padding: 12 },
   reasonText: { fontFamily: fonts.semibold, fontSize: 14, color: colors.ozgeText },
   warnRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
@@ -339,7 +339,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
   },
-  sideLabel: { fontFamily: fonts.regular, fontSize: 13, letterSpacing: 3 },
+  sideLabel: { fontFamily: fonts.regular, fontSize: body(13), letterSpacing: 3 },
   sideLeft: { left: -48, transform: [{ rotate: '-90deg' }] },
   sideRight: { right: -48, transform: [{ rotate: '90deg' }] },
   toast: {
@@ -354,7 +354,7 @@ const styles = StyleSheet.create({
   },
   toastText: { fontFamily: fonts.semibold, fontSize: 13, lineHeight: 18, color: colors.dangerText },
   hintRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 5, paddingHorizontal: 12, paddingBottom: 8 },
-  hint: { fontFamily: fonts.regular, fontSize: 11, color: colors.muted, letterSpacing: 1, marginRight: 6 },
+  hint: { fontFamily: fonts.regular, fontSize: body(10), color: colors.muted, marginRight: 4 },
   rulebookRight: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   buttons: { flexDirection: 'row', gap: 8, paddingHorizontal: 16, paddingBottom: 12 },
   action: { flex: 1, height: 52, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },

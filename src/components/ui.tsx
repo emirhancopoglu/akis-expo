@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, fonts } from '../theme';
+import { body, colors, fonts } from '../theme';
 
 export function TopBar({ left, right }: { left: string; right: string }) {
   return (
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 4,
     borderBottomColor: colors.line,
   },
-  caption: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted, letterSpacing: 1 },
+  caption: { fontFamily: fonts.regular, fontSize: body(12), color: colors.muted, letterSpacing: 1 },
   primary: {
     height: 56,
     backgroundColor: colors.warm,
