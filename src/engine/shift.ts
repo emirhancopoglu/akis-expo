@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 
 import { dayConfig, posts as allPosts, postsForDay } from '../data';
 import type { HiddenStats } from '../save';
+import { addEffect } from './economy';
 import { tapDecision, wrongDecision } from './haptics';
 import { isCorrect, judge, Verdict } from './rules';
 import type { Decision, DecisionRecord, Post, TagLabel } from './types';
@@ -129,13 +130,7 @@ export function collectEffects(records: DecisionRecord[]) {
   const flags: string[] = [];
   for (const r of records) {
     const post = allPosts.find((p) => p.id === r.postId);
-    const effect = post?.effects?.[r.decision];
-    if (!effect) continue;
-    stats.sadakat += effect.sadakat ?? 0;
-    stats.vicdan += effect.vicdan ?? 0;
-    stats.para += effect.para ?? 0;
-    stats.yanki += effect.yanki ?? 0;
-    if (effect.flags) flags.push(...effect.flags);
+    addEffect(stats, flags, post?.effects?.[r.decision]);
   }
   return { stats, flags };
 }
