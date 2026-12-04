@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import InspectSheet from '../components/InspectSheet';
 import Rulebook from '../components/Rulebook';
 import SwipeCard, { SwipeCardHandle } from '../components/SwipeCard';
+import SettingsSheet from '../components/SettingsSheet';
 import Sheet from '../components/Sheet';
 import TagPicker from '../components/TagPicker';
 import { sfx, startLoop, stopLoop } from '../engine/audio';
@@ -28,9 +29,11 @@ type Props = {
   ozgeAgree: number;
   ozgeTotal: number;
   onEnd: (r: ShiftResult) => void;
+  /** Leave the shift for the title screen; the day restarts from the save. */
+  onQuit: () => void;
 };
 
-export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd }: Props) {
+export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd, onQuit }: Props) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const cardWidth = Math.min(width - 56, 340);
@@ -38,11 +41,13 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd }:
   const [rulebookOpen, setRulebookOpen] = useState(false);
   const [inspecting, setInspecting] = useState<Post | null>(null);
   const [tagOpen, setTagOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [confirmQuit, setConfirmQuit] = useState(false);
   const [objection, setObjection] = useState<{ decision: Decision; tagLabel?: TagLabel } | null>(null);
   const cardRef = useRef<SwipeCardHandle>(null);
 
   // Inspecting, tagging and objecting pause the clock; the rulebook does not (pressure stays on).
-  const shift = useShift(day, inspecting !== null || tagOpen || objection !== null, onEnd, flags);
+  const shift = useShift(day, inspecting !== null || tagOpen || objection !== null || menuOpen, onEnd, flags);
   const suggestion = shift.current ? ozgeSuggest(shift.current, day) : null;
   const tally = ozgeTally(shift.records);
   const uyumTotal = ozgeTotal + tally.total;
@@ -102,6 +107,13 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd }:
           <Text style={styles.logo}>AKIŞ</Text>
           {suggestion || uyumTotal ? <Text style={styles.uyum}>ÖZGE UYUMU %{uyum}</Text> : null}
         </View>
+        <Pressable
+          style={({ pressed }) => [styles.pause, pressed && { opacity: 0.6 }]}
+          onPress={() => setMenuOpen(true)}
+          accessibilityLabel="Duraklat"
+        >
+          <Text style={styles.pauseText}>II</Text>
+        </Pressable>
         <View style={{ alignItems: 'flex-end', gap: 6 }}>
           <Text style={styles.caption}>
             KOTA{' '}
@@ -180,6 +192,22 @@ export default function ShiftScreen({ day, flags, ozgeAgree, ozgeTotal, onEnd }:
           commit('tag', label);
         }}
       />
+      <SettingsSheet
+        visible={menuOpen}
+        title="DURAKLATILDI"
+        subtitle="devam ▼"
+        onClose={() => {
+          setMenuOpen(false);
+          setConfirmQuit(false);
+        }}
+      >
+        <Pressable
+          style={({ pressed }) => [styles.quit, pressed && { opacity: 0.7 }]}
+          onPress={() => (confirmQuit ? onQuit() : setConfirmQuit(true))}
+        >
+          <Text style={styles.quitText}>{confirmQuit ? 'EMİN MİSİN? BUGÜN BAŞTAN BAŞLAR' : 'ANA MENÜYE DÖN'}</Text>
+        </Pressable>
+      </SettingsSheet>
       <Sheet
         visible={objection !== null}
         title="GEREKÇE"
@@ -252,6 +280,10 @@ const styles = StyleSheet.create({
   caption: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted, letterSpacing: 1 },
   logo: { fontFamily: fonts.bold, fontSize: 20, letterSpacing: 2, color: colors.paper },
   quota: { fontFamily: fonts.semibold, color: colors.paper },
+  pause: { width: 44, height: 44, borderWidth: 3, borderColor: colors.lineSoft, alignItems: 'center', justifyContent: 'center' },
+  pauseText: { fontFamily: fonts.bold, fontSize: 16, color: colors.paper, letterSpacing: 2 },
+  quit: { borderWidth: 3, borderColor: colors.danger, backgroundColor: colors.dangerBg, padding: 14, alignItems: 'center' },
+  quitText: { fontFamily: fonts.bold, fontSize: 13, letterSpacing: 1, color: colors.dangerText },
   uyum: { fontFamily: fonts.semibold, fontSize: 11, letterSpacing: 1, color: colors.ozge },
   ozgeChip: {
     position: 'absolute',

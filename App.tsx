@@ -5,26 +5,34 @@ import {
   PixelifySans_700Bold,
   useFonts,
 } from '@expo-google-fonts/pixelify-sans';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import FadeIn from './src/components/FadeIn';
+
 import { economy, LAST_DAY } from './src/data';
 import { initAudio, startLoop } from './src/engine/audio';
 import { DayClose, isEvicted } from './src/engine/economy';
 import { ShiftResult } from './src/engine/shift';
-import { GameSave, loadSave, newSave, writeSave } from './src/save';
+import { clearSave, GameSave, loadSave, newSave, writeSave } from './src/save';
 import BulletinScreen from './src/screens/BulletinScreen';
 import DayEndScreen from './src/screens/DayEndScreen';
 import GameOverScreen, { GameOverReason } from './src/screens/GameOverScreen';
 import NightScreen, { NightOutcome } from './src/screens/NightScreen';
 import EndingScreen from './src/screens/EndingScreen';
+import IntroScreen from './src/screens/IntroScreen';
 import ShiftScreen from './src/screens/ShiftScreen';
+import TitleScreen from './src/screens/TitleScreen';
+import { loadSettings } from './src/settings';
 import { colors } from './src/theme';
 
 // GDD day loop: morning bulletin, shift, day end, night. Saved once per finished day.
 type Phase =
+  | { name: 'title' }
+  | { name: 'intro' }
   | { name: 'bulletin' }
   | { name: 'shift'; run: number }
   | { name: 'dayEnd'; result: ShiftResult }
@@ -33,6 +41,9 @@ type Phase =
   | { name: 'ending' };
 
 const freshSave = () => newSave(economy.start_savings);
+
+// Keep the native splash up until fonts, settings and the save are ready.
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 async function loadOrStart(): Promise<GameSave> {
   const s = await loadSave();
@@ -47,16 +58,43 @@ export default function App() {
     PixelifySans_700Bold,
   });
   const [save, setSave] = useState<GameSave | null>(null);
-  const [phase, setPhase] = useState<Phase>({ name: 'bulletin' });
+  /** False until a game has been saved at least once; hides "Devam et". */
+  const [hasSave, setHasSave] = useState(false);
+  const [phase, setPhase] = useState<Phase>({ name: 'title' });
 
   // GDD: it always rains.
   useEffect(() => {
-    initAudio().then(() => startLoop('rain', 0.35));
+    loadSettings()
+      .then(initAudio)
+      .then(() => startLoop('rain', 0.35));
   }, []);
 
   useEffect(() => {
-    loadOrStart().then((s) => setSave({ ...s, launches: s.launches + 1 }));
+    loadSave().then((saved) => {
+      const s = saved && saved.day <= LAST_DAY ? saved : freshSave();
+      setHasSave(s === saved);
+      setSave({ ...s, launches: s.launches + 1 });
+    });
   }, []);
+
+  const ready = fontsLoaded && save !== null;
+  useEffect(() => {
+    if (ready) SplashScreen.hide();
+  }, [ready]);
+
+  const newGame = async () => {
+    await clearSave();
+    setSave({ ...freshSave(), launches: save?.launches ?? 1 });
+    setHasSave(false);
+    setPhase({ name: 'intro' });
+  };
+
+  // Quitting mid-shift drops the day's progress and reopens the last save.
+  const quitToTitle = async () => {
+    const saved = await loadSave();
+    if (saved && save) setSave({ ...saved, launches: save.launches });
+    setPhase({ name: 'title' });
+  };
 
   const endShift = useCallback((result: ShiftResult) => {
     setPhase(result.endReason === 'fired' ? { name: 'over', reason: 'fired' } : { name: 'dayEnd', result });
@@ -89,63 +127,79 @@ export default function App() {
     };
     await writeSave(next);
     setSave(next);
+    setHasSave(true);
     setPhase(next.day > LAST_DAY ? { name: 'ending' } : { name: 'bulletin' });
   };
 
   const restart = async (reason: GameOverReason | 'ending') => {
     if (!save) return;
-    // Fired or evicted: reopen the last saved day. After an ending: start over.
-    const over = reason === 'demo_end' || reason === 'ending';
-    const s = over ? { ...freshSave(), launches: save.launches } : await loadOrStart();
-    if (over) await writeSave(s);
-    setSave(s);
+    // Fired or evicted: reopen the last saved day. After an ending: back to the title, save wiped.
+    if (reason === 'demo_end' || reason === 'ending') {
+      await clearSave();
+      setSave({ ...freshSave(), launches: save.launches });
+      setHasSave(false);
+      setPhase({ name: 'title' });
+      return;
+    }
+    setSave(await loadOrStart());
     setPhase({ name: 'bulletin' });
   };
 
-  if (!fontsLoaded || !save) {
-    return <View style={{ flex: 1, backgroundColor: colors.bg }} />;
+  if (!ready) {
+    return <View style={{ flex: 1, backgroundColor: colors.night }} />;
   }
 
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
-      {phase.name === 'bulletin' ? (
-        <BulletinScreen
-          day={save.day}
-          lastWarnings={save.lastWarnings}
-          flags={save.flags}
-          ozgeUyum={save.ozgeTotal ? Math.round((save.ozgeAgree / save.ozgeTotal) * 100) : null}
-          onStart={() => setPhase({ name: 'shift', run: Date.now() })}
-        />
-      ) : phase.name === 'shift' ? (
-        <ShiftScreen
-          key={phase.run}
-          day={save.day}
-          flags={save.flags}
-          ozgeAgree={save.ozgeAgree}
-          ozgeTotal={save.ozgeTotal}
-          onEnd={endShift}
-        />
-      ) : phase.name === 'dayEnd' ? (
-        <DayEndScreen save={save} result={phase.result} onContinue={toNight} />
-      ) : phase.name === 'night' ? (
-        <NightScreen
-          day={save.day}
-          flags={phase.close.flags}
-          stats={phase.close.stats}
-          savings={phase.close.savings}
-          motherHealth={phase.close.family.motherHealth}
-          onSleep={(n) => sleep(phase.close, n)}
-        />
-      ) : phase.name === 'ending' ? (
-        <EndingScreen save={save} onRestart={() => restart('ending')} />
-      ) : (
-        <GameOverScreen
-          reason={phase.reason}
-          day={phase.reason === 'demo_end' ? LAST_DAY : save.day}
-          onRestart={() => restart(phase.reason)}
-        />
-      )}
+      <FadeIn key={phase.name === 'shift' ? `shift${phase.run}` : phase.name}>
+        {phase.name === 'title' ? (
+          <TitleScreen
+            savedDay={hasSave ? save.day : null}
+            onContinue={() => setPhase({ name: 'bulletin' })}
+            onNewGame={newGame}
+          />
+        ) : phase.name === 'intro' ? (
+          <IntroScreen onDone={() => setPhase({ name: 'bulletin' })} />
+        ) : phase.name === 'bulletin' ? (
+          <BulletinScreen
+            day={save.day}
+            lastWarnings={save.lastWarnings}
+            flags={save.flags}
+            ozgeUyum={save.ozgeTotal ? Math.round((save.ozgeAgree / save.ozgeTotal) * 100) : null}
+            onStart={() => setPhase({ name: 'shift', run: Date.now() })}
+          />
+        ) : phase.name === 'shift' ? (
+          <ShiftScreen
+            key={phase.run}
+            day={save.day}
+            flags={save.flags}
+            ozgeAgree={save.ozgeAgree}
+            ozgeTotal={save.ozgeTotal}
+            onEnd={endShift}
+            onQuit={quitToTitle}
+          />
+        ) : phase.name === 'dayEnd' ? (
+          <DayEndScreen save={save} result={phase.result} onContinue={toNight} />
+        ) : phase.name === 'night' ? (
+          <NightScreen
+            day={save.day}
+            flags={phase.close.flags}
+            stats={phase.close.stats}
+            savings={phase.close.savings}
+            motherHealth={phase.close.family.motherHealth}
+            onSleep={(n) => sleep(phase.close, n)}
+          />
+        ) : phase.name === 'ending' ? (
+          <EndingScreen save={save} onRestart={() => restart('ending')} />
+        ) : (
+          <GameOverScreen
+            reason={phase.reason}
+            day={phase.reason === 'demo_end' ? LAST_DAY : save.day}
+            onRestart={() => restart(phase.reason)}
+          />
+        )}
+      </FadeIn>
     </SafeAreaProvider>
   );
 }
