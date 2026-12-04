@@ -15,9 +15,11 @@
         "text": "Sırrın bende.",
         "effects": {
           "flags": [
-            "ela_trust"
+            "ela_trust",
+            "pamuk_secret"
           ]
-        }
+        },
+        "answer": "Biliyordum! Pamuk şu an ayağımın dibinde mırlıyor, sana teşekkür ediyor."
       },
       {
         "text": "Kedi bakacak paramız yok, Ela.",
@@ -25,7 +27,8 @@
           "flags": [
             "ela_cold"
           ]
-        }
+        },
+        "answer": "Mamasını harçlığımdan alırım, söz. Lütfen Deniz, dışarıda donacaktı."
       }
     ]
   },
@@ -34,6 +37,13 @@
     "day": 2,
     "from": "halis",
     "text": "Bugünkü performansın kayda geçti. @resmi_ses'e gösterdiğin özen not edildi. İyi geceler, #0417."
+  },
+  {
+    "id": "n02_ev_pamuk",
+    "day": 2,
+    "from": "ev",
+    "if_flag": "pamuk_secret",
+    "text": "Annen Ela'nın odasında Pamuk'u gördü. Bir şey demedi, sadece kapının önüne bir tabak süt bıraktı."
   },
   {
     "id": "n02_ela",
@@ -48,11 +58,13 @@
           "flags": [
             "asked_defne"
           ]
-        }
+        },
+        "answer": "Kuzey'de su kapılara kadar gelmiş diyor. Ama haberlerde tek kelime yok. Uyduruyor mu sence?"
       },
       {
         "text": "Ders çalış, uyu.",
-        "effects": {}
+        "effects": {},
+        "answer": "Tamam, tamam. İyi geceler."
       }
     ]
   },
@@ -70,13 +82,15 @@
           "flags": [
             "asked_who"
           ]
-        }
+        },
+        "answer": "Şimdilik sadece bir okur. Şiir okumayı bilen birini arıyorduk. Galiba bulduk."
       },
       {
         "text": "Bu numarayı engelliyorum.",
         "effects": {
           "sadakat": 1
-        }
+        },
+        "answer": "Engelleyebilirsin. Ama yarın yine yağmur yağacak, yine şiir gelecek."
       }
     ]
   },
@@ -95,7 +109,8 @@
     "replies": [
       {
         "text": "Belki hastadır.",
-        "effects": {}
+        "effects": {},
+        "answer": "Müdür hanım \"bir daha gelmeyecek\" dedi. Hastaysa neden bir daha gelmesin?"
       },
       {
         "text": "Bu konuları yazma, Ela. Lütfen.",
@@ -104,7 +119,8 @@
           "flags": [
             "warned_ela"
           ]
-        }
+        },
+        "answer": "Sadece öğretmenimi soruyorum Deniz. Neyse. Yazmam."
       }
     ]
   },
@@ -112,7 +128,8 @@
     "id": "n04_ev",
     "day": 4,
     "from": "ev",
-    "text": "Annen bugün biraz daha iyi. Radyoda hafif bir müzik çalıyor."
+    "text": "Annen bugün biraz daha iyi. Radyoda hafif bir müzik çalıyor.",
+    "music": "radio_soft"
   },
   {
     "id": "n04_ela",
@@ -125,23 +142,34 @@
         "effects": {
           "vicdan": 1,
           "flags": [
+            "defne_invited",
             "ela_defne_friend"
           ]
-        }
+        },
+        "answer": "Bakarım. Bu akşam bize gelebilir mi? Annem çorba yapar."
       },
       {
         "text": "Karışma, Ela. Lütfen.",
         "effects": {
           "sadakat": 1
-        }
+        },
+        "answer": "Karışmıyorum. Ama arkadaşım ağlıyor, ne yapayım yani?"
       }
     ]
+  },
+  {
+    "id": "n04_ev_defne",
+    "day": 4,
+    "from": "ev",
+    "if_flag": "defne_invited",
+    "text": "Defne akşam yemeğine geldi. Az konuştu, çok yedi. Giderken annene sarıldı."
   },
   {
     "id": "n05_ev",
     "day": 5,
     "from": "ev",
-    "text": "Yağmur bütün gece durmadı. Radyo sadece marş çalıyor."
+    "text": "Yağmur bütün gece durmadı. Radyo sadece marş çalıyor.",
+    "music": "radio_march"
   },
   {
     "id": "n05_ela_silindi",
@@ -157,16 +185,19 @@
           "flags": [
             "lied_ela"
           ]
-        }
+        },
+        "answer": "Akış'ta çalışıyorsun, nasıl bilmezsin? Boş ver."
       },
       {
         "text": "Bendim. Kural öyle.",
         "effects": {
           "vicdan": 1,
           "flags": [
+            "ela_hurt",
             "told_ela"
           ]
-        }
+        },
+        "answer": "Kural mı? Defne'nin ailesi kayıp Deniz. Senin kuralın bu mu?"
       }
     ]
   },
@@ -181,7 +212,8 @@
         "text": "Sevindim, Ela.",
         "effects": {
           "vicdan": 1
-        }
+        },
+        "answer": "Defne bu gece ilk kez güldü. Sana teşekkür etmemi istedi."
       }
     ]
   },
@@ -205,6 +237,27 @@
     "text": "Defne yan odada uyuyor. Annen ona da battaniye örttü."
   },
   {
+    "id": "n06_ela_hurt",
+    "day": 6,
+    "from": "mavi_kedi",
+    "if_flag": "ela_hurt",
+    "text": "Dünkü lafın için hâlâ kızgınım. Ama Defne'ye yatağımı verdim, haberin olsun.",
+    "replies": [
+      {
+        "text": "Haklısın. Özür dilerim.",
+        "effects": {
+          "vicdan": 1
+        },
+        "answer": "...Tamam. Kahvaltıda börek var, sana da ayırdım."
+      },
+      {
+        "text": "Kızgın kalabilirsin.",
+        "effects": {},
+        "answer": "Kalırım da. İyi geceler."
+      }
+    ]
+  },
+  {
     "id": "n06_riza",
     "day": 6,
     "from": "bilinmeyen",
@@ -214,13 +267,15 @@
         "text": "Ne istiyorsun?",
         "effects": {
           "yanki": 1
-        }
+        },
+        "answer": "Görmeni istiyoruz, o kadar. Rıza'nın teknesinin yanında bir okul sırası vardı. Kuzey'deki bir okulun sırası. Bir dahakine fotoğrafı incele."
       },
       {
         "text": "Bir daha yazma.",
         "effects": {
           "sadakat": 1
-        }
+        },
+        "answer": "Yazmayacağız. Sen okumaya devam ettikçe."
       }
     ],
     "if_flag": "asked_who"
@@ -238,13 +293,15 @@
           "flags": [
             "promise_defne"
           ]
-        }
+        },
+        "answer": "Biliyordum. Sen iyi birisin Deniz, sadece korkuyorsun."
       },
       {
         "text": "Bu işe karışmayalım, Ela.",
         "effects": {
           "sadakat": 1
-        }
+        },
+        "answer": "Hep böyle diyorsun. Defne'nin babası bizim babamız olsaydı da böyle mi derdin?"
       }
     ]
   },
@@ -261,27 +318,76 @@
     "text": "İhbar butonu senin için bir fırsat, #0417. Annenin ilacını düşün."
   },
   {
+    "id": "n08_ela_promise",
+    "day": 8,
+    "from": "mavi_kedi",
+    "if_flag": [
+      "promise_defne",
+      "defne_saved_d8"
+    ],
+    "text": "Defne babasının fotoğrafını paylaştı, hâlâ duruyor. Sözünü tuttun, Deniz."
+  },
+  {
     "id": "n09_bilinmeyen",
     "day": 9,
     "from": "bilinmeyen",
-    "text": "İlk harfleri okudun mu?",
+    "text": "Bugünkü şiirin satır başlarını okudun mu?",
     "replies": [
       {
         "text": "Seni görüyorum.",
         "effects": {
           "yanki": 1,
           "flags": [
-            "read_acrostic"
+            "read_acrostic",
+            "yanki_revealed"
           ]
-        }
+        },
+        "answer": "Biz de seni. Şiirleri yazan Gece Kuşu bizden biri. Sansürden geçemeyen sözler satır başlarında saklı. Biz Yankı'yız."
       },
       {
         "text": "Hangi harfler?",
-        "effects": {}
+        "effects": {
+          "flags": [
+            "yanki_revealed"
+          ]
+        },
+        "answer": "Satır başlarını yukarıdan aşağı oku: S-E-N-İ G-Ö-R-Ü-Y-O-R-U-Z. Seni görüyoruz. Gece Kuşu bizim şairimiz. Biz Yankı'yız."
       }
     ],
     "if_flag": "gece_acrostic_seen",
     "if_not_flag": "reported_gece_kusu"
+  },
+  {
+    "id": "n09_reveal",
+    "day": 9,
+    "from": "bilinmeyen",
+    "text": "Bugün Gece Kuşu'nun şiirini gördün mü? Satır başlarını yukarıdan aşağı okusaydın şunu görürdün: SENİ GÖRÜYORUZ.\nBiz Yankı'yız. Baraj çöktüğünden beri susturulanların sesiyiz. Güvercin bizim işaretimiz.",
+    "if_not_flag": [
+      "gece_acrostic_seen",
+      "reported_gece_kusu"
+    ],
+    "replies": [
+      {
+        "text": "Benden ne istiyorsunuz?",
+        "effects": {
+          "yanki": 1,
+          "flags": [
+            "yanki_revealed"
+          ]
+        },
+        "answer": "Şimdilik sadece görmeni. Bir gün sana bir şey soracağız. O gün karar senin olacak."
+      },
+      {
+        "text": "Beni rahat bırakın.",
+        "effects": {
+          "sadakat": 1,
+          "flags": [
+            "yanki_revealed"
+          ]
+        },
+        "answer": "Bırakırız. Ama şehir seni rahat bırakmayacak."
+      }
+    ]
   },
   {
     "id": "n09_ela",
@@ -291,7 +397,8 @@
     "replies": [
       {
         "text": "Bilmiyorum, Ela.",
-        "effects": {}
+        "effects": {},
+        "answer": "Ben de bilmiyorum. Ama okulda herkes çantasına güvercin çiziyor. Bir anlamı var gibi."
       },
       {
         "text": "Kullanma onları. Lütfen.",
@@ -300,7 +407,8 @@
           "flags": [
             "warned_ela_dove"
           ]
-        }
+        },
+        "answer": "Neden? Bir şey mi biliyorsun? ...Peki. Kullanmam."
       }
     ]
   },
@@ -308,13 +416,14 @@
     "id": "n10_bilinmeyen",
     "day": 10,
     "from": "bilinmeyen",
-    "text": "Yarın, kıyıdan bir fotoğraf gelecek. Etiketleme. Sağa bırak. Bunu bizim için yap.",
+    "text": "Yarın kıyıdan bir fotoğraf gelecek. Etiketleme, sağa kaydır. Bunu bizim için yap.",
     "replies": [
       {
         "text": "Neden?",
         "effects": {
           "yanki": 1
-        }
+        },
+        "answer": "Çünkü o fotoğraf Kuzey'de olanı gösteriyor. Etiketlersen \"yalan haber\" olur, kimse inanmaz. Bırakırsan dört yüz kişi görür."
       },
       {
         "text": "Hayır.",
@@ -323,7 +432,8 @@
           "flags": [
             "refused_yanki"
           ]
-        }
+        },
+        "answer": "Anlıyoruz, ailen var. Ama fotoğraf yine de gelecek. Karar yarın senin."
       }
     ],
     "if_not_flag": "reported_gece_kusu"
@@ -338,7 +448,7 @@
     "id": "n11_ok",
     "day": 11,
     "from": "bilinmeyen",
-    "text": "Teşekkürler. Deniz göründü. Bu şehirde dört yüz kişi gördü.",
+    "text": "Teşekkürler. Fotoğraf yayıldı. Bu şehirde dört yüz kişi denizin gerçek rengini gördü.",
     "if_flag": "yanki_task1_done"
   },
   {
@@ -357,6 +467,13 @@
     "if_flag": "yanki_task1_done"
   },
   {
+    "id": "n11_yanki_explain",
+    "day": 11,
+    "from": "bilinmeyen",
+    "if_flag": "yanki_task1_done",
+    "text": "Fotoğraftaki kırık duvarı gördün mü? Kuzey Barajı. İki ay önce çöktü. Bakanlık \"bakım\" dedi, köyleri haritadan sildi. Biz unutmadık."
+  },
+  {
     "id": "n12_ela",
     "day": 12,
     "from": "mavi_kedi",
@@ -364,7 +481,8 @@
     "replies": [
       {
         "text": "Herkesinkini okuyacak.",
-        "effects": {}
+        "effects": {},
+        "answer": "Günlüğümü de okur mu peki? Şaka yaptım. Galiba."
       },
       {
         "text": "Seninkileri ben okurum.",
@@ -373,7 +491,8 @@
           "flags": [
             "ela_trust"
           ]
-        }
+        },
+        "answer": "Sen mi? Sen de mi Akış'tasın? ...Tamam. O zaman içim rahat."
       }
     ]
   },
@@ -381,7 +500,16 @@
     "id": "n12_ev",
     "day": 12,
     "from": "ev",
-    "text": "Radyoda ÖZGE'nin reklamı: \"Akış artık daha güvenli.\" Annen radyoyu kapattı."
+    "text": "Radyoda ÖZGE'nin reklamı: \"Akış artık daha güvenli.\" Annen radyoyu kapattı.",
+    "music": "radio_march"
+  },
+  {
+    "id": "n12_yanki_ozge",
+    "day": 12,
+    "from": "bilinmeyen",
+    "if_flag": "yanki_revealed",
+    "if_not_flag": "reported_gece_kusu",
+    "text": "ÖZGE sizin kararlarınızdan öğreniyor. Sildiğin her gönderi ona \"bunu sil\" diye öğretiyor. Ona ne öğrettiğine dikkat et."
   },
   {
     "id": "n13_halis",
@@ -402,13 +530,15 @@
           "flags": [
             "ela_hurt"
           ]
-        }
+        },
+        "answer": "Kural. Hep kural. Defne'nin annesi bugün aradı, ağlıyordu. Bir de ona anlat kuralı."
       },
       {
         "text": "Özür dilerim.",
         "effects": {
           "vicdan": 1
-        }
+        },
+        "answer": "Özür dilemen yetmez ama... teşekkürler. Yarın yine paylaşacağım."
       }
     ],
     "if_flag": "ela_deleted_d14",
@@ -427,11 +557,13 @@
           "flags": [
             "ela_knows"
           ]
-        }
+        },
+        "answer": "Biliyordum! Kimseye söylemeyeceğim, söz."
       },
       {
         "text": "Bilmiyorum, şans.",
-        "effects": {}
+        "effects": {},
+        "answer": "Şans mı? Sen şansa inanmazsın ki. Neyse, şansa teşekkürler o zaman."
       }
     ],
     "if_flag": "ela_saved_d14"
@@ -477,13 +609,15 @@
     "replies": [
       {
         "text": "Gelemezdim.",
-        "effects": {}
+        "effects": {},
+        "answer": "Biliyorum. Sen sadece izin verilen yerlere gidiyorsun."
       },
       {
         "text": "Bir dahakine.",
         "effects": {
           "vicdan": 1
-        }
+        },
+        "answer": "Olacak. Söz veriyorum, bir dahaki mutlaka olacak."
       }
     ]
   },
@@ -501,7 +635,8 @@
     "replies": [
       {
         "text": "Düşüneceğim.",
-        "effects": {}
+        "effects": {},
+        "answer": "Çok düşünme, #0417. Bu işte düşünmek risktir."
       },
       {
         "text": "Kabul ediyorum.",
@@ -510,7 +645,8 @@
           "flags": [
             "accepted_offer"
           ]
-        }
+        },
+        "answer": "Akıllıca. @gece_kusu'nun bir sonraki şiirini ihbar et, gerisini biz hallederiz."
       }
     ],
     "if_not_flag": "reported_gece_kusu"
@@ -537,7 +673,8 @@
     "replies": [
       {
         "text": "Ne demek bu, Ela?",
-        "effects": {}
+        "effects": {},
+        "answer": "Hiçbir şey. Sadece söz ver."
       },
       {
         "text": "Söz.",
@@ -546,7 +683,8 @@
           "flags": [
             "promise_mother"
           ]
-        }
+        },
+        "answer": "Seni seviyorum, Deniz. Unutma bunu."
       }
     ]
   },
@@ -574,7 +712,8 @@
           "flags": [
             "demand_ela"
           ]
-        }
+        },
+        "answer": "Ela kendi seçti, kimse onu tutmuyor. Ama şimdi dönerse sorguya alırlar. Bekle."
       },
       {
         "text": "Ne yapmam gerekiyor?",
@@ -583,7 +722,8 @@
           "flags": [
             "yanki_ally"
           ]
-        }
+        },
+        "answer": "Yirmi yedisinde akışa tek bir fotoğraf düşecek: barajın gerçek fotoğrafı. Onu onayla. Gerisini biz hallederiz."
       }
     ],
     "if_not_flag": "reported_gece_kusu"
@@ -598,11 +738,13 @@
         "text": "Yardım ederim.",
         "effects": {
           "sadakat": 2
-        }
+        },
+        "answer": "Güzel. Bir adres yeter."
       },
       {
         "text": "Bilmiyorum nerede.",
-        "effects": {}
+        "effects": {},
+        "answer": "Bilmiyorsun. Peki. Biz öğreniriz."
       }
     ],
     "if_flag": "reported_gece_kusu"
@@ -617,13 +759,15 @@
         "text": "Ne yapmamı istiyorsunuz?",
         "effects": {
           "sadakat": 1
-        }
+        },
+        "answer": "İşini yap, kurallara uy. Kardeşinden haber gelirse ilk bana söylersin."
       },
       {
         "text": "Kardeşimi rahat bırakın.",
         "effects": {
           "vicdan": 1
-        }
+        },
+        "answer": "Bu bir tehdit değildi, #0417. Henüz."
       }
     ]
   },
@@ -707,11 +851,13 @@
             "escape_plan"
           ]
         },
-        "cost": 90
+        "cost": 90,
+        "answer": "Bilet ayarlandı. Cuma gecesi, liman, arka kapı. Yanına hiçbir şey alma. Sen, annen ve kedi. Ela limanda olacak."
       },
       {
         "text": "Gidemeyiz.",
-        "effects": {}
+        "effects": {},
+        "answer": "Anlıyorum. Kapı açık kalacak, fikrini değiştirirsen."
       }
     ],
     "if_min": {
@@ -755,6 +901,13 @@
     "from": "ev",
     "text": "Annen bir çanta hazırladı. Hiçbir şey sormadı.",
     "if_flag": "escape_plan"
+  },
+  {
+    "id": "n29_promise",
+    "day": 29,
+    "from": "ev",
+    "if_flag": "promise_mother",
+    "text": "Annenin elini tuttun. Ela'ya verdiğin sözü hatırladın."
   },
   {
     "id": "n30_ev",

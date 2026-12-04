@@ -1,11 +1,11 @@
-import { useEffect } from 'react';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Avatar from '../components/Avatar';
-import { PrimaryButton, TopBar } from '../components/ui';
+import DiarySheet from '../components/DiarySheet';
+import { PrimaryButton, SecondaryButton, TopBar } from '../components/ui';
 import { dayConfig } from '../data';
-import { sfx } from '../engine/audio';
 import { activeRules, newRules } from '../engine/rules';
 import { feedFor } from '../engine/shift';
 import { colors, fonts } from '../theme';
@@ -23,7 +23,7 @@ type Props = {
 export default function BulletinScreen({ day, lastWarnings, flags, ozgeUyum, onStart }: Props) {
   const insets = useSafeAreaInsets();
   const config = dayConfig(day);
-  useEffect(() => sfx('jingle', 0.7), []);
+  const [diaryOpen, setDiaryOpen] = useState(false);
   const fresh = newRules(day);
   const older = activeRules(day).filter((r) => r.from_day !== day && !r.info);
   const quota = feedFor(day, flags).length;
@@ -80,10 +80,12 @@ export default function BulletinScreen({ day, lastWarnings, flags, ozgeUyum, onS
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
         <Text style={styles.quota}>
-          Kota {quota} gönderi · süre {config.duration_sec} sn
+          Bugünkü kota: {quota} gönderi
         </Text>
+        <SecondaryButton label="DEFTER" onPress={() => setDiaryOpen(true)} />
         <PrimaryButton label="VARDİYAYA BAŞLA" onPress={onStart} />
       </View>
+      <DiarySheet visible={diaryOpen} day={day - 1} flags={flags} onClose={() => setDiaryOpen(false)} />
     </View>
   );
 }

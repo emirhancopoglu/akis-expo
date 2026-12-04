@@ -4,9 +4,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Avatar from '../components/Avatar';
 import RainWindow from '../components/RainWindow';
-import { PrimaryButton } from '../components/ui';
+import DiarySheet from '../components/DiarySheet';
+import { PrimaryButton, SecondaryButton } from '../components/ui';
 import { authors } from '../data';
 import { sfx } from '../engine/audio';
+import { yankiRevealed } from '../engine/diary';
 import { addEffect, nightFor } from '../engine/economy';
 import { tapDecision } from '../engine/haptics';
 import type { HiddenStats } from '../save';
@@ -19,7 +21,9 @@ const senders: Record<string, Sender> = {
   bilinmeyen: { name: 'Bilinmeyen numara', color: colors.warm, avatar: 'V-12' },
 };
 
-function sender(id: string): Sender {
+function sender(id: string, day: number, flags: string[]): Sender {
+  // The unknown number turns out to be Yankı (night 9).
+  if (id === 'bilinmeyen' && yankiRevealed(day, flags)) return { name: 'Yankı', color: colors.warm, avatar: 'A-10' };
   if (senders[id]) return senders[id];
   const a = authors[id];
   return a ? { name: a.name, color: a.color, avatar: a.avatar } : { name: id, color: colors.muted };
@@ -41,6 +45,7 @@ export default function NightScreen({ day, flags, stats: dayStats, savings, moth
   const insets = useSafeAreaInsets();
   const messages = nightFor(day, flags, dayStats);
   const [picked, setPicked] = useState<Record<string, number>>({});
+  const [diaryOpen, setDiaryOpen] = useState(false);
 
   // GDD: the mother's cough at night. The sicker she is, the louder.
   useEffect(() => {
@@ -76,7 +81,7 @@ export default function NightScreen({ day, flags, stats: dayStats, savings, moth
               </Text>
             );
           }
-          const s = sender(m.from);
+          const s = sender(m.from, day, flags);
           const choice = picked[m.id];
           return (
             <View key={m.id} style={styles.thread}>
@@ -102,6 +107,7 @@ export default function NightScreen({ day, flags, stats: dayStats, savings, moth
                       onPress={() => {
                         tapDecision();
                         setPicked((p) => ({ ...p, [m.id]: i }));
+                        if (r.answer) setTimeout(() => sfx('notify', 0.5), 500);
                       }}
                     >
                       <Text style={styles.replyOptionText}>{r.text}</Text>
@@ -113,13 +119,23 @@ export default function NightScreen({ day, flags, stats: dayStats, savings, moth
                   <Text style={styles.outgoingText}>{m.replies[choice].text}</Text>
                 </View>
               ) : null}
+              {m.replies && choice != null && m.replies[choice].answer ? (
+                <View style={styles.incoming}>
+                  <Avatar name={s.name} color={s.color} avatar={s.avatar} size={32} />
+                  <View style={styles.bubble}>
+                    <Text style={styles.text}>{m.replies[choice].answer}</Text>
+                  </View>
+                </View>
+              ) : null}
             </View>
           );
         })}
       </ScrollView>
       <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
+        <SecondaryButton label="DEFTER" onPress={() => setDiaryOpen(true)} />
         <PrimaryButton label="UYU" tone="navy" onPress={sleep} />
       </View>
+      <DiarySheet visible={diaryOpen} day={day} flags={flags} onClose={() => setDiaryOpen(false)} />
     </View>
   );
 }
@@ -146,5 +162,5 @@ const styles = StyleSheet.create({
   replyOptionText: { fontFamily: fonts.regular, fontSize: 14, color: colors.paper },
   outgoing: { alignSelf: 'flex-end', maxWidth: '85%', backgroundColor: colors.line, paddingHorizontal: 12, paddingVertical: 8 },
   outgoingText: { fontFamily: fonts.regular, fontSize: 14, color: colors.paper },
-  footer: { paddingHorizontal: 16 },
+  footer: { paddingHorizontal: 16, gap: 10 },
 });

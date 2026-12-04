@@ -1,0 +1,149 @@
+[
+  {
+    "day": 1,
+    "text": "İlk gün. Telefon \"Moderatör #0417\" diyor. Ela sokaktan bir kedi buldu, adını Pamuk koydu."
+  },
+  {
+    "day": 2,
+    "text": "Ela'nın sınıfına Kuzey'den Defne adında bir kız gelmiş. Kuzey'de yağmurun çok kötü olduğunu anlatıyormuş."
+  },
+  {
+    "day": 3,
+    "text": "Ela'nın İngilizce öğretmeni okula gelmedi, kimse nedenini söylemiyor. Akış'ta @gece_kusu diye biri şiirler paylaşıyor."
+  },
+  {
+    "day": 3,
+    "if_flag": "gece_d3_ok",
+    "text": "Şiiri silmedim. Gece bilinmeyen bir numara teşekkür etti. Kim bunlar?"
+  },
+  {
+    "day": 4,
+    "text": "Defne okulda ağlamış, ailesinden haber alamıyor. Radyo hep \"her şey yolunda\" diyor."
+  },
+  {
+    "day": 5,
+    "text": "\"Kuzey\", \"baraj\", \"sel\" kelimeleri yasaklandı. Gece su yükselmiş, kimse yardıma gelmemiş. Yasaklanan kelimeler, olanların kendisi."
+  },
+  {
+    "day": 6,
+    "text": "Rıza'nın denizi çamur rengi. Bakanlık su fotoğraflarına \"yalan haber\" dememi istiyor. Defne artık bizde kalıyor."
+  },
+  {
+    "day": 7,
+    "text": "Birileri resmî hesabı taklit ediyor. Kıyıya Kuzey'den okul tahtaları vuruyor."
+  },
+  {
+    "day": 8,
+    "text": "Annemin ilacına zam geldi. Artık insanları ihbar edersem para veriyorlar."
+  },
+  {
+    "day": 9,
+    "text": "Güvercin yasaklandı. Halis Bey'e göre \"Yankı\" adında bir grubun işaretiymiş."
+  },
+  {
+    "day": 9,
+    "if_flag": "yanki_revealed",
+    "text": "Gece mesaj atan numara Yankı'ymış. Gece Kuşu onların şairi. Şiirlerin satır başlarına mesaj saklıyorlar."
+  },
+  {
+    "day": 10,
+    "text": "Defne babasını aramak için Kuzey'e döndü. Yankı yarın kıyıdan gelecek bir fotoğrafı etiketlememi istemiyor."
+  },
+  {
+    "day": 11,
+    "if_flag": "yanki_task1_done",
+    "text": "Fotoğrafı bıraktım. Sisin içinde barajın kırık duvarı vardı. Baraj yıkılmış. Kuzey sular altında kalmış."
+  },
+  {
+    "day": 11,
+    "if_flag": "yanki_task1_failed",
+    "text": "Fotoğrafı etiketledim. Yankı \"korkmak suç değil\" dedi. Ben neden korkuyorum?"
+  },
+  {
+    "day": 12,
+    "text": "ÖZGE geldi: her gönderi için \"bunu yap\" diyen bir makine. Halis Bey ona güvenmemi istiyor."
+  },
+  {
+    "day": 13,
+    "text": "ÖZGE'ye ne kadar uyduğum not ediliyor. Ayten Öğretmen çocuklara \"neden?\" diye sormayı öğretmiş."
+  },
+  {
+    "day": 14,
+    "text": "Bakanlığı eleştirmek yasaklandı. Ela, Defne'den üç gündür haber alamıyor."
+  },
+  {
+    "day": 15,
+    "text": "Ayten Öğretmen'in hesabı kapatıldı. Biri ihbar etmiş."
+  },
+  {
+    "day": 16,
+    "text": "Meydanda yüzlerce mum yakıldı. Kimse konuşmadı. Polis dağıttı."
+  },
+  {
+    "day": 17,
+    "text": "Halis Bey yarın bana bir teklif yapacak. Oylama 21'inde."
+  },
+  {
+    "day": 18,
+    "text": "Teklif: Gece Kuşu'nu ihbar edersem terfi edeceğim, maaşım iki katına çıkacak. Kayıp insanların isimleri de yasaklandı."
+  },
+  {
+    "day": 19,
+    "text": "Bir işçi barajdaki çatlağı iki yıl önce rapor etmiş. Rapor kaybolmuş. Ela gece geç geliyor."
+  },
+  {
+    "day": 20,
+    "text": "Ela eve gelmedi. Telefonuna sadece bir güvercin gönderdi."
+  },
+  {
+    "day": 21,
+    "text": "Huzur Oylaması başladı. Sadece \"Evet\" diyen gönderiler kalabilir. Yankı'ya göre Ela onlarla."
+  },
+  {
+    "day": 22,
+    "text": "Sandıklarda \"Evet\" kâğıtları önceden konmuş. Halis Bey kardeşimi soruyor."
+  },
+  {
+    "day": 23,
+    "text": "ÖZGE artık yanlış öneriler veriyor ve çok emin görünüyor. Ona itiraz edersem gerekçe yazmam gerek."
+  },
+  {
+    "day": 24,
+    "text": "Bakanlık Kuzey'den \"yeni park\" fotoğrafı paylaştı. Fotoğrafta güneş var. Burada aylardır güneş yok."
+  },
+  {
+    "day": 25,
+    "text": "Zehra'nın annesi Kuzey'deki okulda ölmüş. Kimse ailesine haber vermemiş. Halis Bey'e göre yakında bana gerek kalmayacak."
+  },
+  {
+    "day": 26,
+    "text": "Yarın oylamanın son günü. Yankı, barajın gerçek fotoğrafını akışa düşürecek. Karar benim."
+  },
+  {
+    "day": 27,
+    "if_flag": "yanki_d27_approved",
+    "text": "Fotoğrafı onayladım. Bütün şehir gördü. Gece kapıda ayak sesleri vardı."
+  },
+  {
+    "day": 27,
+    "if_flag": "yanki_d27_deleted",
+    "text": "Fotoğrafı sildim. Kimse görmedi. Halis Bey terfimi onayladı."
+  },
+  {
+    "day": 27,
+    "if_flag": "yanki_d27_tagged",
+    "text": "Fotoğrafa \"yalan haber\" yazdım. Yine de birileri gördü."
+  },
+  {
+    "day": 28,
+    "text": "Yankı için \"terör örgütü\" diyorlar. Limanda feribot varmış."
+  },
+  {
+    "day": 29,
+    "text": "Yarından sonra ÖZGE Akış'ı tek başına yönetecek. Son vardiyam yarın."
+  },
+  {
+    "day": 30,
+    "text": "Son vardiya."
+  }
+]

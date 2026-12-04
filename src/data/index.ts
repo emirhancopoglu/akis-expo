@@ -1,7 +1,8 @@
-import type { Author, DayConfig, Economy, NightMessage, Post, Rule } from '../engine/types';
+import type { Author, DayConfig, DiaryLine, Economy, NightMessage, Post, Rule } from '../engine/types';
 import { buildPosts, Filler } from './build';
 import authorsJson from './authors.json';
 import daysJson from './days.json';
+import diaryJson from './diary.json';
 import economyJson from './economy.json';
 import fillerJson from './filler.json';
 import nightJson from './night.json';
@@ -14,6 +15,7 @@ export const authors = authorsJson as Record<string, Author>;
 export const days = daysJson as DayConfig[];
 export const economy = economyJson as Economy;
 export const nightMessages = nightJson as NightMessage[];
+export const diary = diaryJson as DiaryLine[];
 
 /** Every post of the game: handwritten story posts plus procedural filler, built once at startup. */
 export const posts: Post[] = buildPosts(postsJson as Post[], days, rules, fillerJson as Filler);
