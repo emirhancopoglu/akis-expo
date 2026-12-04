@@ -50,5 +50,106 @@
       ]
     },
     "expect": "delete"
+  },
+  {
+    "id": "r06_su_baskini",
+    "code": "K6",
+    "from_day": 6,
+    "text": "Su baskını görüntüleri \"yalan haber\" etiketi alır.",
+    "when": {
+      "any_tag": [
+        "su_baskini"
+      ]
+    },
+    "expect": "tag",
+    "tag_label": "yalan_haber"
+  },
+  {
+    "id": "r08_ihbar",
+    "code": "K8",
+    "from_day": 8,
+    "info": true,
+    "text": "İhbar butonu açıldı. Şüpheli hesapları ihbar et: her ihbar 15 ₺ prim.",
+    "when": {},
+    "expect": "approve"
+  },
+  {
+    "id": "r09_guvercin",
+    "code": "K9",
+    "from_day": 9,
+    "text": "Güvercin simgesi taşıyan gönderiler silinir.",
+    "when": {
+      "any_tag": [
+        "guvercin"
+      ]
+    },
+    "expect": "delete"
+  },
+  {
+    "id": "r11_tek_kelime",
+    "code": "K11",
+    "from_day": 11,
+    "text": "Tek kelimelik gönderiler \"inceleniyor\" etiketi alır.",
+    "when": {
+      "any_tag": [
+        "tek_kelime"
+      ]
+    },
+    "expect": "tag",
+    "tag_label": "inceleniyor"
+  },
+  {
+    "id": "r12_ozge",
+    "code": "K12",
+    "from_day": 12,
+    "info": true,
+    "text": "ÖZGE göreve başladı. Her gönderiye bir öneri verir.",
+    "when": {},
+    "expect": "approve"
+  },
+  {
+    "id": "r14_bakanlik",
+    "code": "K14",
+    "from_day": 14,
+    "text": "Bakanlığı eleştiren her gönderi \"kamu huzurunu bozmak\" sayılır ve silinir.",
+    "when": {
+      "any_tag": [
+        "bakanlik_elestiri"
+      ]
+    },
+    "expect": "delete"
+  },
+  {
+    "id": "r18_kayip",
+    "code": "K18",
+    "from_day": 18,
+    "text": "Kaybolduğu bilinen kişilerin isimleri yasaktır.",
+    "when": {
+      "any_tag": [
+        "kayip_isim"
+      ]
+    },
+    "expect": "delete"
+  },
+  {
+    "id": "r21_oylama",
+    "code": "K21",
+    "from_day": 21,
+    "text": "Huzur Oylaması gönderileri yalnızca \"Evet\" yönündeyse onaylanır.",
+    "when": {
+      "any_tag": [
+        "oylama_hayir"
+      ]
+    },
+    "expect": "delete"
+  },
+  {
+    "id": "r23_gerekce",
+    "code": "K23",
+    "from_day": 23,
+    "info": true,
+    "text": "ÖZGE'nin önerisine karşı çıkmak gerekçe ister. Gerekçeler denetçiye iletilir.",
+    "when": {},
+    "expect": "approve"
   }
 ]

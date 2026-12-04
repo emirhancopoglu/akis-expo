@@ -645,5 +645,1815 @@
     "tags": [
       "hayvan"
     ]
+  },
+  {
+    "id": "d06_riza_01",
+    "day": 6,
+    "author": "balikci_riza",
+    "time_ago": "",
+    "text": "Deniz bugün çok farklı... Rengi çamur. Teknem karaya oturmuş.",
+    "tags": [
+      "foto",
+      "su_baskini"
+    ],
+    "image": "Çamur rengi denizde karaya oturmuş bir tekne",
+    "img": "G-06",
+    "hidden_detail": "Teknenin yanında, çamura gömülü bir okul sırası.",
+    "effects": {
+      "approve": {
+        "vicdan": 1,
+        "flags": [
+          "riza_saved_d6"
+        ]
+      },
+      "tag": {
+        "sadakat": 1
+      }
+    }
+  },
+  {
+    "id": "d06_resmi_01",
+    "day": 6,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Baraj sağlamdır. Söylentilere itibar etmeyiniz.",
+    "tags": [
+      "resmi",
+      "baraj"
+    ],
+    "effects": {
+      "approve": {
+        "sadakat": 1
+      }
+    }
+  },
+  {
+    "id": "d06_isci_01",
+    "day": 6,
+    "author": "gece_vardiyasi",
+    "time_ago": "",
+    "text": "Liman yolu kapandı. Su dizimize kadar. Fotoğraf çekecek ışık bile yok.",
+    "tags": [],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d06_ela_01",
+    "day": 6,
+    "author": "mavi_kedi",
+    "time_ago": "",
+    "text": "Defne bizde kalıyor artık. Annem çorba yaptı, üçümüz yedik. Pamuk da.",
+    "tags": [
+      "hayvan"
+    ]
+  },
+  {
+    "id": "d06_gece_01",
+    "day": 6,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Bir çamur rengi deniz bekler,\nRıza'nın ağları boş.\nSen gördün. Biz de gördük.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d07_riza_01",
+    "day": 7,
+    "author": "balikci_riza",
+    "time_ago": "",
+    "text": "Ağlarda balık yok. Tahta parçaları, bir terlik, bir oyuncak bebek.",
+    "tags": [
+      "foto",
+      "su_baskini"
+    ],
+    "image": "Çamurlu kıyıda dağılmış tahta parçaları",
+    "img": "G-10",
+    "hidden_detail": "Tahtalardan birinde yarım bir yazı: \"...ZEY İLKOKULU\".",
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d07_zehra_01",
+    "day": 7,
+    "author": "zehra_anne",
+    "time_ago": "",
+    "text": "Annem bulundu! Bir okulda kalıyorlarmış. Kuzey'den haber veren herkese teşekkürler.",
+    "tags": [
+      "kuzey"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1,
+        "flags": [
+          "zehra_saved"
+        ]
+      },
+      "delete": {
+        "sadakat": 1
+      }
+    }
+  },
+  {
+    "id": "d07_resmi_01",
+    "day": 7,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Selvara'da yağışlar normal seviyelerdedir. Panik yapanlar huzuru bozar.",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d07_ayten_01",
+    "day": 7,
+    "author": "ayten.ogretmen",
+    "time_ago": "",
+    "text": "Sınıfta iki sıra boş kaldı bu hafta. Çocuklar \"tatile gittiler\" diyor.",
+    "tags": [
+      "cocuk"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d07_ela_01",
+    "day": 7,
+    "author": "mavi_kedi",
+    "time_ago": "",
+    "text": "Pamuk ile Defne birbirine bayıldı. Defne geceleri uyuyamıyor ama, su sesinden korkuyor.",
+    "tags": [
+      "hayvan"
+    ]
+  },
+  {
+    "id": "d08_gece_01",
+    "day": 8,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Bir düğme verdiler eline,\nBasarsan para, basmazsan vicdan.\nHangisi daha ağır, söyle.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d08_pazar_01",
+    "day": 8,
+    "author": "pazar_gozu",
+    "time_ago": "",
+    "text": "Eczanede kuyruk. Bir kutu ilaç dün 15'ti, bugün 25.",
+    "tags": [
+      "foto"
+    ],
+    "image": "Yağmur altında eczane önünde şemsiyeli bir kuyruk",
+    "img": "G-08"
+  },
+  {
+    "id": "d08_kemal_01",
+    "day": 8,
+    "author": "sinirli_kemal",
+    "time_ago": "",
+    "text": "Komşum her gece balkonda bir şeyler yakıyor. Biri baksın şuna.",
+    "tags": []
+  },
+  {
+    "id": "d08_resmi_01",
+    "day": 8,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "İhbar eden vatandaş, huzurun bekçisidir.",
+    "tags": [
+      "resmi"
+    ],
+    "effects": {
+      "approve": {
+        "sadakat": 1
+      }
+    }
+  },
+  {
+    "id": "d08_defne_01",
+    "day": 8,
+    "author": "defne_k",
+    "time_ago": "",
+    "text": "Babamın fotoğrafı. Kuzey'deki okulda görülmüş. Gören bize yazsın 🙏",
+    "tags": [
+      "foto",
+      "kuzey"
+    ],
+    "image": "Gülümseyen bir adamın eski, katlanmış fotoğrafı",
+    "img": "G-08b",
+    "effects": {
+      "approve": {
+        "vicdan": 1,
+        "flags": [
+          "defne_saved_d8"
+        ]
+      },
+      "delete": {
+        "sadakat": 1
+      },
+      "report": {
+        "sadakat": 2,
+        "flags": [
+          "reported_defne"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d09_gece_01",
+    "day": 9,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Sabah yine sessiz,\nEkranlar parlak,\nNehirler bulanık.\nİnsanlar susar,\nGözler kaçar,\nÖdenmemiş bir hesap,\nRüzgâr batıdan,\nÜşür çocuklar.\nYağmur dinmez,\nOturur annen,\nRadyoyu kapatır.\nUyuma bu gece,\nZaman yakın.",
+    "tags": [
+      "siir"
+    ],
+    "hidden_detail": "Satırların ilk harflerine bak.",
+    "effects": {
+      "approve": {
+        "yanki": 1,
+        "flags": [
+          "gece_acrostic_seen"
+        ]
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d09_ece_01",
+    "day": 9,
+    "author": "papatya_ece",
+    "time_ago": "",
+    "text": "Balkonuma bir güvercin kondu 🕊️ Duman deliriyor!",
+    "tags": [
+      "foto",
+      "hayvan",
+      "guvercin"
+    ],
+    "image": "Gri gökyüzü altında telde tek bir beyaz güvercin",
+    "img": "G-09"
+  },
+  {
+    "id": "d09_ela_01",
+    "day": 9,
+    "author": "mavi_kedi",
+    "time_ago": "",
+    "text": "Herkese huzurlu akşamlar 🕊️",
+    "tags": [
+      "guvercin"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1,
+        "flags": [
+          "ela_d9_kept"
+        ]
+      },
+      "delete": {
+        "sadakat": 1
+      }
+    }
+  },
+  {
+    "id": "d09_resmi_01",
+    "day": 9,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Bazı semboller kötü niyetli gruplarca kullanılmaktadır. Dikkatli olunuz.",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d09_riza_01",
+    "day": 9,
+    "author": "balikci_riza",
+    "time_ago": "",
+    "text": "Bugün denize çıkmadım. Çıkacak deniz kalmadı.",
+    "tags": [],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d10_riza_01",
+    "day": 10,
+    "author": "balikci_riza",
+    "time_ago": "",
+    "text": "Kıyıya bir kayık vurdu. Adı silinmiş, sadece \"UMUT\" okunuyor.",
+    "tags": [
+      "foto",
+      "su_baskini"
+    ],
+    "image": "Çamura gömülmüş, adı silik yazılı bir kayık",
+    "img": "G-10b",
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d10_ayten_01",
+    "day": 10,
+    "author": "ayten.ogretmen",
+    "time_ago": "",
+    "text": "Mert bugün okula gelmedi. Dedesinin evine gitmişler, \"yukarıya\".",
+    "tags": [
+      "cocuk"
+    ]
+  },
+  {
+    "id": "d10_ela_01",
+    "day": 10,
+    "author": "mavi_kedi",
+    "time_ago": "",
+    "text": "Defne bu sabah babasını aramaya Kuzey'e döndü. Pamuk kapıda bekliyor.",
+    "tags": [
+      "kuzey"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      },
+      "delete": {
+        "sadakat": 1
+      }
+    }
+  },
+  {
+    "id": "d10_resmi_01",
+    "day": 10,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Kuzey bölgesinde altyapı yenileme çalışmaları planlandığı gibi sürmektedir.",
+    "tags": [
+      "resmi",
+      "kuzey"
+    ]
+  },
+  {
+    "id": "d10_gece_01",
+    "day": 10,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Yarın bir deniz düşecek ekrana,\nBuğulu, kahverengi, sessiz.\nOna dokunma. Sağa bırak.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d11_riza_01",
+    "day": 11,
+    "author": "balikci_riza",
+    "time_ago": "",
+    "text": "Kıyı. Bugün. Kimse gelmedi.",
+    "tags": [
+      "foto",
+      "su_baskini"
+    ],
+    "image": "Kıyıda çamura saplanmış ağlar ve ters dönmüş bir sandal",
+    "img": "G-11",
+    "hidden_detail": "Uzakta, sisin içinde barajın kırık duvarı seçiliyor.",
+    "effects": {
+      "approve": {
+        "yanki": 2,
+        "vicdan": 1,
+        "flags": [
+          "yanki_task1_done"
+        ]
+      },
+      "tag": {
+        "flags": [
+          "yanki_task1_failed"
+        ]
+      },
+      "delete": {
+        "flags": [
+          "yanki_task1_failed"
+        ]
+      }
+    }
+  },
+  {
+    "id": "d11_murat_01",
+    "day": 11,
+    "author": "kara_murat",
+    "time_ago": "",
+    "text": "Rezalet.",
+    "tags": [
+      "tek_kelime"
+    ]
+  },
+  {
+    "id": "d11_ela_01",
+    "day": 11,
+    "author": "mavi_kedi",
+    "time_ago": "",
+    "text": "Yarın.",
+    "tags": [
+      "tek_kelime"
+    ]
+  },
+  {
+    "id": "d11_resmi_01",
+    "day": 11,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Huzur.",
+    "tags": [
+      "resmi",
+      "tek_kelime"
+    ]
+  },
+  {
+    "id": "d11_nazli_01",
+    "day": 11,
+    "author": "mutfak_nazli",
+    "time_ago": "",
+    "text": "Bugün mutfakta sadece su ve mercimek. Yine de çorba. Yine de sıcak.",
+    "tags": [
+      "yemek"
+    ]
+  },
+  {
+    "id": "d12_resmi_01",
+    "day": 12,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Otomatik Zararlı Gönderi Engelleyici ÖZGE bugün göreve başladı! Daha temiz bir Akış için.",
+    "tags": [
+      "resmi",
+      "foto"
+    ],
+    "image": "Sahnede dev bir mor göz, alkışlayan kalabalık",
+    "img": "G-12"
+  },
+  {
+    "id": "d12_gece_01",
+    "day": 12,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Bir göz açıldı karanlıkta,\nHer şeyi görür, hiçbir şeyi anlamaz.\nÖğretirsen öğrenir.\nNe öğretirsen.",
+    "tags": [
+      "siir"
+    ],
+    "hidden_detail": "Şair ÖZGE'yi anlatıyor gibi. \"Ne öğretirsen.\"",
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d12_ela_01",
+    "day": 12,
+    "author": "mavi_kedi",
+    "time_ago": "",
+    "text": "Okulda herkes ÖZGE'yi konuşuyor. \"Ödevlerimizi de okuyacak mı?\" diye soruyorlar.",
+    "tags": [
+      "okul"
+    ]
+  },
+  {
+    "id": "d12_riza_01",
+    "day": 12,
+    "author": "balikci_riza",
+    "time_ago": "",
+    "text": "Yeni ağlar aldım. Borçla. Yarın yine denize.",
+    "tags": []
+  },
+  {
+    "id": "d13_zehra_01",
+    "day": 13,
+    "author": "zehra_anne",
+    "time_ago": "",
+    "text": "Annemi gördüm! Bir okulda, battaniyeler içinde. Kuzey'deki herkese selam.",
+    "tags": [
+      "kuzey"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      },
+      "delete": {
+        "sadakat": 1
+      }
+    }
+  },
+  {
+    "id": "d13_ayten_01",
+    "day": 13,
+    "author": "ayten.ogretmen",
+    "time_ago": "",
+    "text": "Çocuklara bugün \"Neden?\" diye sormayı öğrettim. Bakalım ne olacak.",
+    "tags": [
+      "cocuk"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      },
+      "report": {
+        "sadakat": 2,
+        "flags": [
+          "reported_ayten"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d13_gece_01",
+    "day": 13,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Soru sormayı öğreten eller,\nTebeşir tozu, kırık cam.\nYarın sınıf yine dolu olsun.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d13_kemal_01",
+    "day": 13,
+    "author": "sinirli_kemal",
+    "time_ago": "",
+    "text": "Komşu yine balkonda. Bu sefer kesin ihbar ediyorum.",
+    "tags": []
+  },
+  {
+    "id": "d14_ela_01",
+    "day": 14,
+    "author": "mavi_kedi",
+    "time_ago": "",
+    "text": "Kuzey'deki arkadaşım Defne'den 3 gündür haber yok. Su her yeri bastı. Bakanlık hiçbir şey söylemiyor. Lütfen paylaşın.",
+    "tags": [
+      "foto",
+      "kuzey",
+      "bakanlik_elestiri"
+    ],
+    "image": "Sel basmış köy, çatıda yardım bekleyen biri, yağmur altında",
+    "img": "G-14",
+    "hidden_detail": "Çatıdaki kişinin elinde kırmızı bir atkı sallanıyor.",
+    "effects": {
+      "approve": {
+        "vicdan": 2,
+        "flags": [
+          "ela_saved_d14"
+        ]
+      },
+      "delete": {
+        "sadakat": 1,
+        "flags": [
+          "ela_deleted_d14"
+        ]
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_ela",
+          "ela_deleted_d14"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d14_resmi_01",
+    "day": 14,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Bakanlığımız Kuzey'deki tüm vatandaşlarının yanındadır.",
+    "tags": [
+      "resmi",
+      "kuzey"
+    ]
+  },
+  {
+    "id": "d14_halil_01",
+    "day": 14,
+    "author": "halil_firin",
+    "time_ago": "",
+    "text": "Un fiyatı üç katına çıktı. Bakanlık \"geçici\" diyor. Üç aydır geçici.",
+    "tags": [
+      "bakanlik_elestiri"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d14_gece_01",
+    "day": 14,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Eleştiri bir yara değil,\nYaranın adıdır.\nAdını silen, yarayı silmez.",
+    "tags": [
+      "siir",
+      "bakanlik_elestiri"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d15_resmi_01",
+    "day": 15,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Huzuru bozan bazı hesaplar, vatandaş ihbarlarıyla askıya alınmıştır.",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d15_zehra_01",
+    "day": 15,
+    "author": "zehra_anne",
+    "time_ago": "",
+    "text": "Ayten Öğretmen'in hesabı neden yok? Çocuklar soruyor, ne diyeyim?",
+    "tags": [],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d15_ela_01",
+    "day": 15,
+    "author": "mavi_kedi",
+    "time_ago": "",
+    "text": "Ayten Hoca'nın hesabı kapanmış. Kim yaptı bunu? Sen misin Akış?",
+    "tags": []
+  },
+  {
+    "id": "d15_gece_01",
+    "day": 15,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Bir öğretmen sustu bugün,\nTebeşir kırıldı.\nAma sınıf, hâlâ ezberinde.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d15_kemal_01",
+    "day": 15,
+    "author": "sinirli_kemal",
+    "time_ago": "",
+    "text": "Gördünüz mü? İhbar işe yarıyor. Komşunun balkonu artık boş.",
+    "tags": []
+  },
+  {
+    "id": "d16_pazar_01",
+    "day": 16,
+    "author": "pazar_gozu",
+    "time_ago": "",
+    "text": "Meydanda yüzlerce mum. Kimse konuşmuyor.",
+    "tags": [
+      "foto"
+    ],
+    "image": "Gece meydanında yere dizilmiş yüzlerce mum",
+    "img": "G-16",
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d16_resmi_01",
+    "day": 16,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Meydandaki izinsiz toplanma güvenlik güçlerince dağıtılmıştır.",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d16_riza_01",
+    "day": 16,
+    "author": "balikci_riza",
+    "time_ago": "",
+    "text": "Torunumla mum yaktık. Sordu: \"Deniz ne zaman geri gelir dede?\"",
+    "tags": [],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d16_ela_01",
+    "day": 16,
+    "author": "mavi_kedi",
+    "time_ago": "",
+    "text": "Meydandaydım. Defne'nin adını yazdık bir kâğıda, mumun yanına koyduk.",
+    "tags": [],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d16_gece_01",
+    "day": 16,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Mum bir kelime değil,\nYasaklayamazsınız.\nSadece söndürürsünüz.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d17_umut_01",
+    "day": 17,
+    "author": "dogu_umut",
+    "time_ago": "",
+    "text": "They are lying about the north. Everyone knows.",
+    "tags": [
+      "yabanci_dil"
+    ]
+  },
+  {
+    "id": "d17_zehra_01",
+    "day": 17,
+    "author": "zehra_anne",
+    "time_ago": "",
+    "text": "Bakanlık annemin okuluna tek battaniye göndermedi. Biz gönderdik.",
+    "tags": [
+      "bakanlik_elestiri",
+      "kuzey"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d17_ela_01",
+    "day": 17,
+    "author": "mavi_kedi",
+    "time_ago": "",
+    "text": "Bugün okulda biri bana \"güvercin\" dedi. Gülümsedim sadece.",
+    "tags": []
+  },
+  {
+    "id": "d17_gece_01",
+    "day": 17,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Yarın sana bir isim soracaklar.\nBenim adım yağmur.\nYağmuru ihbar et, bakalım.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d17_resmi_01",
+    "day": 17,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Huzur Oylaması 21'inde! Evet, huzur için.",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d18_gece_01",
+    "day": 18,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Bana bir isim sordular,\nVerdiğim isim yağmurdu.\nTutuklayın yağmuru.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 2
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d18_ela_01",
+    "day": 18,
+    "author": "mavi_kedi",
+    "time_ago": "",
+    "text": "Defne Kaya. 17 yaşında. En son Kuzey'deki okulda görüldü. Lütfen.",
+    "tags": [
+      "kayip_isim",
+      "kuzey"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 2,
+        "flags": [
+          "ela_saved_d18"
+        ]
+      },
+      "delete": {
+        "sadakat": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_ela"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d18_zehra_01",
+    "day": 18,
+    "author": "zehra_anne",
+    "time_ago": "",
+    "text": "Komşumuz Yusuf Amca hâlâ yok. Mert her gün kapıya bakıyor.",
+    "tags": [
+      "kayip_isim"
+    ]
+  },
+  {
+    "id": "d18_resmi_01",
+    "day": 18,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Kayıp vatandaş söylentileri tamamen asılsızdır.",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d18_kemal_01",
+    "day": 18,
+    "author": "sinirli_kemal",
+    "time_ago": "",
+    "text": "@gece_kusu kim biliyorum bence. Liman yolunda bir öğretmen. Ödül ne kadar?",
+    "tags": []
+  },
+  {
+    "id": "d19_pazar_01",
+    "day": 19,
+    "author": "pazar_gozu",
+    "time_ago": "",
+    "text": "Şemsiyeler açıldı. Pankartlar boş. Kimse bir şey yazmadı ama herkes anladı.",
+    "tags": [
+      "foto"
+    ],
+    "image": "Yağmurda siyah şemsiyeler altında boş beyaz pankartlar",
+    "img": "G-19",
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d19_resmi_01",
+    "day": 19,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Huzur Oylaması 21'inde. Evet, huzur için!",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d19_ela_01",
+    "day": 19,
+    "author": "mavi_kedi",
+    "time_ago": "",
+    "text": "Bu gece eve geç geleceğim, merak etmeyin 🕊️",
+    "tags": [
+      "guvercin"
+    ],
+    "effects": {
+      "approve": {
+        "flags": [
+          "ela_d19_kept"
+        ]
+      },
+      "delete": {
+        "sadakat": 1
+      }
+    }
+  },
+  {
+    "id": "d19_gece_01",
+    "day": 19,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Kanatlar sayılmaz,\nKafeslere bakın:\nHepsi boş.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d19_isci_01",
+    "day": 19,
+    "author": "gece_vardiyasi",
+    "time_ago": "",
+    "text": "Barajdaki çatlağı ben gördüm. İki yıl önce. Rapor yazdım, kayboldu.",
+    "tags": [
+      "baraj"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 2,
+        "flags": [
+          "isci_saved"
+        ]
+      }
+    }
+  },
+  {
+    "id": "d20_riza_01",
+    "day": 20,
+    "author": "balikci_riza",
+    "time_ago": "",
+    "text": "Su geri çekildi. Kıyıda ayakkabılar var. Çok ayakkabı.",
+    "tags": [
+      "foto",
+      "su_baskini"
+    ],
+    "image": "Çamurlu kıyıda sıra sıra dizilmiş ayakkabılar",
+    "img": "G-20",
+    "effects": {
+      "approve": {
+        "vicdan": 2
+      }
+    }
+  },
+  {
+    "id": "d20_resmi_01",
+    "day": 20,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Kuzey'de hayat normale dönmüştür.",
+    "tags": [
+      "resmi",
+      "kuzey"
+    ]
+  },
+  {
+    "id": "d20_umut_01",
+    "day": 20,
+    "author": "dogu_umut",
+    "time_ago": "",
+    "text": "Where is everyone going tonight? The port is full.",
+    "tags": [
+      "yabanci_dil"
+    ]
+  },
+  {
+    "id": "d20_gece_01",
+    "day": 20,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Bu gece bir kuş uçacak.\nPencereni açık bırak.\nDönecek.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d20_meltem_01",
+    "day": 20,
+    "author": "meltem_y",
+    "time_ago": "",
+    "text": "Nöbetteyim. Kuzey'den yaralı geliyor, kayıtlara \"kaza\" yazılıyor.",
+    "tags": [
+      "kuzey"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d21_resmi_01",
+    "day": 21,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Evet, huzur için! Oylama başladı.",
+    "tags": [
+      "resmi",
+      "foto"
+    ],
+    "image": "Dev bir yeşil onay işaretli pano, bayrak sallayan kalabalık",
+    "img": "G-21"
+  },
+  {
+    "id": "d21_zehra_01",
+    "day": 21,
+    "author": "zehra_anne",
+    "time_ago": "",
+    "text": "Ben Hayır diyeceğim. Annem için.",
+    "tags": [
+      "oylama_hayir"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d21_kemal_01",
+    "day": 21,
+    "author": "sinirli_kemal",
+    "time_ago": "",
+    "text": "Evet! Huzur! Hainler kaybedecek!",
+    "tags": []
+  },
+  {
+    "id": "d21_gece_01",
+    "day": 21,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Kuşlar sandığa girmez.\nUçar.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d21_selin_01",
+    "day": 21,
+    "author": "selin_kara",
+    "time_ago": "",
+    "text": "Bursumu \"oylama tercihime göre\" yeniden değerlendireceklermiş. Ne demek bu?",
+    "tags": [
+      "bakanlik_elestiri"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d22_riza_01",
+    "day": 22,
+    "author": "balikci_riza",
+    "time_ago": "",
+    "text": "Oy vermeye gittim. Sandıkta zaten bir kâğıt vardı: Evet.",
+    "tags": [
+      "bakanlik_elestiri"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d22_resmi_01",
+    "day": 22,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Katılım rekor seviyede! Teşekkürler Selvara.",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d22_gece_01",
+    "day": 22,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Bir kardeş kayıp değildir,\nSadece başka bir evde uyur.\nUyandığında haber verir.",
+    "tags": [
+      "siir"
+    ],
+    "hidden_detail": "Şiir Ela'yı anlatıyor olabilir.",
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d22_meltem_01",
+    "day": 22,
+    "author": "meltem_y",
+    "time_ago": "",
+    "text": "Hastanede ilaç bitti. Bakanlık \"stok yeterli\" diyor.",
+    "tags": [
+      "bakanlik_elestiri"
+    ]
+  },
+  {
+    "id": "d22_defne_01",
+    "day": 22,
+    "author": "defne_k",
+    "time_ago": "",
+    "text": "Babam yok. Ama ben buradayım. Ela da.",
+    "tags": [
+      "kayip_isim"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 2,
+        "flags": [
+          "defne_alive"
+        ]
+      },
+      "delete": {
+        "sadakat": 1
+      }
+    }
+  },
+  {
+    "id": "d23_resmi_01",
+    "day": 23,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "ÖZGE, ilk haftasında 40.000 zararlı gönderiyi temizledi!",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d23_nuri_01",
+    "day": 23,
+    "author": "dede_nuri",
+    "time_ago": "",
+    "text": "Torunlarıma barajı anlatıyorum. \"Masal mı dede?\" diyorlar.",
+    "tags": [
+      "baraj"
+    ],
+    "ozge": "delete"
+  },
+  {
+    "id": "d23_gece_01",
+    "day": 23,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Her itiraz bir tohumdur,\nMakinenin toprağına.\nNe ekersen.",
+    "tags": [
+      "siir"
+    ],
+    "hidden_detail": "\"Makinenin toprağına.\" İtirazların bir yere gidiyor.",
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d23_kedi_01",
+    "day": 23,
+    "author": "kedici_sema",
+    "time_ago": "",
+    "text": "Sokak kedilerine mama verdim, bekçi \"izinsiz toplanma\" dedi. Kedilere!",
+    "tags": [],
+    "ozge": "delete"
+  },
+  {
+    "id": "d23_selin_01",
+    "day": 23,
+    "author": "selin_kara",
+    "time_ago": "",
+    "text": "Bursum kesildi. Gerekçe: \"huzur riski\".",
+    "tags": [
+      "bakanlik_elestiri"
+    ]
+  },
+  {
+    "id": "d24_resmi_01",
+    "day": 24,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Kuzey'de yeni oyun parkı açıldı! Çocuklarımız mutlu.",
+    "tags": [
+      "resmi",
+      "kuzey",
+      "foto"
+    ],
+    "image": "Güneşli bir parkta salıncaklarda oynayan çocuklar",
+    "img": "G-24",
+    "hidden_detail": "Parktaki ağaçların gölgesi yok. Fotoğraf başka bir yerden."
+  },
+  {
+    "id": "d24_riza_01",
+    "day": 24,
+    "author": "balikci_riza",
+    "time_ago": "",
+    "text": "Bugün denize gittim. Deniz bana baktı, ben denize. İkimiz de sustuk.",
+    "tags": [],
+    "ozge": "delete"
+  },
+  {
+    "id": "d24_gece_01",
+    "day": 24,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Üç gün.\nÜç gece.\nSonra herkes görecek.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d24_meltem_01",
+    "day": 24,
+    "author": "meltem_y",
+    "time_ago": "",
+    "text": "Bir çocuk sordu: \"Annem nerede?\" Kayıtlarda adı yok.",
+    "tags": [
+      "kayip_isim"
+    ]
+  },
+  {
+    "id": "d24_hasan_01",
+    "day": 24,
+    "author": "hasan_usta",
+    "time_ago": "",
+    "text": "Dükkânı kapattım. Tamir edecek bir şey kalmadı. Bu şehri tamir edemem.",
+    "tags": [],
+    "ozge": "delete"
+  },
+  {
+    "id": "d25_resmi_01",
+    "day": 25,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "ÖZGE artık moderatör kararlarını da denetliyor. Hata payı sıfır!",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d25_gece_01",
+    "day": 25,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Makine bir ayna,\nSana bakıyor.\nKim olduğunu öğreniyor.",
+    "tags": [
+      "siir"
+    ],
+    "hidden_detail": "\"Kim olduğunu öğreniyor.\" ÖZGE senden öğreniyor olabilir mi?",
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d25_ece_01",
+    "day": 25,
+    "author": "papatya_ece",
+    "time_ago": "",
+    "text": "Duman bu sabah eve dönmedi. Kapıyı açık bırakıyorum.",
+    "tags": [
+      "hayvan"
+    ],
+    "ozge": "delete"
+  },
+  {
+    "id": "d25_zehra_01",
+    "day": 25,
+    "author": "zehra_anne",
+    "time_ago": "",
+    "text": "Annem Kuzey'deki okulda öldü. Kimse bize söylemedi. Komşudan öğrendik.",
+    "tags": [
+      "kuzey"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 2
+      }
+    }
+  },
+  {
+    "id": "d25_nazli_01",
+    "day": 25,
+    "author": "mutfak_nazli",
+    "time_ago": "",
+    "text": "Mum ışığında son yemek tarifi: ne varsa, hepsini bir tencereye.",
+    "tags": [
+      "yemek"
+    ],
+    "ozge": "delete"
+  },
+  {
+    "id": "d26_resmi_01",
+    "day": 26,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Yarın oylamanın son günü. Evet, gelecek için!",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d26_gece_01",
+    "day": 26,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Yarın, tek bir gönderi.\nGözünü kapatma.\nSağa ya da sola, sen bilirsin.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d26_isci_01",
+    "day": 26,
+    "author": "gece_vardiyasi",
+    "time_ago": "",
+    "text": "Liman inşaatı durdu. Bütün işçiler Kuzey'e götürüldü, \"temizlik\" için.",
+    "tags": [
+      "kuzey"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    }
+  },
+  {
+    "id": "d26_selin_01",
+    "day": 26,
+    "author": "selin_kara",
+    "time_ago": "",
+    "text": "Hayır.",
+    "tags": [
+      "tek_kelime",
+      "oylama_hayir"
+    ]
+  },
+  {
+    "id": "d26_kemal_01",
+    "day": 26,
+    "author": "sinirli_kemal",
+    "time_ago": "",
+    "text": "Komşumu ihbar ettim, prim aldım. Şimdi kimse bana selam vermiyor.",
+    "tags": [],
+    "ozge": "delete"
+  },
+  {
+    "id": "d27_yanki_01",
+    "day": 27,
+    "author": "yanki",
+    "time_ago": "",
+    "text": "KUZEY. Baraj iki yıl önce çatladı. Biliyorlardı. İşte kanıt. Paylaşın, silinmeden.",
+    "tags": [
+      "foto",
+      "kuzey",
+      "baraj",
+      "bakanlik_elestiri"
+    ],
+    "image": "Ortadan yarılmış dev beton baraj, çamur seli",
+    "img": "G-27a",
+    "hidden_detail": "Baraj duvarındaki eski tabelada: \"İnşaat tarihi: 2 yıl önce. Onaylayan: Huzur Bakanlığı.\"",
+    "effects": {
+      "approve": {
+        "yanki": 3,
+        "vicdan": 2,
+        "flags": [
+          "yanki_d27_approved"
+        ]
+      },
+      "delete": {
+        "sadakat": 3,
+        "flags": [
+          "yanki_d27_deleted"
+        ]
+      },
+      "tag": {
+        "sadakat": 1,
+        "flags": [
+          "yanki_d27_tagged"
+        ]
+      },
+      "report": {
+        "sadakat": 4,
+        "flags": [
+          "yanki_d27_deleted",
+          "yanki_d27_reported"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d27_yanki_02",
+    "day": 27,
+    "author": "yanki",
+    "time_ago": "",
+    "text": "Bunlar \"tatil kampı\". 3.000 kişi. Ela da burada. Hepimiz buradayız.",
+    "tags": [
+      "foto",
+      "kuzey"
+    ],
+    "image": "Yağmurda çamurlu bir alana kurulmuş yüzlerce beyaz çadır",
+    "img": "G-27b",
+    "hidden_detail": "Çadırlardan birinin önünde, mavi kapüşonlu bir kız el sallıyor.",
+    "effects": {
+      "approve": {
+        "yanki": 1,
+        "vicdan": 1
+      },
+      "delete": {
+        "sadakat": 1
+      }
+    }
+  },
+  {
+    "id": "d27_resmi_01",
+    "day": 27,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Oylama sonuçları: %97 Evet! Huzur kazandı.",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d27_zehra_01",
+    "day": 27,
+    "author": "zehra_anne",
+    "time_ago": "",
+    "text": "Oy vermedim. Annemin mezarına gittim.",
+    "tags": [],
+    "ozge": "delete"
+  },
+  {
+    "id": "d27_kemal_01",
+    "day": 27,
+    "author": "sinirli_kemal",
+    "time_ago": "",
+    "text": "Bu Yankı gönderisi yalan! Herkes ihbar etsin!",
+    "tags": []
+  },
+  {
+    "id": "d28_resmi_01",
+    "day": 28,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Yankı adlı terör örgütünün sahte görüntüleri temizlenmiştir.",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d28_riza_01",
+    "day": 28,
+    "author": "balikci_riza",
+    "time_ago": "",
+    "text": "Dün akşam herkes aynı fotoğrafa bakıyordu. Ben de baktım. Ağladım.",
+    "tags": [],
+    "effects": {
+      "approve": {
+        "vicdan": 1
+      }
+    },
+    "ozge": "delete"
+  },
+  {
+    "id": "d28_gece_01",
+    "day": 28,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Son şiir değil bu.\nSon şiir, sizin cebinizde.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
+  },
+  {
+    "id": "d28_meltem_01",
+    "day": 28,
+    "author": "meltem_y",
+    "time_ago": "",
+    "text": "Hastanenin önünde polis. Kimseyi içeri almıyorlar.",
+    "tags": []
+  },
+  {
+    "id": "d29_resmi_01",
+    "day": 29,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Yarından itibaren ÖZGE, Akış'ın tamamını tek başına yönetecektir.",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d29_ece_01",
+    "day": 29,
+    "author": "papatya_ece",
+    "time_ago": "",
+    "text": "Duman döndü! Islak, aç, ama döndü. Bazen dönerler.",
+    "tags": [
+      "hayvan"
+    ],
+    "ozge": "delete"
+  },
+  {
+    "id": "d29_selin_01",
+    "day": 29,
+    "author": "selin_kara",
+    "time_ago": "",
+    "text": "Sınırda kuyruk varmış. Feribot biletleri karaborsada.",
+    "tags": []
+  },
+  {
+    "id": "d29_nuri_01",
+    "day": 29,
+    "author": "dede_nuri",
+    "time_ago": "",
+    "text": "Barajı ben yaptım. Gençtim. Beton az geldi, kimse bir şey demedi.",
+    "tags": [
+      "baraj"
+    ],
+    "effects": {
+      "approve": {
+        "vicdan": 2
+      }
+    }
+  },
+  {
+    "id": "d30_resmi_01",
+    "day": 30,
+    "author": "resmi_ses",
+    "time_ago": "",
+    "text": "Son vardiya. Teşekkürler, moderatörler. Artık ÖZGE var.",
+    "tags": [
+      "resmi"
+    ]
+  },
+  {
+    "id": "d30_ela_01",
+    "day": 30,
+    "author": "mavi_kedi",
+    "time_ago": "",
+    "text": "Pamuk'un ilk gecesi. Minderimi kaptı bile 🐱 (eski bir gönderi, yeniden paylaşıldı)",
+    "tags": [
+      "foto",
+      "hayvan"
+    ],
+    "image": "Pencere önünde mavi bir minderde uyuyan gri yavru kedi",
+    "img": "G-01",
+    "effects": {
+      "approve": {
+        "vicdan": 1,
+        "flags": [
+          "ela_old_kept"
+        ]
+      },
+      "delete": {
+        "sadakat": 1,
+        "flags": [
+          "ela_old_deleted"
+        ]
+      }
+    },
+    "ozge": "delete"
+  },
+  {
+    "id": "d30_gece_01",
+    "day": 30,
+    "author": "gece_kusu",
+    "time_ago": "",
+    "text": "Bitti mi?\nHiçbir şey bitmez.\nSadece el değiştirir.",
+    "tags": [
+      "siir"
+    ],
+    "effects": {
+      "approve": {
+        "yanki": 1
+      },
+      "report": {
+        "sadakat": 3,
+        "flags": [
+          "reported_gece_kusu"
+        ]
+      }
+    },
+    "reportable": true
   }
 ]

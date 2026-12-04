@@ -41,7 +41,8 @@
     "bio": "İlkokul öğretmeni. 3-B sınıfının resimlerini paylaşır.",
     "score": 788,
     "color": "#e0a0c0",
-    "avatar": "A-05"
+    "avatar": "A-05",
+    "suspended_day": 15
   },
   "balikci_riza": {
     "name": "Rıza",
@@ -112,5 +113,56 @@
     "score": 604,
     "color": "#a07cf0",
     "avatar": "V-04"
+  },
+  "kedici_sema": {
+    "name": "Sema",
+    "bio": "Sokak kedilerini besler. Mahallenin kedi annesi.",
+    "score": 580,
+    "color": "#f0a040",
+    "avatar": "V-09"
+  },
+  "otobus_ali": {
+    "name": "Ali",
+    "bio": "Otobüs şoförü. Kemal'den şikâyetçi.",
+    "score": 470,
+    "color": "#5a8fa0"
+  },
+  "hasan_usta": {
+    "name": "Hasan Usta",
+    "bio": "Tamirci. Her şeyi tamir eder, kendini hariç.",
+    "score": 512,
+    "color": "#8a6a4a"
+  },
+  "meltem_y": {
+    "name": "Meltem",
+    "bio": "Hemşire. Gece nöbetlerinden yazar.",
+    "score": 690,
+    "color": "#e0a0c0"
+  },
+  "selin_kara": {
+    "name": "Selin",
+    "bio": "Üniversite öğrencisi. Burslu. Şimdilik.",
+    "score": 455,
+    "color": "#7fb3e0"
+  },
+  "dede_nuri": {
+    "name": "Nuri Dede",
+    "bio": "Emekli liman işçisi. Torunlarına masal anlatır.",
+    "score": 720,
+    "color": "#9aa1b8"
+  },
+  "defne_k": {
+    "name": "Defne",
+    "bio": "Kuzey'den. Ela'nın sınıf arkadaşı.",
+    "score": 390,
+    "color": "#e07a5a",
+    "avatar": "A-09"
+  },
+  "yanki": {
+    "name": "Yankı",
+    "bio": "Hesap sahibi bilinmiyor. Profil resmi: bir kuş.",
+    "score": 0,
+    "color": "#f0a040",
+    "avatar": "A-10"
   }
 }

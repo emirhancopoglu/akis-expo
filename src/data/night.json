@@ -197,5 +197,569 @@
     "day": 5,
     "from": "halis",
     "text": "Bugün yasaklı kelimeleri yakaladın mı? Yarın daha zor olacak. Uyu, #0417."
+  },
+  {
+    "id": "n06_ev",
+    "day": 6,
+    "from": "ev",
+    "text": "Defne yan odada uyuyor. Annen ona da battaniye örttü."
+  },
+  {
+    "id": "n06_riza",
+    "day": 6,
+    "from": "bilinmeyen",
+    "text": "Rıza'nın fotoğrafını gördün. Etiket koymak, görmemek değildir.",
+    "replies": [
+      {
+        "text": "Ne istiyorsun?",
+        "effects": {
+          "yanki": 1
+        }
+      },
+      {
+        "text": "Bir daha yazma.",
+        "effects": {
+          "sadakat": 1
+        }
+      }
+    ],
+    "if_flag": "asked_who"
+  },
+  {
+    "id": "n07_ela",
+    "day": 7,
+    "from": "mavi_kedi",
+    "text": "Deniz, Defne'nin babası hâlâ yok. Bir şey duyarsan söyler misin?",
+    "replies": [
+      {
+        "text": "Söz veriyorum.",
+        "effects": {
+          "vicdan": 1,
+          "flags": [
+            "promise_defne"
+          ]
+        }
+      },
+      {
+        "text": "Bu işe karışmayalım, Ela.",
+        "effects": {
+          "sadakat": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "n08_ev",
+    "day": 8,
+    "from": "ev",
+    "text": "Annenin ilacına zam geldi. Kutunun üstündeki eski fiyat karalanmış."
+  },
+  {
+    "id": "n08_halis",
+    "day": 8,
+    "from": "halis",
+    "text": "İhbar butonu senin için bir fırsat, #0417. Annenin ilacını düşün."
+  },
+  {
+    "id": "n09_bilinmeyen",
+    "day": 9,
+    "from": "bilinmeyen",
+    "text": "İlk harfleri okudun mu?",
+    "replies": [
+      {
+        "text": "Seni görüyorum.",
+        "effects": {
+          "yanki": 1,
+          "flags": [
+            "read_acrostic"
+          ]
+        }
+      },
+      {
+        "text": "Hangi harfler?",
+        "effects": {}
+      }
+    ],
+    "if_flag": "gece_acrostic_seen",
+    "if_not_flag": "reported_gece_kusu"
+  },
+  {
+    "id": "n09_ela",
+    "day": 9,
+    "from": "mavi_kedi",
+    "text": "Güvercinleri neden yasaklıyorlar sence? Sadece kuş onlar.",
+    "replies": [
+      {
+        "text": "Bilmiyorum, Ela.",
+        "effects": {}
+      },
+      {
+        "text": "Kullanma onları. Lütfen.",
+        "effects": {
+          "sadakat": 1,
+          "flags": [
+            "warned_ela_dove"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "n10_bilinmeyen",
+    "day": 10,
+    "from": "bilinmeyen",
+    "text": "Yarın, kıyıdan bir fotoğraf gelecek. Etiketleme. Sağa bırak. Bunu bizim için yap.",
+    "replies": [
+      {
+        "text": "Neden?",
+        "effects": {
+          "yanki": 1
+        }
+      },
+      {
+        "text": "Hayır.",
+        "effects": {
+          "sadakat": 1,
+          "flags": [
+            "refused_yanki"
+          ]
+        }
+      }
+    ],
+    "if_not_flag": "reported_gece_kusu"
+  },
+  {
+    "id": "n10_ev",
+    "day": 10,
+    "from": "ev",
+    "text": "Pamuk bütün gece kapının önünde bekledi."
+  },
+  {
+    "id": "n11_ok",
+    "day": 11,
+    "from": "bilinmeyen",
+    "text": "Teşekkürler. Deniz göründü. Bu şehirde dört yüz kişi gördü.",
+    "if_flag": "yanki_task1_done"
+  },
+  {
+    "id": "n11_fail",
+    "day": 11,
+    "from": "bilinmeyen",
+    "text": "Anlıyoruz. Korkmak suç değil. Henüz.",
+    "if_flag": "yanki_task1_failed",
+    "if_not_flag": "reported_gece_kusu"
+  },
+  {
+    "id": "n11_halis",
+    "day": 11,
+    "from": "halis",
+    "text": "Bugünkü kayıtlarına baktım. İlginç seçimler, #0417.",
+    "if_flag": "yanki_task1_done"
+  },
+  {
+    "id": "n12_ela",
+    "day": 12,
+    "from": "mavi_kedi",
+    "text": "ÖZGE benim gönderilerimi de okuyacak mı?",
+    "replies": [
+      {
+        "text": "Herkesinkini okuyacak.",
+        "effects": {}
+      },
+      {
+        "text": "Seninkileri ben okurum.",
+        "effects": {
+          "vicdan": 1,
+          "flags": [
+            "ela_trust"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "n12_ev",
+    "day": 12,
+    "from": "ev",
+    "text": "Radyoda ÖZGE'nin reklamı: \"Akış artık daha güvenli.\" Annen radyoyu kapattı."
+  },
+  {
+    "id": "n13_halis",
+    "day": 13,
+    "from": "halis",
+    "text": "ÖZGE ile uyumun not edildi. Makine öğreniyor. Kimden öğrendiğini merak ediyorum."
+  },
+  {
+    "id": "n14_ela_sil",
+    "day": 14,
+    "from": "mavi_kedi",
+    "text": "Yine sen mi sildin? Defne ölmüş olabilir, Deniz.",
+    "replies": [
+      {
+        "text": "Kural öyle, Ela.",
+        "effects": {
+          "sadakat": 1,
+          "flags": [
+            "ela_hurt"
+          ]
+        }
+      },
+      {
+        "text": "Özür dilerim.",
+        "effects": {
+          "vicdan": 1
+        }
+      }
+    ],
+    "if_flag": "ela_deleted_d14",
+    "if_not_flag": "reported_ela"
+  },
+  {
+    "id": "n14_ela_kal",
+    "day": 14,
+    "from": "mavi_kedi",
+    "text": "Biri yazdı, Defne'yi bir okulda görmüşler! Gönderim duruyor... sen miydin?",
+    "replies": [
+      {
+        "text": "Bendim.",
+        "effects": {
+          "vicdan": 1,
+          "flags": [
+            "ela_knows"
+          ]
+        }
+      },
+      {
+        "text": "Bilmiyorum, şans.",
+        "effects": {}
+      }
+    ],
+    "if_flag": "ela_saved_d14"
+  },
+  {
+    "id": "n14_ela_ihbar",
+    "day": 14,
+    "from": "halis",
+    "text": "Kardeşini ihbar ettin. Bakanlık sadakatini takdir ediyor. Onu bir süre göremeyeceksin.",
+    "if_flag": "reported_ela"
+  },
+  {
+    "id": "n15_ev",
+    "day": 15,
+    "from": "ev",
+    "text": "Ela odasında ağlıyor. Ayten Hoca'yı çok severdi."
+  },
+  {
+    "id": "n15_halis",
+    "day": 15,
+    "from": "halis",
+    "text": "Ayten Hanım'ın hesabı askıya alındı. Sen yapmadın, biliyorum. Bu sefer.",
+    "if_not_flag": "reported_ayten"
+  },
+  {
+    "id": "n15_halis_ayten",
+    "day": 15,
+    "from": "halis",
+    "text": "Ayten Hanım hakkındaki ihbarın işleme alındı. Teşekkürler.",
+    "if_flag": "reported_ayten"
+  },
+  {
+    "id": "n16_ev",
+    "day": 16,
+    "from": "ev",
+    "text": "Annen pencereye bir mum koydu. Sokaktaki bütün pencerelerde mum var."
+  },
+  {
+    "id": "n16_ela",
+    "day": 16,
+    "from": "mavi_kedi",
+    "text": "Meydanda kimse konuşmadı ama herkes oradaydı. Sen de gelseydin.",
+    "replies": [
+      {
+        "text": "Gelemezdim.",
+        "effects": {}
+      },
+      {
+        "text": "Bir dahakine.",
+        "effects": {
+          "vicdan": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "n17_halis",
+    "day": 17,
+    "from": "halis",
+    "text": "Yarın sana bir teklifim olacak. İyi düşün. Kıdemli moderatörlerin maaşı iki katıdır."
+  },
+  {
+    "id": "n18_halis",
+    "day": 18,
+    "from": "halis",
+    "text": "Teklifim geçerli. @gece_kusu'yu ihbar et, terfi senin. Annenin ilacı da.",
+    "replies": [
+      {
+        "text": "Düşüneceğim.",
+        "effects": {}
+      },
+      {
+        "text": "Kabul ediyorum.",
+        "effects": {
+          "sadakat": 2,
+          "flags": [
+            "accepted_offer"
+          ]
+        }
+      }
+    ],
+    "if_not_flag": "reported_gece_kusu"
+  },
+  {
+    "id": "n18_bilinmeyen",
+    "day": 18,
+    "from": "bilinmeyen",
+    "text": "Sana bir teklif yapıldığını biliyoruz. Seçim senin. Biz yine de buradayız.",
+    "if_not_flag": "reported_gece_kusu"
+  },
+  {
+    "id": "n18_reported",
+    "day": 18,
+    "from": "halis",
+    "text": "Teşekkürler, #0417. @gece_kusu artık bir sorun değil. Terfin yakında.",
+    "if_flag": "reported_gece_kusu"
+  },
+  {
+    "id": "n19_ela",
+    "day": 19,
+    "from": "mavi_kedi",
+    "text": "Deniz, bir şey olursa annemi sen koru. Söz ver.",
+    "replies": [
+      {
+        "text": "Ne demek bu, Ela?",
+        "effects": {}
+      },
+      {
+        "text": "Söz.",
+        "effects": {
+          "vicdan": 1,
+          "flags": [
+            "promise_mother"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "n20_ev",
+    "day": 20,
+    "from": "ev",
+    "text": "Ela bu gece eve gelmedi. Annen kapının önünde oturuyor. Pamuk da."
+  },
+  {
+    "id": "n20_ela",
+    "day": 20,
+    "from": "mavi_kedi",
+    "text": "🕊️"
+  },
+  {
+    "id": "n21_yanki",
+    "day": 21,
+    "from": "bilinmeyen",
+    "text": "Ela bizimle. Güvende. Ona yardım etmek istiyorsan 27'sinde gözünü açık tut.",
+    "replies": [
+      {
+        "text": "Onu bana geri verin.",
+        "effects": {
+          "flags": [
+            "demand_ela"
+          ]
+        }
+      },
+      {
+        "text": "Ne yapmam gerekiyor?",
+        "effects": {
+          "yanki": 1,
+          "flags": [
+            "yanki_ally"
+          ]
+        }
+      }
+    ],
+    "if_not_flag": "reported_gece_kusu"
+  },
+  {
+    "id": "n21_reported",
+    "day": 21,
+    "from": "halis",
+    "text": "Kardeşin Yankı ile görülmüş. Onu bulmamıza yardım edersen, ailen için iyi olur.",
+    "replies": [
+      {
+        "text": "Yardım ederim.",
+        "effects": {
+          "sadakat": 2
+        }
+      },
+      {
+        "text": "Bilmiyorum nerede.",
+        "effects": {}
+      }
+    ],
+    "if_flag": "reported_gece_kusu"
+  },
+  {
+    "id": "n22_halis",
+    "day": 22,
+    "from": "halis",
+    "text": "Kardeşin hakkında sorular soruluyor. Senin sadakatin onu korur.",
+    "replies": [
+      {
+        "text": "Ne yapmamı istiyorsunuz?",
+        "effects": {
+          "sadakat": 1
+        }
+      },
+      {
+        "text": "Kardeşimi rahat bırakın.",
+        "effects": {
+          "vicdan": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "n23_halis",
+    "day": 23,
+    "from": "halis",
+    "text": "İtirazlarını okuyorum, #0417. Hepsini. ÖZGE de okuyor."
+  },
+  {
+    "id": "n24_yanki",
+    "day": 24,
+    "from": "bilinmeyen",
+    "text": "Üç gün.",
+    "if_flag": "yanki_ally"
+  },
+  {
+    "id": "n24_ev",
+    "day": 24,
+    "from": "ev",
+    "text": "Annen Ela'nın yatağını her sabah yeniden topluyor."
+  },
+  {
+    "id": "n25_halis",
+    "day": 25,
+    "from": "halis",
+    "text": "ÖZGE senin kadar iyi. Yakında sana gerek kalmayacak. Ya da tersi: ÖZGE, senin gibi olacak."
+  },
+  {
+    "id": "n25_yanki",
+    "day": 25,
+    "from": "bilinmeyen",
+    "text": "Bir çıkış yolu var. Liman, feribot. Kenara para koy: en az 90 ₺. Kimseye söyleme.",
+    "if_flag": "yanki_ally"
+  },
+  {
+    "id": "n26_yanki",
+    "day": 26,
+    "from": "bilinmeyen",
+    "text": "Yarın Kuzey'in gerçek görüntüleri akışa düşecek. Tek bir gönderi. Karar senin.",
+    "if_not_flag": "reported_gece_kusu"
+  },
+  {
+    "id": "n26_ela",
+    "day": 26,
+    "from": "mavi_kedi",
+    "text": "Deniz. Yarın. Lütfen.",
+    "if_flag": "yanki_ally"
+  },
+  {
+    "id": "n27_ok",
+    "day": 27,
+    "from": "bilinmeyen",
+    "text": "Herkes gördü. Herkes. Teşekkürler. Şimdi saklan.",
+    "if_flag": "yanki_d27_approved"
+  },
+  {
+    "id": "n27_del",
+    "day": 27,
+    "from": "halis",
+    "text": "Mükemmel iş, #0417. Terfin onaylandı. Yankı'nın gönderisi kimseye ulaşmadı.",
+    "if_flag": "yanki_d27_deleted"
+  },
+  {
+    "id": "n27_tag",
+    "day": 27,
+    "from": "halis",
+    "text": "\"Yalan haber\" etiketi mi? İlginç bir tercih. Yine de görüldü.",
+    "if_flag": "yanki_d27_tagged"
+  },
+  {
+    "id": "n28_escape",
+    "day": 28,
+    "from": "bilinmeyen",
+    "text": "Cuma gecesi feribot var. Dört kişilik bilet: 90 ₺. Ela da gelecek. Telefonunu getirme.",
+    "replies": [
+      {
+        "text": "Bileti al (90 ₺)",
+        "effects": {
+          "flags": [
+            "escape_plan"
+          ]
+        },
+        "cost": 90
+      },
+      {
+        "text": "Gidemeyiz.",
+        "effects": {}
+      }
+    ],
+    "if_min": {
+      "yanki": 3
+    },
+    "if_not_flag": [
+      "reported_gece_kusu",
+      "yanki_d27_deleted"
+    ]
+  },
+  {
+    "id": "n28_promo",
+    "day": 28,
+    "from": "halis",
+    "text": "Yarından itibaren Kıdemli Moderatörsün. Yeni telefonun yolda.",
+    "if_flag": "yanki_d27_deleted"
+  },
+  {
+    "id": "n28_door",
+    "day": 28,
+    "from": "ev",
+    "text": "Gece kapıda ayak sesleri. Sonra sessizlik.",
+    "if_flag": "yanki_d27_approved"
+  },
+  {
+    "id": "n29_escape",
+    "day": 29,
+    "from": "bilinmeyen",
+    "text": "Yarın gece, liman. Arka kapıdan. Pamuk'u da getirin.",
+    "if_flag": "escape_plan"
+  },
+  {
+    "id": "n29_halis",
+    "day": 29,
+    "from": "halis",
+    "text": "Son vardiyan yarın. Sonra her şey değişecek, #0417."
+  },
+  {
+    "id": "n29_ev",
+    "day": 29,
+    "from": "ev",
+    "text": "Annen bir çanta hazırladı. Hiçbir şey sormadı.",
+    "if_flag": "escape_plan"
+  },
+  {
+    "id": "n30_ev",
+    "day": 30,
+    "from": "ev",
+    "text": "Telefon son kez titredi. Yağmur dinmedi."
   }
 ]
