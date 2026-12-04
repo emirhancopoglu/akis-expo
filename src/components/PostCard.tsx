@@ -1,0 +1,84 @@
+import { StyleSheet, Text, View } from 'react-native';
+
+import { authorOf } from '../data';
+import type { Post } from '../engine/types';
+import { colors, fonts } from '../theme';
+import Avatar from './Avatar';
+
+export default function PostCard({ post, width }: { post: Post; width: number }) {
+  const author = authorOf(post);
+  return (
+    <View style={[styles.card, { width }]}>
+      <View style={styles.head}>
+        <Avatar name={author.name} color={author.color} />
+        <View style={styles.headText}>
+          <Text style={styles.handle}>@{post.author}</Text>
+          <Text style={styles.meta}>
+            Skor {author.score} · {post.time_ago} önce
+          </Text>
+        </View>
+        {author.badge ? <Text style={styles.badge}>{author.badge}</Text> : null}
+      </View>
+
+      {post.image ? (
+        <View style={styles.image}>
+          <Text style={styles.imageText}>[ {post.image} ]</Text>
+        </View>
+      ) : null}
+
+      <Text style={styles.body}>{post.text}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: colors.paper,
+    borderWidth: 4,
+    borderColor: colors.night,
+    shadowColor: colors.night,
+    shadowOffset: { width: 6, height: 6 },
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    elevation: 8,
+  },
+  head: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderBottomWidth: 3,
+    borderBottomColor: colors.bg,
+  },
+  headText: { flex: 1, gap: 2 },
+  handle: { fontFamily: fonts.bold, fontSize: 15, color: colors.bg },
+  meta: { fontFamily: fonts.regular, fontSize: 11, color: colors.inkMuted },
+  badge: {
+    fontFamily: fonts.medium,
+    fontSize: 11,
+    backgroundColor: colors.bg,
+    color: colors.paper,
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+  },
+  image: {
+    height: 150,
+    backgroundColor: '#b9b6ac',
+    borderBottomWidth: 3,
+    borderBottomColor: colors.bg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+  },
+  imageText: { fontFamily: fonts.regular, fontSize: 12, color: colors.inkMuted, textAlign: 'center' },
+  body: {
+    fontFamily: fonts.regular,
+    fontSize: 15,
+    lineHeight: 21,
+    color: colors.bg,
+    paddingHorizontal: 12,
+    paddingTop: 10,
+    paddingBottom: 14,
+  },
+});
