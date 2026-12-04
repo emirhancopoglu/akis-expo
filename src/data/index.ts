@@ -1,6 +1,8 @@
-import type { Author, DayConfig, Post, Rule } from '../engine/types';
+import type { Author, DayConfig, Economy, NightMessage, Post, Rule } from '../engine/types';
 import authorsJson from './authors.json';
 import daysJson from './days.json';
+import economyJson from './economy.json';
+import nightJson from './night.json';
 import postsJson from './posts.json';
 import rulesJson from './rules.json';
 
@@ -9,6 +11,8 @@ export const rules = rulesJson as Rule[];
 export const posts = postsJson as Post[];
 export const authors = authorsJson as Record<string, Author>;
 export const days = daysJson as DayConfig[];
+export const economy = economyJson as Economy;
+export const nightMessages = nightJson as NightMessage[];
 
 export const LAST_DAY = Math.max(...days.map((d) => d.day));
 

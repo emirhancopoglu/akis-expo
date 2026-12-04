@@ -133,7 +133,7 @@
     "time_ago": "1 dk",
     "text": "Yağmur saydı camları bir bir,\nSokaklar sustu, lambalar da.\nBir gün gelir, söz yine kalkar.",
     "tags": ["siir"],
-    "effects": { "approve": { "yanki": 1 }, "delete": { "sadakat": 1 } }
+    "effects": { "approve": { "yanki": 1, "flags": ["gece_d3_ok"] }, "delete": { "sadakat": 1 } }
   },
   {
     "id": "d03_jo_01",

@@ -60,3 +60,35 @@ export type DecisionRecord = {
   ruleId: string | null;
   correct: boolean;
 };
+
+export type Expense = {
+  id: string;
+  label: string;
+  amount: number;
+  /** Price changes from a given day on (GDD: the medicine gets dearer on day 8). */
+  changes?: { from_day: number; amount: number }[];
+};
+
+export type Economy = {
+  start_savings: number;
+  salary_per_post: number;
+  speed_bonus: number;
+  /** Share of shift time that must remain to earn the speed bonus. */
+  speed_bonus_min_time_left: number;
+  warning_penalty: number;
+  evict_after_unpaid_rent_days: number;
+  expenses: Expense[];
+};
+
+export type NightReply = { text: string; effects: Effect };
+
+export type NightMessage = {
+  id: string;
+  day: number;
+  /** An author id, or "ev" for narration, "halis", "bilinmeyen". */
+  from: string;
+  text: string;
+  if_flag?: string;
+  if_not_flag?: string;
+  replies?: NightReply[];
+};

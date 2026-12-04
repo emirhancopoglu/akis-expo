@@ -1,0 +1,62 @@
+[
+  {
+    "id": "n01_ev",
+    "day": 1,
+    "from": "ev",
+    "text": "Yan odadan annenin öksürüğü geliyor. Yağmur cama vuruyor."
+  },
+  {
+    "id": "n01_ela",
+    "day": 1,
+    "from": "mavi_kedi",
+    "text": "Deniz, Pamuk'u gizlice odama aldım. Annem duymasın 🤫",
+    "replies": [
+      { "text": "Sırrın bende.", "effects": { "flags": ["ela_trust"] } },
+      { "text": "Kedi bakacak paramız yok, Ela.", "effects": { "flags": ["ela_cold"] } }
+    ]
+  },
+  {
+    "id": "n02_halis",
+    "day": 2,
+    "from": "halis",
+    "text": "Bugünkü performansın kayda geçti. @resmi_ses'e gösterdiğin özen not edildi. İyi geceler, #0417."
+  },
+  {
+    "id": "n02_ela",
+    "day": 2,
+    "from": "mavi_kedi",
+    "text": "Bugün sınıfa Kuzey'den bir kız geldi, Defne. Çok tatlı. Ama hep yağmurdan bahsediyor, garip.",
+    "replies": [
+      { "text": "Yağmur hakkında ne diyor?", "effects": { "vicdan": 1, "flags": ["asked_defne"] } },
+      { "text": "Ders çalış, uyu.", "effects": {} }
+    ]
+  },
+  {
+    "id": "n03_bilinmeyen",
+    "day": 3,
+    "from": "bilinmeyen",
+    "if_flag": "gece_d3_ok",
+    "text": "Şiiri okudun. Silmedin. Teşekkürler.",
+    "replies": [
+      { "text": "Sen kimsin?", "effects": { "yanki": 1, "flags": ["asked_who"] } },
+      { "text": "Bu numarayı engelliyorum.", "effects": { "sadakat": 1 } }
+    ]
+  },
+  {
+    "id": "n03_halis",
+    "day": 3,
+    "from": "halis",
+    "if_not_flag": "gece_d3_ok",
+    "text": "Bir şairin gönderisini kaldırdın. Bakanlık, dikkatini takdir ediyor."
+  },
+  {
+    "id": "n03_ela",
+    "day": 3,
+    "from": "mavi_kedi",
+    "text": "İngilizce öğretmenimiz bugün okula gelmedi. Kimse bir şey söylemiyor.",
+    "replies": [
+      { "text": "Belki hastadır.", "effects": {} },
+      { "text": "Bu konuları yazma, Ela. Lütfen.", "effects": { "sadakat": 1, "flags": ["warned_ela"] } }
+    ]
+  }
+]

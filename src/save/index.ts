@@ -11,21 +11,37 @@ export type HiddenStats = {
   yanki: number;
 };
 
+export type FamilyState = {
+  /** 3 İyi, 2 Yorgun, 1 Hasta, 0 Ağır hasta. Mother is chronically ill. */
+  motherHealth: number;
+  /** Consecutive days the rent went unpaid. */
+  rentDebtDays: number;
+  hungry: boolean;
+  cold: boolean;
+  schoolMissed: boolean;
+};
+
 export type GameSave = {
-  version: 1;
+  version: 2;
+  /** The day the player is about to play. */
   day: number;
   savings: number;
   stats: HiddenStats;
   flags: string[];
+  family: FamilyState;
+  /** Warnings taken on the previous day, for Halis Bey's morning note. */
+  lastWarnings: number;
   launches: number;
 };
 
-export const newSave = (): GameSave => ({
-  version: 1,
+export const newSave = (startSavings = 20): GameSave => ({
+  version: 2,
   day: 1,
-  savings: 0,
+  savings: startSavings,
   stats: { sadakat: 0, vicdan: 0, para: 0, yanki: 0 },
   flags: [],
+  family: { motherHealth: 2, rentDebtDays: 0, hungry: false, cold: false, schoolMissed: false },
+  lastWarnings: 0,
   launches: 0,
 });
 
@@ -34,7 +50,8 @@ export async function loadSave(): Promise<GameSave | null> {
   if (!raw) return null;
   try {
     const data = JSON.parse(raw) as GameSave;
-    return data.version === 1 ? data : null;
+    // Saves from older prototype builds are dropped rather than migrated.
+    return data.version === 2 ? data : null;
   } catch {
     return null;
   }
