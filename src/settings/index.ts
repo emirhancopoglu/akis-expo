@@ -6,12 +6,14 @@ const KEY = 'akis.settings.v1';
 export type Settings = {
   /** Decision sounds, jingles, the cough. */
   sound: boolean;
-  /** Rain and the shift pulse. */
+  /** Background music, the radio included. */
+  music: boolean;
+  /** Rain. */
   ambience: boolean;
   haptics: boolean;
 };
 
-const defaults: Settings = { sound: true, ambience: true, haptics: true };
+const defaults: Settings = { sound: true, music: true, ambience: true, haptics: true };
 
 let current: Settings = { ...defaults };
 const listeners = new Set<(s: Settings) => void>();

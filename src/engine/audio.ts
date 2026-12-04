@@ -14,7 +14,15 @@ const sources = {
   wrong: require('../../assets/sfx/wrong.wav'),
   tap: require('../../assets/sfx/tap.wav'),
   cough: require('../../assets/sfx/cough.wav'),
+  // Background music, composed by scripts/make-music.py.
+  title: require('../../assets/music/title.wav'),
+  shift: require('../../assets/music/shift.wav'),
+  night: require('../../assets/music/night.wav'),
+  radio_march: require('../../assets/music/radio_march.wav'),
+  radio_soft: require('../../assets/music/radio_soft.wav'),
 } as const;
+
+export type MusicName = 'title' | 'shift' | 'night' | 'radio_march' | 'radio_soft';
 
 export type SoundName = keyof typeof sources;
 
@@ -71,9 +79,42 @@ export function stopLoop(name: SoundName) {
   players[name]?.pause();
 }
 
+/** Volume of a running loop, e.g. the rain drops under the shift music. */
+export function setLoopVolume(name: SoundName, volume: number) {
+  if (wanted.has(name)) wanted.set(name, volume);
+  const p = players[name];
+  if (p) p.volume = volume;
+}
+
+// One music track at a time; switching screens swaps it.
+let music: { name: MusicName; volume: number } | null = null;
+
+function startMusic() {
+  if (!music || !settings().music) return;
+  try {
+    const p = player(music.name);
+    p.loop = true;
+    p.volume = music.volume;
+    if (!p.playing) {
+      p.seekTo(0).catch(() => {});
+      p.play();
+    }
+  } catch {
+    // ignore, see sfx
+  }
+}
+
+export function playMusic(name: MusicName | null, volume = 0.5) {
+  if (music && music.name !== name) players[music.name]?.pause();
+  music = name ? { name, volume } : null;
+  startMusic();
+}
+
 onSettingsChange((s) => {
   for (const [name, volume] of wanted) {
     if (s.ambience) startLoop(name, volume);
     else players[name]?.pause();
   }
+  if (s.music) startMusic();
+  else if (music) players[music.name]?.pause();
 });

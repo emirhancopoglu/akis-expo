@@ -14,8 +14,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import FadeIn from './src/components/FadeIn';
 
 import { economy, LAST_DAY } from './src/data';
-import { initAudio, startLoop } from './src/engine/audio';
-import { DayClose, isEvicted } from './src/engine/economy';
+import { initAudio, MusicName, playMusic, setLoopVolume, startLoop } from './src/engine/audio';
+import { DayClose, isEvicted, nightFor } from './src/engine/economy';
 import { ShiftResult } from './src/engine/shift';
 import { clearSave, GameSave, loadSave, newSave, writeSave } from './src/save';
 import BulletinScreen from './src/screens/BulletinScreen';
@@ -76,6 +76,27 @@ export default function App() {
       setSave({ ...s, launches: s.launches + 1 });
     });
   }, []);
+
+  // Music and rain follow the screen: radio march with the bulletin, a soft loop under the feed,
+  // a lullaby at night (or the radio, when the night's narration mentions it).
+  const nightRadio =
+    phase.name === 'night' ? nightFor(save?.day ?? 0, phase.close.flags, phase.close.stats).find((m) => m.music)?.music : undefined;
+  useEffect(() => {
+    const mix: Record<Phase['name'], [MusicName | null, number, number] | undefined> = {
+      title: ['title', 0.45, 0.3],
+      intro: undefined, // IntroScreen picks its own (the radio, then the theme)
+      bulletin: ['radio_march', 0.4, 0.2],
+      shift: ['shift', 0.35, 0.15],
+      dayEnd: [null, 0, 0.35],
+      night: [nightRadio ?? 'night', 0.4, 0.3],
+      over: [null, 0, 0.35],
+      ending: ['title', 0.5, 0.25],
+    };
+    const m = mix[phase.name];
+    if (!m) return;
+    playMusic(m[0], m[1]);
+    setLoopVolume('rain', m[2]);
+  }, [phase.name, nightRadio]);
 
   const ready = fontsLoaded && save !== null;
   useEffect(() => {

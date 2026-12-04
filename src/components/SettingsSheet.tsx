@@ -7,7 +7,8 @@ import Sheet from './Sheet';
 
 const rows: { key: keyof Settings; label: string }[] = [
   { key: 'sound', label: 'Ses efektleri' },
-  { key: 'ambience', label: 'Yağmur ve ortam sesi' },
+  { key: 'music', label: 'Müzik' },
+  { key: 'ambience', label: 'Yağmur sesi' },
   { key: 'haptics', label: 'Titreşim' },
 ];
 
