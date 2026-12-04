@@ -1,22 +1,27 @@
 {
   "expo": {
-    "name": "akis",
+    "name": "Akış",
     "slug": "akis",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.emirhancopoglu.akis",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#141824",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.emirhancopoglu.akis"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -24,6 +29,7 @@
     "plugins": [
       "expo-font",
       "expo-status-bar"
-    ]
+    ],
+    "backgroundColor": "#141824"
   }
 }
