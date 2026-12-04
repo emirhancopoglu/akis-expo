@@ -4,73 +4,113 @@
     "bio": "17 yaşında. Kediler, çizim, bazen şiir. Kardeşin.",
     "score": 612,
     "badge": "KARDEŞİN",
-    "color": "#7fb3e0"
+    "color": "#7fb3e0",
+    "avatar": "A-01"
   },
   "resmi_ses": {
     "name": "Resmi Ses",
     "bio": "Huzur Bakanlığı'nın resmi haber hesabı.",
     "score": 999,
     "badge": "RESMİ",
-    "color": "#2b3148"
+    "color": "#2b3148",
+    "avatar": "A-06"
   },
   "sinirli_kemal": {
     "name": "Kemal",
     "bio": "Otobüs şoförlerinden, ev sahiplerinden ve kuyruklardan nefret eder.",
     "score": 288,
-    "color": "#c06a4a"
+    "color": "#c06a4a",
+    "avatar": "V-07"
   },
   "halil_firin": {
     "name": "Halil Usta",
     "bio": "Liman yolunda küçük bir fırın. 30 yıldır aynı tarif.",
     "score": 701,
-    "color": "#d9a75a"
+    "color": "#d9a75a",
+    "avatar": "V-03"
   },
   "kara_murat": {
     "name": "Murat",
     "bio": "Takımı için yaşar. Hakemler için de yaşar, ama başka türlü.",
     "score": 344,
-    "color": "#4a4f60"
+    "color": "#4a4f60",
+    "avatar": "V-10"
   },
   "ayten.ogretmen": {
     "name": "Ayten Öğretmen",
     "bio": "İlkokul öğretmeni. 3-B sınıfının resimlerini paylaşır.",
     "score": 788,
-    "color": "#e0a0c0"
+    "color": "#e0a0c0",
+    "avatar": "A-05"
   },
   "balikci_riza": {
     "name": "Rıza",
     "bio": "Kuzey kıyısında balıkçı. Her sabah denizin fotoğrafını atar.",
     "score": 655,
-    "color": "#5a8fa0"
+    "color": "#5a8fa0",
+    "avatar": "A-04"
   },
   "gece_kusu": {
     "name": "Gece Kuşu",
     "bio": "Gece yazar. Kim olduğunu kimse bilmiyor.",
     "score": 402,
-    "color": "#f0a040"
+    "color": "#f0a040",
+    "avatar": "A-03"
   },
   "traveler_jo": {
     "name": "Jo",
     "bio": "Gezgin. Selvara'ya turist vizesiyle gelmiş.",
     "score": 150,
-    "color": "#8ac070"
+    "color": "#8ac070",
+    "avatar": "V-11"
   },
   "muzik_deniz": {
     "name": "Deniz M.",
     "bio": "Gece radyosu dinleyicisi. Eski plaklar toplar.",
     "score": 512,
-    "color": "#a07cf0"
+    "color": "#a07cf0",
+    "avatar": "V-01"
   },
   "mutfak_nazli": {
     "name": "Nazlı",
     "bio": "Ev yemekleri, tarifler, bol tereyağı.",
     "score": 690,
-    "color": "#e07a5a"
+    "color": "#e07a5a",
+    "avatar": "V-06"
   },
   "pazar_gozu": {
     "name": "Pazar Gözü",
-    "bio": "Semt pazarında ne olursa çeker, paylaşır.",
+    "bio": "Semt pazarında ne olursa çeker, paylaşır. Emekli.",
     "score": 233,
-    "color": "#9aa1b8"
+    "color": "#9aa1b8",
+    "avatar": "V-08"
+  },
+  "papatya_ece": {
+    "name": "Ece",
+    "bio": "Kedisi Duman'la yaşar. Her şeyi fotoğraflar.",
+    "score": 540,
+    "color": "#f0a0b0",
+    "avatar": "V-02"
+  },
+  "dogu_umut": {
+    "name": "Umut",
+    "bio": "Yurt dışında okumuş. Hâlâ İngilizce düşünüyor.",
+    "score": 301,
+    "color": "#7fb3e0",
+    "avatar": "V-12"
+  },
+  "gece_vardiyasi": {
+    "name": "Gece Vardiyası",
+    "bio": "Liman inşaatında çalışıyor. Geceleri paylaşır.",
+    "score": 266,
+    "color": "#f0a040",
+    "avatar": "V-05"
+  },
+  "zehra_anne": {
+    "name": "Zehra",
+    "bio": "Üç çocuk annesi. Annesi Kuzey'de yaşıyor.",
+    "score": 604,
+    "color": "#a07cf0",
+    "avatar": "V-04"
   }
 }

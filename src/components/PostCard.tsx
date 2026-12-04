@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { authorOf } from '../data';
+import { images } from '../data/images';
 import type { Post } from '../engine/types';
 import { colors, fonts } from '../theme';
 import Avatar from './Avatar';
@@ -10,7 +11,7 @@ export default function PostCard({ post, width }: { post: Post; width: number })
   return (
     <View style={[styles.card, { width }]}>
       <View style={styles.head}>
-        <Avatar name={author.name} color={author.color} />
+        <Avatar name={author.name} color={author.color} avatar={author.avatar} />
         <View style={styles.headText}>
           <Text style={styles.handle}>@{post.author}</Text>
           <Text style={styles.meta}>
@@ -20,7 +21,9 @@ export default function PostCard({ post, width }: { post: Post; width: number })
         {author.badge ? <Text style={styles.badge}>{author.badge}</Text> : null}
       </View>
 
-      {post.image ? (
+      {post.img && images[post.img] ? (
+        <Image source={images[post.img]} style={styles.photo} resizeMode="cover" accessibilityLabel={post.image} />
+      ) : post.image ? (
         <View style={styles.image}>
           <Text style={styles.imageText}>[ {post.image} ]</Text>
         </View>
@@ -71,6 +74,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 16,
   },
+  photo: { width: '100%', aspectRatio: 316 / 212, borderBottomWidth: 3, borderBottomColor: colors.bg },
   imageText: { fontFamily: fonts.regular, fontSize: 12, color: colors.inkMuted, textAlign: 'center' },
   body: {
     fontFamily: fonts.regular,

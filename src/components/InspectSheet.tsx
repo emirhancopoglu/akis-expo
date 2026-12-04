@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { authorOf, posts } from '../data';
+import { images } from '../data/images';
 import type { Post } from '../engine/types';
 import { colors, fonts } from '../theme';
 import Avatar from './Avatar';
@@ -17,7 +18,7 @@ export default function InspectSheet({ post, costSec, onClose }: Props) {
   return (
     <Sheet visible title="İNCELE" subtitle={`−${costSec} sn · kapat ▼`} onClose={onClose}>
       <View style={styles.profile}>
-        <Avatar name={author.name} color={author.color} size={48} />
+        <Avatar name={author.name} color={author.color} avatar={author.avatar} size={48} />
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={styles.handle}>@{post.author}</Text>
           <Text style={styles.meta}>Vatandaşlık skoru {author.score}</Text>
@@ -28,6 +29,9 @@ export default function InspectSheet({ post, costSec, onClose }: Props) {
       {post.image ? (
         <View style={styles.block}>
           <Text style={styles.label}>BÜYÜTEÇ</Text>
+          {post.img && images[post.img] ? (
+            <Image source={images[post.img]} style={styles.photo} resizeMode="cover" />
+          ) : null}
           <Text style={styles.text}>{post.image}.</Text>
           <Text style={[styles.text, post.hidden_detail ? styles.detail : styles.muted]}>
             {post.hidden_detail ?? 'Dikkat çeken bir ayrıntı yok.'}
@@ -58,6 +62,7 @@ const styles = StyleSheet.create({
   meta: { fontFamily: fonts.regular, fontSize: 12, color: colors.inkMuted },
   bio: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 19, color: colors.bg },
   block: { borderWidth: 3, borderColor: colors.bg, padding: 10, gap: 6 },
+  photo: { width: '100%', aspectRatio: 316 / 212, borderWidth: 2, borderColor: colors.bg },
   label: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 2, color: colors.inkMuted },
   text: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 19, color: colors.bg },
   detail: { fontFamily: fonts.semibold, color: '#9c5a10' },
